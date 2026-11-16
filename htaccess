@@ -1,0 +1,81 @@
+# =====================================================================
+# PARADISE POINT MASSAGE SPA  |  .htaccess  (Apache / cPanel hosting)
+# Upload to the same folder as index.html (usually public_html).
+# =====================================================================
+
+ServerSignature Off
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+# ---------- 1. Force HTTPS and one main address ----------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http -> https
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://paradisepoint.co.ke%{REQUEST_URI} [L,R=301]
+
+  # www -> non-www
+  RewriteCond %{HTTP_HOST} ^www\.paradisepoint\.co\.ke$ [NC]
+  RewriteRule ^ https://paradisepoint.co.ke%{REQUEST_URI} [L,R=301]
+
+  # /index.html -> /  (one address for the home page)
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [L,R=301]
+
+  # Block hidden files and folders (except .well-known used for SSL)
+  RewriteRule "(^|/)\.(?!well-known)" - [F]
+</IfModule>
+
+# ---------- 2. Security headers ----------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  # Tells browsers to use HTTPS only. Switch this on once HTTPS works on your domain.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header unset X-Powered-By
+</IfModule>
+
+# ---------- 3. Protect sensitive files ----------
+<FilesMatch "(^\.|\.(bak|config|sql|log|ini|sh|md|json)$)">
+  Require all denied
+</FilesMatch>
+# but allow the files browsers and search engines need
+<FilesMatch "^(site\.webmanifest)$">
+  Require all granted
+</FilesMatch>
+
+# ---------- 4. File types ----------
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType video/mp4 .mp4
+  AddType audio/mpeg .mp3
+  AddDefaultCharset UTF-8
+</IfModule>
+
+# ---------- 5. Speed: compression ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# ---------- 6. Speed: browser caching ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType audio/mpeg "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
