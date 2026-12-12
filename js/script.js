@@ -200,68 +200,94 @@
   }
 
   /* ------------------------------------------------------------------
-     4. Music: starts by itself, no player icon
-     Browsers only allow sound after the visitor does something (tap,
-     click, key). The loader's "Enter" button is that first action. On
-     later pages the music resumes from where it stopped.
+     4. Music: starts after the visitor enters, pauses off-tab, and
+     resumes at the exact same position while the tab remains open.
+     A newly opened tab starts the track from the beginning.
      ------------------------------------------------------------------ */
   var audio = null;
-  function startMusic() {
-    if (!CONFIG.musicFile) return;
-    if (!audio) {
-      audio = new Audio(CONFIG.musicFile);
-      audio.loop = true;
-      audio.preload = 'metadata';
-      audio.volume = 0;
-      var t = parseFloat(store.get('pp_music_t', true));
-      audio.addEventListener('loadedmetadata', function () {
-        if (t && t < audio.duration) { try { audio.currentTime = t; } catch (e) {} }
-      });
-      var last = 0;
-      audio.addEventListener('timeupdate', function () {
-        var now = Date.now();
-        if (now - last > 1000) { last = now; store.set('pp_music_t', String(audio.currentTime), true); }
-      });
-      document.addEventListener('visibilitychange', function () {
-        if (!audio) return;
-        if (document.hidden) {
-          clearInterval(musicFadeTimer);
-          audio.pause();
-        } else if (store.get('pp_music_on', true) === '1') {
-          audio.volume = 0;
-          audio.play().then(fadeIn).catch(function () {});
-        }
-      });
-    }
-    var p = audio.play();
-    if (p && p.then) {
-      p.then(function () { store.set('pp_music_on', '1', true); fadeIn(); }).catch(waitForGesture);
-    } else { fadeIn(); }
-  }
   var musicFadeTimer = null;
   var musicGestureArmed = false;
+  var musicHasStarted = false;
+
   function fadeIn() {
-    if (!audio) return;
+    if (!audio || document.hidden) return;
     clearInterval(musicFadeTimer);
     audio.volume = 0;
     var v = 0;
     musicFadeTimer = setInterval(function () {
+      if (!audio || document.hidden) {
+        clearInterval(musicFadeTimer);
+        return;
+      }
       v = Math.min(CONFIG.musicVolume, v + 0.008);
       audio.volume = v;
       if (v >= CONFIG.musicVolume) clearInterval(musicFadeTimer);
     }, 100);
   }
+
+  function pauseMusic() {
+    clearInterval(musicFadeTimer);
+    if (!audio) return;
+    // Keep currentTime in this live tab's Audio object only. It is deliberately
+    // not written to storage: a fresh tab/browser visit must start at 0.
+    audio.pause();
+  }
+
+  function resumeMusic() {
+    if (!audio || !musicHasStarted || document.hidden) return;
+    audio.play().then(fadeIn).catch(function () {
+      // Some mobile browsers require another user gesture after backgrounding.
+      waitForGesture();
+    });
+  }
+
+  function startMusic() {
+    if (!CONFIG.musicFile || musicHasStarted) return;
+    if (!audio) {
+      audio = new Audio(CONFIG.musicFile);
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0;
+      audio.currentTime = 0;
+    }
+    musicHasStarted = true;
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function () {
+        store.set('pp_music_on', '1', true);
+        fadeIn();
+      }).catch(function () {
+        musicHasStarted = false;
+        waitForGesture();
+      });
+    } else {
+      fadeIn();
+    }
+  }
+
   function waitForGesture() {
-    if (musicGestureArmed) return;
+    if (musicGestureArmed || musicHasStarted) return;
     musicGestureArmed = true;
     var go = function () {
-      ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) { document.removeEventListener(e, go, true); });
+      ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) {
+        document.removeEventListener(e, go, true);
+      });
       musicGestureArmed = false;
       startMusic();
     };
-    ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) { document.addEventListener(e, go, true); });
+    ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) {
+      document.addEventListener(e, go, true);
+    });
   }
 
+  // Switching to another tab/app pauses immediately. Returning to this still
+  // open tab resumes the same Audio object and exact playback position.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) pauseMusic();
+    else resumeMusic();
+  });
+  // Also stop playback when this document is being left or the tab is closed.
+  window.addEventListener('pagehide', pauseMusic);
   /* ------------------------------------------------------------------
      5. Entrance loader (shown once per visit, on the first page)
      ------------------------------------------------------------------ */
