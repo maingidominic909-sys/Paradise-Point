@@ -210,17 +210,26 @@
     // The ambient track belongs to the entrance screen. On the other pages it
     // used to load a 1.4 MB MP3 that could never autoplay anyway.
     if (!loader) return;
-    // Inside an iframe (live previews, embedded previews, some social in-app
-    // browsers) skip the entrance screen: autoplaying sound is blocked there
-    // anyway, and a gate that waits for a click looks like a blank page. The
-    // full experience is unchanged when the site is opened directly.
-    var embedded = window.top !== window.self;
-    var seen = embedded || store.get('pp_entered', true) === '1';
-    if (embedded) { store.set('pp_entered', '1', true); }
+    // Skip the entrance screen whenever this is not the public production
+    // site: inside an iframe (live previews, social in-app browsers), on
+    // localhost / a sandbox preview host, on a file:// copy, and for anyone
+    // who has arrived before. The gate is a flourish for the real domain -
+    // everywhere else it just looks like a blank page waiting for a click.
+    var host = location.hostname;
+    var previewHost =
+      window.top !== window.self ||                                  // embedded
+      !host ||                                                       // file://
+      host === 'localhost' || host === '127.0.0.1' || host === '::1' ||   // local dev
+      /\.(e2b\.app|arena\.(ai|dev)|vercel\.app|netlify\.app)$/.test(host) ||
+      /^\d{1,3}(\.\d{1,3}){3}$/.test(host);                          // raw sandbox IP
+    var seen = previewHost || store.get('pp_entered', true) === '1';
+    if (previewHost) { store.set('pp_entered', '1', true); }
     if (seen) {
       loader.remove();
       document.body.classList.remove('is-loading');
-      startMusic();
+      document.documentElement.style.overflow = '';
+      // Only the real domain gets the ambient track, and only behind the gate.
+      if (!previewHost) startMusic();
       return;
     }
     document.body.classList.add('is-loading');
