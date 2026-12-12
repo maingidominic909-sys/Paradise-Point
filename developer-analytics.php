@@ -106,7 +106,7 @@ if ($action === 'event' && $method === 'POST') {
     $body = pp_body();
     $allowed = [
         'page_view', 'whatsapp_click', 'phone_click', 'booking_link_click',
-        'maps_click', 'booking_request_whatsapp', 'booking_request_call',
+        'maps_click', 'link_click', 'button_click', 'booking_request_whatsapp', 'booking_request_call',
         'booking_request_sms', 'other_contact_click'
     ];
     $event = is_string($body['event'] ?? null) ? $body['event'] : '';
@@ -165,7 +165,7 @@ if ($action === 'summary' && $method === 'GET') {
             fclose($handle);
         }
     }
-    $visitors = []; $sessions = []; $pages = []; $actions = []; $counts = [];
+    $visitors = []; $sessions = []; $pages = []; $actions = []; $clicks = []; $counts = [];
     foreach ($rows as $row) {
         $visitors[$row['visitor'] ?? ''] = true;
         $sessions[$row['session'] ?? ''] = true;
@@ -174,6 +174,11 @@ if ($action === 'summary' && $method === 'GET') {
         $event = (string)($row['event'] ?? '');
         $counts[$event] = ($counts[$event] ?? 0) + 1;
         if ($event !== 'page_view') $actions[$event] = ($actions[$event] ?? 0) + 1;
+        if (in_array($event, ['link_click','button_click','whatsapp_click','phone_click','maps_click','booking_link_click'], true)) {
+            $label = (string)($row['label'] ?? 'Unlabelled');
+            if ($label === '') $label = 'Unlabelled';
+            $clicks[$label] = ($clicks[$label] ?? 0) + 1;
+        }
     }
     arsort($pages); arsort($actions);
     $recent = array_slice(array_reverse($rows), 0, 25);
