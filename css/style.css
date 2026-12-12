@@ -1493,3 +1493,13 @@ strong, b { font-weight: 600; }
   .hero h1, .page-hero h1, .on-dark h2, .cta-band h2 { color: #000 !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; }
 }
+
+/* ---------- Utilities used by the page bodies (no inline styles) ---------- */
+.frame.portrait { aspect-ratio: 4 / 5; }
+.frame-wide { aspect-ratio: 4 / 5; }            /* legacy alias */
+.hero-actions.center { justify-content: center; }
+.hero-actions.spaced { margin-top: 2.8rem; }
+.hero-actions.tight { margin-top: 2rem; }
+.media-heading { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 1.2rem; }
+.note-line.left { text-align: left; margin-top: 1rem; }
+.panel.stack { margin-top: 1.6rem; }
