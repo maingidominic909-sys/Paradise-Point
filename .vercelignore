@@ -1,0 +1,7 @@
+# PHP is executed by the existing Truehost/PHP hosting, not by Vercel's static deployment.
+# Never publish PHP source files as downloadable static assets on Vercel.
+*.php
+**/*.php
+private-analytics/**
+**/.htaccess
+.htaccess
