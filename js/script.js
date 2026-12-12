@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  // Marks the document as script-capable so CSS can safely hide-and-reveal.
+  document.documentElement.classList.add('js');
+
   /* ------------------------------------------------------------------
      0. SETTINGS: edit these when your details change
      ------------------------------------------------------------------ */
@@ -232,6 +235,7 @@
       if (!previewHost) startMusic();
       return;
     }
+    loader.classList.add('is-open');                      // opt-in overlay
     document.body.classList.add('is-loading');
     document.documentElement.style.overflow = 'hidden';   // freeze scroll until entry
     var bar = $('.loader-bar i', loader);

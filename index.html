@@ -92,6 +92,13 @@
       .hero-content .lead{font-size:clamp(1rem,1.3vw,1.1rem);max-width:46ch}
     }
   </style>
+  <noscript><style>
+    /* No JavaScript: reveal everything the script would otherwise animate in. */
+    .reveal, .reveal-d1, .reveal-d2, .reveal-d3 { opacity: 1 !important; transform: none !important; }
+    .hero-enter .hero-eyebrow, .hero-enter .hero-content h1, .hero-enter .hero-content .lead,
+    .hero-enter .hero-actions, .hero-enter .hero-meta { opacity: 1 !important; transform: none !important; }
+    .js-only { display: none !important; }
+  </style></noscript>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 
@@ -344,10 +351,10 @@
     <!-- ============ HERO ============ -->
     <section class="hero" data-interval="6500" aria-label="Welcome to Paradise Point Massage Spa, Nairobi">
       <div class="hero-slides">
-        <div class="hero-slide is-active"><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/hero-1-1600.webp 1600w, assets/images/hero/hero-1-1200.webp 1200w, assets/images/hero/hero-1-768.webp 768w" sizes="100vw"><img src="assets/images/hero/hero-1.jpg" alt="Massage therapist working on a client's shoulders in a candlelit treatment room at Paradise Point in Nairobi" width="1600" height="900" loading="eager" fetchpriority="high style="--focal:58% 44%" decoding="async"></picture></div></div>
-        <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/hero-2-1600.webp 1600w, assets/images/hero/hero-2-1200.webp 1200w, assets/images/hero/hero-2-768.webp 768w" sizes="100vw"><img src="assets/images/hero/hero-2.jpg" alt="Couples massage room with two treatment tables, candles and eucalyptus at Paradise Point" width="1600" height="900" loading="lazy" data-defer="1 decoding="async"></picture></div></div>
-        <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/hero-3-1600.webp 1600w, assets/images/hero/hero-3-1200.webp 1200w, assets/images/hero/hero-3-768.webp 768w" sizes="100vw"><img src="assets/images/hero/hero-3.jpg" alt="Massage table dressed with ivory linens, rolled towels, oil and a lit candle" width="1600" height="900" loading="lazy" data-defer="1 decoding="async"></picture></div></div>
-        <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/hero-4-1600.webp 1600w, assets/images/hero/hero-4-1200.webp 1200w, assets/images/hero/hero-4-768.webp 768w" sizes="100vw"><img src="assets/images/hero/hero-4.jpg" alt="Guest in a spa robe resting on a treatment table with herbal tea in a quiet lounge" width="1600" height="900" loading="lazy" data-defer="1 decoding="async"></picture></div></div>
+        <div class="hero-slide is-active"><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/hero-1-1600.webp 1600w, assets/images/hero/hero-1-1200.webp 1200w, assets/images/hero/hero-1-768.webp 768w" sizes="100vw"><img src="assets/images/hero/hero-1.jpg" alt="Massage therapist working on a client's shoulders in a candlelit treatment room at Paradise Point in Nairobi" width="1600" height="900" loading="eager" style="--focal:58% 44%" fetchpriority="high" decoding="async"></picture></div></div>
+        <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/hero-2-1600.webp 1600w, assets/images/hero/hero-2-1200.webp 1200w, assets/images/hero/hero-2-768.webp 768w" sizes="100vw"><img src="assets/images/hero/hero-2.jpg" alt="Couples massage room with two treatment tables, candles and eucalyptus at Paradise Point" width="1600" height="900" loading="lazy" data-defer="1" decoding="async"></picture></div></div>
+        <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/hero-3-1600.webp 1600w, assets/images/hero/hero-3-1200.webp 1200w, assets/images/hero/hero-3-768.webp 768w" sizes="100vw"><img src="assets/images/hero/hero-3.jpg" alt="Massage table dressed with ivory linens, rolled towels, oil and a lit candle" width="1600" height="900" loading="lazy" data-defer="1" decoding="async"></picture></div></div>
+        <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/hero-4-1600.webp 1600w, assets/images/hero/hero-4-1200.webp 1200w, assets/images/hero/hero-4-768.webp 768w" sizes="100vw"><img src="assets/images/hero/hero-4.jpg" alt="Guest in a spa robe resting on a treatment table with herbal tea in a quiet lounge" width="1600" height="900" loading="lazy" data-defer="1" decoding="async"></picture></div></div>
       </div>
 
       <div class="container hero-content">

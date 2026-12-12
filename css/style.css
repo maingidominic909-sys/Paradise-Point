@@ -364,12 +364,16 @@ strong, b { font-weight: 600; }
 /* ---------- 7. Loader ---------- */
 #loader {
   position: fixed; inset: 0; z-index: 5000;
-  display: grid; place-items: center; text-align: center;
+  /* Hidden until js/script.js mounts the entrance screen. Without JavaScript
+     (blocked, failed, disabled, slow network) the hero is visible instead of a
+     full-screen overlay that can never be dismissed. */
+  display: none; place-items: center; text-align: center;
   background: var(--forest-900);
   color: var(--ivory);
   overflow: hidden;
   transition: opacity .9s var(--ease), visibility .9s;
 }
+#loader.is-open { display: grid; }
 #loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .loader-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
 .loader-shade {
@@ -1449,12 +1453,17 @@ strong, b { font-weight: 600; }
 .included p { font-size: .88rem; color: var(--text-soft); }
 
 /* ---------- 21. Motion & accessibility ---------- */
+/* Scroll reveals and hero entrance only arm themselves once the script has
+   run. If js/script.js is blocked or fails, content stays visible. */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity .95s var(--ease-out), transform .95s var(--ease-out);
   will-change: opacity, transform;
 }
+.reveal.in { opacity: 1; transform: none; }
+/* No-JS safety: if the script never runs, nothing stays invisible. */
+html:not(.js) .reveal { opacity: 1; transform: none; }
 .reveal.in { opacity: 1; transform: none; }
 .reveal-d1 { transition-delay: .09s; }
 .reveal-d2 { transition-delay: .18s; }
@@ -1522,3 +1531,11 @@ strong, b { font-weight: 600; }
 .media-heading { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 1.2rem; }
 .note-line.left { text-align: left; margin-top: 1rem; }
 .panel.stack { margin-top: 1.6rem; }
+
+/* If js/script.js never executes the document keeps the default (no .js class)
+   and every script-driven reveal stays visible. */
+html:not(.js) .hero-enter .hero-eyebrow,
+html:not(.js) .hero-enter .hero-content h1,
+html:not(.js) .hero-enter .hero-content .lead,
+html:not(.js) .hero-enter .hero-actions,
+html:not(.js) .hero-enter .hero-meta { opacity: 1; transform: none; }

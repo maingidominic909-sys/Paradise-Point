@@ -86,6 +86,13 @@
       .hero-content .lead{font-size:clamp(1rem,1.3vw,1.1rem);max-width:46ch}
     }
   </style>
+  <noscript><style>
+    /* No JavaScript: reveal everything the script would otherwise animate in. */
+    .reveal, .reveal-d1, .reveal-d2, .reveal-d3 { opacity: 1 !important; transform: none !important; }
+    .hero-enter .hero-eyebrow, .hero-enter .hero-content h1, .hero-enter .hero-content .lead,
+    .hero-enter .hero-actions, .hero-enter .hero-meta { opacity: 1 !important; transform: none !important; }
+    .js-only { display: none !important; }
+  </style></noscript>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 
