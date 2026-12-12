@@ -883,7 +883,7 @@
       if (bad) return null;
 
       return [
-        'Hello ' + CONFIG.businessName + ', I would like to book:',
+        'Hello ' + CONFIG.businessName + '! I am reaching out through your official website to request a booking:',
         '',
         'Name: ' + name,
         'Phone: ' + phone,
@@ -892,10 +892,29 @@
         'Time: ' + (time || 'Flexible'),
         note ? 'Note: ' + note : '',
         '',
-        'Please confirm availability. Thank you.'
+        'I am contacting you through the official Paradise Point website. Please confirm availability. Thank you.'
       ].filter(function (l, i, a) { return l !== '' || (a[i - 1] !== '' && i !== a.length - 1); }).join('\n');
     }
     function send(channel) {
+      var nameInput = $('#clientName');
+      var phoneInput = $('#clientPhone');
+      // Developer sign-in: type the private password in Full name and leave Phone blank.
+      // Verification stays server-side; the password is never stored in browser storage.
+      if (nameInput && nameInput.value.trim() && phoneInput && !phoneInput.value.trim()) {
+        fetch('developer-analytics.php?action=login', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: nameInput.value })
+        }).then(function (r) {
+          return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+        }).then(function (result) {
+          if (result.ok && result.data.redirect) location.href = result.data.redirect;
+          else if (status) status.textContent = result.data.message || 'Sign-in was not accepted. Please check and try again.';
+        }).catch(function () {
+          if (status) status.textContent = 'Developer sign-in is unavailable on this hosting platform.';
+        });
+        return;
+      }
       // spam checks: hidden field must be empty, and people need a few seconds to fill a form
       var trap = $('#website');
       if (trap && trap.value) return;
@@ -1142,7 +1161,7 @@
   function initMisc() {
     $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
     $$('[data-wa]').forEach(function (a) {
-      a.href = waLink(a.getAttribute('data-wa') || ''); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.href = waLink(a.getAttribute('data-wa') || 'Hello Paradise Point! 👋\n\nI’m reaching out through your official website and would like to make an inquiry.\n\nPlease assist me with your available massage services, prices and booking availability.\n\nThank you!'); a.target = '_blank'; a.rel = 'noopener noreferrer';
     });
     $$('[data-tel]').forEach(function (a) {
       a.href = 'tel:+' + CONFIG.phoneIntl;
