@@ -28,7 +28,7 @@ header('Referrer-Policy: no-referrer');
 
 const PP_PASSWORD_HASH = '$2y$12$3oiy7ejzBXpLwJle0NAbBOJtiZYUI3a50H5v1XLFrIhIINd4Te41C';
 const PP_DATA_DIR = __DIR__ . '/private-analytics';
-const PP_SESSION_TTL = 28800;
+const PP_SESSION_TTL = 600; // 10-minute idle fallback if the browser closes unexpectedly
 
 function pp_reply(int $status, array $payload): void {
     http_response_code($status);
@@ -51,9 +51,11 @@ function pp_write_json(string $path, array $data): bool {
     return $ok !== false && @rename($tmp, $path);
 }
 function pp_authenticated(): bool {
-    return !empty($_SESSION['pp_dev_auth'])
+    $valid = !empty($_SESSION['pp_dev_auth'])
         && !empty($_SESSION['pp_dev_auth_at'])
         && (time() - (int)$_SESSION['pp_dev_auth_at']) < PP_SESSION_TTL;
+    if ($valid) $_SESSION['pp_dev_auth_at'] = time();
+    return $valid;
 }
 function pp_body(): array {
     $raw = file_get_contents('php://input');
