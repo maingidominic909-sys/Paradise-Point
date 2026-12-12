@@ -5,9 +5,12 @@
   "scope": {
     "seo_keywords": 200,
     "google_search_queries": 200,
-    "duplicate_policy": "Normalized duplicates removed within each list; exact phrase matches found in the currently fetched core page content excluded.",
+    "duplicate_policy": "Normalized duplicates removed within each list; exact phrase matches found in the currently fetched core page content excluded from the new lists. Previously existing phrases are recorded separately to show cumulative totals.",
     "location_note": "Neighbourhood terms are discovery/search targets, not claims that Paradise Point operates branches in those neighbourhoods. Confirm actual service coverage and travel distance before publishing location-specific claims.",
-    "service_note": "Only use a service phrase on a public page if that treatment is currently offered and accurately described in the live menu."
+    "service_note": "Only use a service phrase on a public page if that treatment is currently offered and accurately described in the live menu.",
+    "previously_existing_targets": 29,
+    "total_documented_search_targets": 429,
+    "total_note": "The cumulative documented count combines the new 200 SEO keywords, new 200 natural-language Google queries, and previously recorded core/site search targets. Other earlier SEO work (technical SEO, crawler support, AI/search discovery platforms, local SEO metadata and structured data) is not counted as individual phrases."
   },
   "seo_keywords": [
     "Swedish massage booking Nairobi",
@@ -418,5 +421,36 @@
     "Create new landing pages only where the business can provide distinct, accurate information and a genuinely useful visitor experience.",
     "Do not claim a branch, local address, professional licence, treatment outcome, availability, discount, gift voucher, or service unless verified by the business.",
     "Review prices, opening hours, booking methods, service menu, and location before publishing changes to customer-facing pages."
+  ],
+  "previously_existing_search_targets": [
+    "Massage spa in Nairobi",
+    "Best massage services in Nairobi",
+    "Deep tissue massage Nairobi",
+    "Couples massage Nairobi",
+    "Swedish massage Nairobi",
+    "Full body massage Nairobi",
+    "Spa treatment prices in Nairobi",
+    "Massage booking in Nairobi",
+    "best massage place in Kilimani",
+    "massage spa Kilimani",
+    "massage parlour Kilimani",
+    "best massage spa in Westlands",
+    "massage near Westlands",
+    "full body massage Westlands",
+    "massage spa Lavington",
+    "massage place Kileleshwa",
+    "massage Hurlingham",
+    "spa near Yaya Centre",
+    "massage spa Upper Hill",
+    "massage in Nairobi CBD",
+    "massage spa Karen",
+    "massage place Lang’ata",
+    "massage spa Parklands",
+    "massage place Runda",
+    "massage spa South B",
+    "massage South C Nairobi",
+    "massage near Ngong Road",
+    "masaji Nairobi",
+    "spa ya masaji Nairobi"
   ]
 }
