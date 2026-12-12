@@ -52,10 +52,13 @@
   /* ------------------------------------------------------------------
      1. SECURITY (browser side). Server headers live in .htaccess
      ------------------------------------------------------------------ */
-  // Stop other websites from showing this site inside a hidden frame (clickjacking)
-  if (window.top !== window.self) {
-    try { window.top.location = window.self.location; } catch (e) { document.documentElement.style.display = 'none'; }
-  }
+  // NOTE: clickjacking protection is done with response headers
+  // (X-Frame-Options / Content-Security-Policy frame-ancestors in .htaccess),
+  // not here. The previous version of this script tried to break out of any
+  // iframe with window.top.location, and then set this document to
+  // display:none when that was blocked - which left the whole page blank in
+  // legitimate embedded contexts such as previews, Google cache and some
+  // link-preview renderers. That behaviour has been removed on purpose.
   // Clean any text typed by a visitor before it is used
   function clean(str, max) {
     return String(str || '')
@@ -191,7 +194,13 @@
   function initLoader() {
     var loader = $('#loader');
     if (!loader) { startMusic(); return; }
-    var seen = store.get('pp_entered', true) === '1';
+    // Inside an iframe (live previews, embedded previews, some social in-app
+    // browsers) skip the entrance screen: autoplaying sound is blocked there
+    // anyway, and a gate that waits for a click looks like a blank page. The
+    // full experience is unchanged when the site is opened directly.
+    var embedded = window.top !== window.self;
+    var seen = embedded || store.get('pp_entered', true) === '1';
+    if (embedded) { store.set('pp_entered', '1', true); }
     if (seen) {
       loader.remove();
       document.body.classList.remove('is-loading');
