@@ -47,6 +47,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/og/visitors-1600x900.jpg</image:loc>
+      <image:title>A spa guide for visitors to Kenya</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://paradisepoint.co.ke/assets/images/about/atmosphere.jpg</image:loc>
       <image:title>Treatment room at Paradise Point, Nairobi</image:title>
     </image:image>

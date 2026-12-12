@@ -41,6 +41,25 @@
   };
 
   var closeMenu = function () {};
+
+  /* First-touch landing page, used only as an analytics parameter. Session
+     storage only, and never sent unless the visitor has accepted analytics. */
+  (function recordLanding() {
+    if (store.get('pp_first_path', true)) return;
+    var file = location.pathname.split('/').pop() || 'index.html';
+    var group = 'core';
+    if (/international-visitors|relax-after-long-flight|couples-massage-nairobi|safari-massage-nairobi|business-travellers/.test(file)) {
+      group = 'international';
+    } else if (/^(swedish-vs-deep|first-massage|how-to-book)|guides\.html/.test(file)) {
+      group = 'guide';
+    } else if (/services|contact/.test(file)) {
+      group = 'conversion';
+    }
+    try {
+      store.set('pp_first_path', file, true);
+      store.set('pp_first_page_type', group, true);
+    } catch (e) {}
+  })();
   var cleanups = [];
   function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch (e) {} } }
   function markActive() {
@@ -839,10 +858,19 @@
         if (!channel) return;
         var eventName = channel === 'phone' ? 'book_call' : channel === 'sms' ? 'book_sms'
           : channel === 'whatsapp' ? 'book_whatsapp' : channel === 'maps' ? 'get_directions' : 'contact_email';
-        track(eventName, {
+        var params = {
           link_location: (a.closest('footer') ? 'footer' : a.closest('.site-header') ? 'header' : 'page'),
           page_path: location.pathname
-        });
+        };
+        // Attribution: which page first brought this visitor into the site, and
+        // what kind of page it was. First-touch values live for the session, so
+        // an international landing page can be credited with a later booking
+        // click even after the visitor browses to services or contact.
+        var firstPath = store.get('pp_first_path', true);
+        var firstType = store.get('pp_first_page_type', true);
+        if (firstPath) params.first_landing_page = firstPath;
+        if (firstType) params.first_page_type = firstType;
+        track(eventName, params);
       }, { passive: true });
     }
   }
