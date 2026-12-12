@@ -165,7 +165,7 @@
     if (!audio) {
       audio = new Audio(CONFIG.musicFile);
       audio.loop = true;
-      audio.preload = 'auto';
+      audio.preload = 'metadata';
       audio.volume = 0;
       var t = parseFloat(store.get('pp_music_t', true));
       audio.addEventListener('loadedmetadata', function () {
@@ -207,7 +207,9 @@
      ------------------------------------------------------------------ */
   function initLoader() {
     var loader = $('#loader');
-    if (!loader) { startMusic(); return; }
+    // The ambient track belongs to the entrance screen. On the other pages it
+    // used to load a 1.4 MB MP3 that could never autoplay anyway.
+    if (!loader) return;
     // Inside an iframe (live previews, embedded previews, some social in-app
     // browsers) skip the entrance screen: autoplaying sound is blocked there
     // anyway, and a gate that waits for a click looks like a blank page. The
