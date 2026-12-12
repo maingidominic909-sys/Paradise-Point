@@ -711,7 +711,7 @@
       var c = e.target.getAttribute && e.target.getAttribute('data-c');
       if (!c) return;
       if (c !== 'later') store.set('pp_cookie_choice', c);
-      if (c === 'all') loadAnalytics();
+      if (c === 'all') { loadAnalytics(); sendDeveloperEvent('page_view'); }
       box.classList.remove('show');
       setTimeout(function () { box.remove(); }, 800);
     });
