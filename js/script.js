@@ -600,6 +600,8 @@
     var mins = n.h * 60 + n.m;
     return mins >= h[0] * 60 && mins < h[1] * 60;
   }
+  // Standard attribution message for visitors who open WhatsApp from the website.
+  var websiteWhatsAppMessage = 'Hello Paradise Point! 👋\n\nI’m reaching out through your official website and would like to make an inquiry.\n\nPlease assist me with your available massage services, prices and booking availability.\n\nThank you!';
   function waLink(text) {
     return 'https://wa.me/' + CONFIG.phoneIntl + (text ? '?text=' + encodeURIComponent(text) : '');
   }
@@ -620,7 +622,7 @@
     var b = document.createElement('a');
     b.className = 'live-badge';
     b.target = '_blank'; b.rel = 'noopener noreferrer';
-    b.href = waLink('Hello ' + CONFIG.businessName + ', I would like to ask about a massage.');
+    b.href = waLink(websiteWhatsAppMessage);
     b.setAttribute('aria-live', 'polite');
     b.innerHTML = '<span class="live-dot" aria-hidden="true"></span><span><span class="live-title"></span><small class="live-sub"></small></span>';
     document.body.appendChild(b);
@@ -888,6 +890,7 @@
 
       return [
         'Hello ' + CONFIG.businessName + ', I would like to book:',
+        'I’m reaching out through your official website.',
         '',
         'Name: ' + name,
         'Phone: ' + phone,
@@ -1146,8 +1149,8 @@
   }
   function initMisc() {
     $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
-    $$('[data-wa]').forEach(function (a) {
-      a.href = waLink(a.getAttribute('data-wa') || ''); a.target = '_blank'; a.rel = 'noopener noreferrer';
+    $('[data-wa]').forEach(function (a) {
+      a.href = waLink(websiteWhatsAppMessage); a.target = '_blank'; a.rel = 'noopener noreferrer';
     });
     $$('[data-tel]').forEach(function (a) {
       a.href = 'tel:+' + CONFIG.phoneIntl;
