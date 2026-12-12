@@ -1,32 +1,88 @@
 (function(){
+ 'use strict';
  const $=id=>document.getElementById(id);
- const labels={page_view:'Page view',whatsapp_click:'WhatsApp link',phone_click:'Phone link',booking_link_click:'Booking link',maps_click:'Directions',booking_request_whatsapp:'Booking via WhatsApp',booking_request_call:'Booking call',booking_request_sms:'Booking SMS',other_contact_click:'Other contact'};
- function set(id,v){$(id).textContent=String(v??0)}
- function list(el,obj,format){
-  const entries=Object.entries(obj||{}).filter(x=>x[1]>0);
-  if(!entries.length){el.innerHTML='<p class="empty">No activity recorded yet.</p>';return}
-  const max=Math.max(...entries.map(x=>x[1]),1);
-  el.innerHTML=entries.map(([name,n])=>'<div class="barrow"><span>'+format(name)+'</span><strong>'+n+'</strong><div class="bar"><i style="width:'+Math.max(3,n/max*100)+'%"></i></div></div>').join('');
+ const labels={page_view:'Page view',whatsapp_click:'WhatsApp link',phone_click:'Phone link',booking_link_click:'Booking link',maps_click:'Directions',link_click:'Link click',button_click:'Button click',booking_request_whatsapp:'Booking via WhatsApp',booking_request_call:'Booking call',booking_request_sms:'Booking SMS',other_contact_click:'Other contact'};
+ const number=n=>new Intl.NumberFormat('en-KE').format(Number(n)||0);
+ function status(message,type){const el=$('status');el.textContent=message;el.className='status'+(type?' '+type:'');}
+ function renderBars(id,obj){
+  const el=$(id);el.replaceChildren();
+  const entries=Object.entries(obj||{}).filter(([,v])=>Number(v)>0);
+  if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='No activity recorded yet.';el.append(p);return;}
+  const max=Math.max(...entries.map(([,v])=>Number(v)),1);
+  entries.forEach(([name,value])=>{
+   const row=document.createElement('div');row.className='barrow';
+   const label=document.createElement('span');label.className='name';label.textContent=name;
+   const count=document.createElement('strong');count.textContent=number(value);
+   const track=document.createElement('div');track.className='bar';
+   const fill=document.createElement('i');fill.style.width=Math.max(3,Number(value)/max*100)+'%';
+   track.append(fill);row.append(label,count,track);el.append(row);
+  });
+ }
+ function renderDaily(data){
+  const el=$('daily');el.replaceChildren();
+  const days=Array.isArray(data)?data:[];
+  const peak=Math.max(1,...days.map(x=>(Number(x.views)||0)+(Number(x.clicks)||0)));
+  days.forEach(item=>{
+   const day=document.createElement('div');day.className='day';
+   const bars=document.createElement('div');bars.className='day-bars';
+   const views=document.createElement('i');views.title=number(item.views)+' page views';views.style.height=Math.max(2,(Number(item.views)||0)/peak*100)+'%';
+   const clicks=document.createElement('i');clicks.className='clicks';clicks.title=number(item.clicks)+' clicks';clicks.style.height=Math.max(2,(Number(item.clicks)||0)/peak*100)+'%';
+   bars.append(views,clicks);
+   const label=document.createElement('label');label.textContent=(item.day||'').slice(5);
+   label.title=item.day||'';day.append(bars,label);el.append(day);
+  });
+  if(!days.length){const p=document.createElement('p');p.className='empty';p.textContent='No activity recorded yet.';el.append(p);}
+ }
+ function renderRecent(rows){
+  const body=$('recent');body.replaceChildren();
+  if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.className='empty';td.textContent='No activity recorded yet. Once analytics consent is accepted, visits and clicks will appear here.';tr.append(td);body.append(tr);return;}
+  rows.forEach(item=>{
+   const tr=document.createElement('tr');
+   const date=new Date(item.at);
+   const values=[
+    Number.isNaN(date.getTime())?'—':new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'}).format(date),
+    labels[item.event]||String(item.event||'Activity'),
+    item.page||'—',item.label||'—',item.source||'—'
+   ];
+   values.forEach((value,index)=>{const td=document.createElement('td');td.textContent=value;if(index===1){const pill=document.createElement('span');pill.className='pill';pill.textContent=value;td.replaceChildren(pill);}tr.append(td);});
+   body.append(tr);
+  });
  }
  async function load(){
   try{
-   const r=await fetch('/developer-analytics.php?action=summary',{credentials:'same-origin',cache:'no-store'});
-   if(r.status===401){location.replace('/contact.html#booking');return}
-   const j=await r.json();if(!j.ok)throw new Error('Unable to load');
-   const s=j.summary;set('visitors',s.visitors);set('sessions',s.sessions);set('pageviews',s.counts.page_view||0);set('whatsapp',s.whatsapp);set('phone',s.phone);set('booking',s.booking_links);
-   list($('pages'),s.pages,n=>n);
-   list($('clicks'),s.clicks,n=>n);
-   const daily=s.daily||[];const peak=Math.max(...daily.map(x=>x.views+x.clicks),1);
-   $('daily').innerHTML=daily.map(x=>'<div class="barrow"><span>'+x.day+'</span><strong>'+x.views+' views · '+x.clicks+' clicks</strong><div class="bar"><i style="width:'+Math.max(2,(x.views+x.clicks)/peak*100)+'%"></i></div></div>').join('')||'<p class="empty">No activity recorded yet.</p>';
-   const rows=s.recent||[];
-   $('recent').innerHTML=rows.length?rows.map(x=>{
-    const d=new Date(x.at);const time=new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'}).format(d);
-    return '<tr><td>'+time+'</td><td><span class="pill">'+(labels[x.event]||x.event)+'</span></td><td></td><td></td><td></td></tr>';
-   }).join(''):'<tr><td colspan="5" class="empty">No activity recorded yet. Accept analytics on the public site and test a few pages.</td></tr>';
-   rows.forEach((x,i)=>{const tr=$('recent').rows[i];if(!tr)return;tr.cells[2].textContent=x.page||'';tr.cells[3].textContent=x.label||'—';tr.cells[4].textContent=x.source||'—'});
-   $('status').textContent='Updated '+new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'}).format(new Date())+' · Last 30 days';
-  }catch(e){$('status').textContent='Could not load analytics. Check that PHP is enabled and the private storage folder is writable.'}
+   const response=await fetch('/developer-analytics.php?action=summary',{credentials:'same-origin',cache:'no-store'});
+   if(response.status===401){location.replace('/contact.html#booking');return;}
+   const result=await response.json();if(!response.ok||!result.ok)throw new Error('Analytics could not be loaded.');
+   const s=result.summary||{};
+   $('visitors').textContent=number(s.visitors);$('sessions').textContent=number(s.sessions);
+   $('pageviews').textContent=number((s.counts||{}).page_view);
+   $('whatsapp').textContent=number(s.whatsapp);$('phone').textContent=number(s.phone);$('booking').textContent=number(s.booking_links);
+   renderDaily(s.daily);renderBars('pages',s.pages);renderBars('clicks',s.clicks);renderRecent(s.recent||[]);
+   status('Updated '+new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'}).format(new Date())+' · Rolling 30 days');
+  }catch(error){status('Could not load analytics. Check PHP and the private storage folder permissions.','error');}
  }
- $('logout').addEventListener('click',async()=>{try{await fetch('/developer-analytics.php?action=logout',{method:'POST',credentials:'same-origin'})}finally{location.replace('/contact.html#booking')}});
+ $('reset').addEventListener('click',async function(){
+  const button=this;
+  button.disabled=true;
+  button.innerHTML='↻ <span>Resetting…</span>';
+  status('Clearing all recorded visitor and click data…');
+  try{
+   const response=await fetch('/developer-analytics.php?action=reset',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:'{}'});
+   const result=await response.json();
+   if(response.status===401){location.replace('/contact.html#booking');return;}
+   if(!response.ok||!result.ok)throw new Error(result.message||'Reset failed.');
+   $('visitors').textContent='0';$('sessions').textContent='0';$('pageviews').textContent='0';
+   $('whatsapp').textContent='0';$('phone').textContent='0';$('booking').textContent='0';
+   renderDaily(Array.isArray(result.daily)?result.daily:[]);
+   renderBars('pages',{});renderBars('clicks',{});renderRecent([]);
+   status('Analytics successfully reset. New visitor activity will start counting from zero.','success');
+  }catch(error){status(error.message||'Could not reset analytics. Please try again.','error');}
+  finally{button.disabled=false;button.innerHTML='↻ <span>Reset data</span>';}
+ });
+ $('logout').addEventListener('click',async function(){
+  this.disabled=true;
+  try{await fetch('/developer-analytics.php?action=logout',{method:'POST',credentials:'same-origin'});}
+  finally{location.replace('/contact.html#booking');}
+ });
  load();
 })();
