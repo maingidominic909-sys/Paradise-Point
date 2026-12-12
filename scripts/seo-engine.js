@@ -51,6 +51,15 @@ const pages = listPages();
 const issues = [];
 const seenTitles = new Map(), seenDescriptions = new Map(), seenCanonicals = new Map();
 const pageData = [];
+const existingImageEntries = new Map();
+try {
+  const oldXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  for (const block of oldXml.matchAll(/<url>([\\s\\S]*?)<\\/url>/gi)) {
+    const loc = (block[1].match(/<loc>([\\s\\S]*?)<\\/loc>/i) || [,''])[1].trim();
+    const images = [...block[1].matchAll(/<image:loc>([\\s\\S]*?)<\\/image:loc>/gi)].map(m => m[1].trim());
+    if (loc && images.length) existingImageEntries.set(loc, images);
+  }
+} catch {}
 for (const file of pages) {
   const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
   const title = (html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [,''])[1].replace(/\s+/g, ' ').trim();
@@ -102,12 +111,22 @@ for (const file of pages) {
   pageData.push({ file, url: pageUrl(file), lastmod: lastModified(file), noindex: robots.includes('noindex') });
 }
 const indexable = pageData.filter(p => !p.noindex);
-const xml = [
+const xmlLines = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...indexable.map(p => '  <url><loc>' + escapeXml(p.url) + '</loc><lastmod>' + p.lastmod + '</lastmod></url>'),
-  '</urlset>', ''
-].join('\n');
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+];
+for (const page of indexable) {
+  const oldImages = existingImageEntries.get(page.url) || [];
+  const html = fs.readFileSync(path.join(ROOT, page.file), 'utf8');
+  const ogImageTag = (html.match(/<meta\\b(?=[^>]*\\bproperty\\s*=\\s*["']og:image["'])[^>]*>/i) || [,''])[0];
+  const ogImage = attr(ogImageTag, 'content');
+  const images = [...new Set([...oldImages, ...(ogImage ? [ogImage] : [])])].slice(0, 10);
+  xmlLines.push('  <url>', '    <loc>' + escapeXml(page.url) + '</loc>', '    <lastmod>' + page.lastmod + '</lastmod>');
+  for (const imageUrl of images) xmlLines.push('    <image:image><image:loc>' + escapeXml(imageUrl) + '</image:loc></image:image>');
+  xmlLines.push('  </url>');
+}
+xmlLines.push('</urlset>', '');
+const xml = xmlLines.join('\\n');
 const txt = indexable.map(p => p.url).join('\n') + '\n';
 if (writeSitemaps) {
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
