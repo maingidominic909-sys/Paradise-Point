@@ -422,9 +422,12 @@ strong, b { font-weight: 600; }
 
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .brand { display: flex; align-items: center; flex: none; }
-.brand img, .brand svg { display: block; height: 42px; width: auto; transition: height .45s var(--ease), opacity .3s; }
-.site-header.scrolled .brand img, .site-header.scrolled .brand svg { height: 36px; }
-@media (max-width: 420px) { .brand img, .brand svg { height: 36px; } }
+/* The brand is a real 2:1 artwork lockup (emblem + script wordmark), not a
+   mark with separate type, so it needs a little more height than a glyph
+   would in order for the wordmark to stay legible on a dark hero. */
+.brand img, .brand svg { display: block; height: 52px; width: auto; transition: height .45s var(--ease), opacity .3s; }
+.site-header.scrolled .brand img, .site-header.scrolled .brand svg { height: 44px; }
+@media (max-width: 420px) { .brand img, .brand svg { height: 40px; } }
 
 .main-nav { display: none; }
 .main-nav ul { display: flex; align-items: center; gap: .1rem; }
@@ -1341,7 +1344,7 @@ strong, b { font-weight: 600; }
 .footer-grid { display: grid; gap: 2.6rem; padding-bottom: 3.2rem; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
 @media (min-width: 960px) { .footer-grid { grid-template-columns: 1.55fr .85fr 1.1fr; gap: 3rem 4rem; } }
-.site-footer .f-logo { height: 46px; width: auto; margin-bottom: 1.3rem; }
+.site-footer .f-logo { height: 54px; width: auto; margin-bottom: 1.3rem; }
 .site-footer p { font-size: .92rem; line-height: 1.7; max-width: 34ch; }
 .site-footer h4 {
   color: var(--ivory);
