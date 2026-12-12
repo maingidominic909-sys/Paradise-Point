@@ -157,4 +157,14 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/for-hotels-and-concierges.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/og/partners-1600x900.jpg</image:loc>
+      <image:title>Massage information for Nairobi hotels and concierges</image:title>
+    </image:image>
+  </url>
 </urlset>

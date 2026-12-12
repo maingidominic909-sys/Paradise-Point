@@ -55,9 +55,33 @@
     } else if (/services|contact/.test(file)) {
       group = 'conversion';
     }
+    // Referrer bucket: which travel directory or search engine sent the visit.
+    // Recorded as a coarse label, never the full referring URL.
+    var ref = 'direct';
+    try {
+      var r = document.referrer;
+      if (r) {
+        var host = new URL(r).hostname.replace(/^www\./, '');
+        if (/google\./.test(host)) ref = 'google';
+        else if (/bing\./.test(host)) ref = 'bing';
+        else if (/tripadvisor\./.test(host)) ref = 'tripadvisor';
+        else if (/getyourguide\./.test(host)) ref = 'getyourguide';
+        else if (/viator\./.test(host)) ref = 'viator';
+        else if (/yelp\./.test(host)) ref = 'yelp';
+        else if (/foursquare\./.test(host)) ref = 'foursquare';
+        else if (/tiktok\./.test(host)) ref = 'tiktok';
+        else if (/instagram\./.test(host)) ref = 'instagram';
+        else if (/facebook\./.test(host)) ref = 'facebook';
+        else if (/pinterest\./.test(host)) ref = 'pinterest';
+        else if (/youtube\./.test(host)) ref = 'youtube';
+        else if (/apple\.|maps\./.test(host)) ref = 'maps';
+        else ref = 'other';
+      }
+    } catch (e) {}
     try {
       store.set('pp_first_path', file, true);
       store.set('pp_first_page_type', group, true);
+      store.set('pp_first_referrer', ref, true);
     } catch (e) {}
   })();
   var cleanups = [];
@@ -870,6 +894,8 @@
         var firstType = store.get('pp_first_page_type', true);
         if (firstPath) params.first_landing_page = firstPath;
         if (firstType) params.first_page_type = firstType;
+        var firstRef = store.get('pp_first_referrer', true);
+        if (firstRef) params.first_referrer = firstRef;
         track(eventName, params);
       }, { passive: true });
     }

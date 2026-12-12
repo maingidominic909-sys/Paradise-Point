@@ -1682,3 +1682,46 @@ html:not(.js) .hero-enter .hero-meta { opacity: 1; transform: none; }
 
 /* Supporting line under a section heading. */
 .lead-narrow { max-width: 560px; color: var(--text-soft); font-size: 1rem; margin-top: .7rem; }
+
+/* Indicative foreign-currency column. Deliberately quieter than the KES price
+   so the shilling figure always reads as the authoritative one. */
+.price-table .approx { font-weight: 400; font-size: .84rem; color: var(--text-soft); opacity: .9; white-space: normal; }
+.price-table .fx-v { display: inline-block; margin-right: .55rem; }
+.price-table .fx-v:last-child { margin-right: 0; }
+.price-table .fx-v b { font-weight: 600; font-size: .78em; letter-spacing: .04em; color: var(--gold-700); }
+
+/* Below 640px a four-column price table cannot stay legible, so each row
+   becomes a small card: treatment, time, then the KES price with its
+   estimates underneath. No value is hidden. */
+@media (max-width: 640px) {
+  .price-table.has-fx, .price-table.has-fx tbody { display: block; }
+  .price-table.has-fx thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .price-table.has-fx caption { display: block; padding: 0 .2rem .7rem; }
+  .price-table.has-fx tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .15rem .8rem;
+    padding: 1rem .95rem;
+    border-bottom: 1px solid rgba(15, 39, 32, .08);
+  }
+  .price-table.has-fx tr:last-child { border-bottom: 0; }
+  .price-table.has-fx th, .price-table.has-fx td { display: block; border: 0; padding: 0; }
+  .price-table.has-fx tbody th { grid-column: 1; font-size: .98rem; line-height: 1.35; }
+  .price-table.has-fx td:nth-of-type(1) { grid-column: 1; font-size: .8rem; }
+  .price-table.has-fx td.num {
+    grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; font-size: .95rem;
+  }
+  .price-table.has-fx td.approx {
+    grid-column: 1 / -1; grid-row: 3; text-align: left; margin-top: .45rem; font-size: .8rem;
+  }
+  .price-table.has-fx td:nth-of-type(1) { grid-row: 2; }
+  .price-table.has-fx .fx-v { margin-right: .7rem; }
+}
+.fx-note {
+  font-size: .8rem;
+  color: var(--text-soft);
+  border-left: 2px solid rgba(201, 162, 74, .45);
+  padding-left: .9rem;
+  margin-top: .9rem;
+  max-width: 62ch;
+}
