@@ -29,7 +29,7 @@ const PP_PASSWORD_HASH = '$2y$12$3oiy7ejzBXpLwJle0NAbBOJtiZYUI3a50H5v1XLFrIhIINd
 const PP_DATA_DIR = __DIR__ . '/private-analytics';
 const PP_SESSION_TTL = 28800;
 
-function pp_reply(int $status, array $payload): never {
+function pp_reply(int $status, array $payload): void {
     http_response_code($status);
     echo json_encode($payload, JSON_UNESCAPED_SLASHES);
     exit;
@@ -151,7 +151,7 @@ if ($action === 'event' && $method === 'POST') {
 
 if ($action === 'summary' && $method === 'GET') {
     if (!pp_authenticated()) pp_reply(401, ['ok' => false]);
-    if (!pp_data_dir()) pp_reply(200, ['ok' => true, 'summary' => ['events' => 0, 'visitors' => 0, 'sessions' => 0, 'whatsapp' => 0, 'phone' => 0, 'booking_links' => 0, 'pages' => [], 'actions' => [], 'recent' => []]]);
+    if (!pp_data_dir()) pp_reply(200, ['ok' => true, 'summary' => ['events' => 0, 'visitors' => 0, 'sessions' => 0, 'whatsapp' => 0, 'phone' => 0, 'booking_links' => 0, 'counts' => [], 'pages' => [], 'actions' => [], 'clicks' => [], 'daily' => [], 'recent' => []]]);
     $file = PP_DATA_DIR . '/events.jsonl';
     $rows = [];
     if (is_file($file)) {
