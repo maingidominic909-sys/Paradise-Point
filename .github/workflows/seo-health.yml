@@ -1,0 +1,35 @@
+name: Paradise Point SEO Health
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'scripts/**'
+      - 'sitemap.xml'
+      - 'sitemap.txt'
+      - 'robots.txt'
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Generate SEO report and current sitemaps
+        env:
+          SEO_REPORT_PATH: seo-health-report.json
+        run: node scripts/seo-engine.js --write-sitemaps
+      - name: Upload SEO health report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paradise-point-seo-health-report
+          path: seo-health-report.json
+          if-no-files-found: warn
