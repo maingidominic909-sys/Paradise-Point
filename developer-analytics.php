@@ -192,6 +192,7 @@ if ($action === 'summary' && $method === 'GET') {
         'counts' => $counts,
         'pages' => array_slice($pages, 0, 10, true),
         'actions' => $actions,
+        'clicks' => array_slice($clicks, 0, 10, true),
         'recent' => $recent
     ]]);
 }
