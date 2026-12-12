@@ -19,8 +19,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://paradisepoint.co.ke/assets/images/services/service-01.jpg</image:loc>
+      <image:loc>https://paradisepoint.co.ke/assets/images/services/swedish.jpg</image:loc>
       <image:title>Swedish massage in Nairobi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/services/couples.jpg</image:loc>
+      <image:title>Couples massage room at Paradise Point</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/services/deep-tissue.jpg</image:loc>
+      <image:title>Deep tissue massage in Nairobi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/services/signature.jpg</image:loc>
+      <image:title>The Paradise Point Signature massage</image:title>
     </image:image>
   </url>
   <url>
@@ -28,6 +40,92 @@
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/international-visitors.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/about/atmosphere.jpg</image:loc>
+      <image:title>Treatment room at Paradise Point, Nairobi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/guides.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/couples-massage-nairobi.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/gallery/tables.jpg</image:loc>
+      <image:title>Two treatment tables side by side for couples massage</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/relax-after-long-flight-nairobi.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/about/atmosphere.jpg</image:loc>
+      <image:title>Quiet treatment room at Paradise Point, Nairobi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/safari-massage-nairobi.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/gallery/neck.jpg</image:loc>
+      <image:title>Neck and shoulder massage in Nairobi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/business-travellers-nairobi.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/experience/room.jpg</image:loc>
+      <image:title>Private massage room in Nairobi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/swedish-vs-deep-tissue-massage.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/services/deep-tissue.jpg</image:loc>
+      <image:title>Deep tissue massage pressure</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/first-massage-what-to-expect.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/experience/room.jpg</image:loc>
+      <image:title>Treatment room prepared for a massage</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://paradisepoint.co.ke/how-to-book-massage-nairobi.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/contact/reception.jpg</image:loc>
+      <image:title>Reception at Paradise Point Massage Spa</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://paradisepoint.co.ke/about.html</loc>
@@ -41,8 +139,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://paradisepoint.co.ke/assets/images/gallery/gallery-1.jpg</image:loc>
+      <image:loc>https://paradisepoint.co.ke/assets/images/gallery/room.jpg</image:loc>
       <image:title>Private treatment room, Paradise Point Nairobi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://paradisepoint.co.ke/assets/images/gallery/couples.jpg</image:loc>
+      <image:title>Couples treatment room, Paradise Point Nairobi</image:title>
     </image:image>
   </url>
   <url>
