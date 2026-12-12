@@ -80,11 +80,13 @@ function serve(req, res) {
     const etag = `W/"${stat.size.toString(16)}-${stat.mtimeMs.toString(36)}"`;
     const lastMod = stat.mtime.toUTCString();
 
+    const isHtml = ext === '.html';
     const baseHeaders = {
       'Content-Type': type,
       'Last-Modified': lastMod,
       ETag: etag,
-      'Cache-Control': 'no-cache',
+      // Never let a preview hold on to an old copy of the page or its assets.
+      'Cache-Control': isHtml ? 'no-store, must-revalidate' : 'no-cache',
       'X-Content-Type-Options': 'nosniff'
     };
 
@@ -119,7 +121,9 @@ function serve(req, res) {
       }
     }
 
-    const acceptsGzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+    // Deliberately uncompressed: a proxy in front of the preview was observed
+    // mishandling Content-Encoding, which presents as a blank page.
+    const acceptsGzip = false;
     if (acceptsGzip && COMPRESSIBLE.test(type) && stat.size > 1024) {
       const raw = fs.readFileSync(filePath);
       const gz = zlib.gzipSync(raw, { level: 6 });
