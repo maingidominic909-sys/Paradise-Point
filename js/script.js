@@ -237,7 +237,7 @@
       if (method === 'whatsapp') sendDeveloperEvent('whatsapp_click', { label: label });
       else if (method === 'phone') sendDeveloperEvent('phone_click', { label: label });
       else if (method === 'maps') sendDeveloperEvent('maps_click', { label: label });
-      else if (/contact\\.html|#booking/i.test(a.getAttribute('href') || '')) {
+      else if (/contact\.html|#booking/i.test(a.getAttribute('href') || '')) {
         sendDeveloperEvent('booking_link_click', { label: label });
       } else sendDeveloperEvent('link_click', { label: label });
     }, true);
