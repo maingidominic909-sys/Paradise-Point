@@ -1,12 +1,16 @@
 {
-  "name": "Paradise Point Massage Spa",
+  "name": "Paradise Point Massage Spa, Nairobi",
   "short_name": "Paradise Point",
-  "start_url": "/",
+  "description": "Massage and spa treatments in Nairobi, Kenya.",
+  "start_url": "/index.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0e2a27",
   "theme_color": "#0e2a27",
+  "lang": "en-KE",
   "icons": [
     {"src": "/assets/favicon/favicon-192x192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/assets/favicon/favicon-512x512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "/assets/favicon/favicon-512x512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/assets/favicon/favicon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
