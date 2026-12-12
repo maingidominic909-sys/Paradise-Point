@@ -1,12 +1,15 @@
 <?php
 declare(strict_types=1);
 session_name('PP_DEV_SESSION');
+session_cache_limiter('nocache');
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 session_set_cookie_params(['lifetime'=>0,'path'=>'/','secure'=>$isHttps,'httponly'=>true,'samesite'=>'Strict']);
 session_start();
 $valid = !empty($_SESSION['pp_dev_auth']) && !empty($_SESSION['pp_dev_auth_at']) && (time() - (int)$_SESSION['pp_dev_auth_at']) < 28800;
 if (!$valid) { header('Location: /contact.html#booking', true, 302); exit; }
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 ?>
