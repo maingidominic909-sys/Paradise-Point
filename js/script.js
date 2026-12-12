@@ -33,6 +33,8 @@
     gaId: ''
   };
 
+  var WEBSITE_WHATSAPP_MESSAGE = "Hello Paradise Point! 👋\n\nI’m reaching out through your official website and would like to make an inquiry.\n\nPlease assist me with your available massage services, prices and booking availability.\n\nThank you!";
+
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var store = {
@@ -640,7 +642,7 @@
     var b = document.createElement('a');
     b.className = 'live-badge';
     b.target = '_blank'; b.rel = 'noopener noreferrer';
-    b.href = waLink('Hello ' + CONFIG.businessName + ', I would like to ask about a massage.');
+    b.href = waLink(WEBSITE_WHATSAPP_MESSAGE);
     b.setAttribute('aria-live', 'polite');
     b.innerHTML = '<span class="live-dot" aria-hidden="true"></span><span><span class="live-title"></span><small class="live-sub"></small></span>';
     document.body.appendChild(b);
@@ -1161,7 +1163,7 @@
   function initMisc() {
     $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
     $$('[data-wa]').forEach(function (a) {
-      a.href = waLink(a.getAttribute('data-wa') || 'Hello Paradise Point! 👋\n\nI’m reaching out through your official website and would like to make an inquiry.\n\nPlease assist me with your available massage services, prices and booking availability.\n\nThank you!'); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.href = waLink(WEBSITE_WHATSAPP_MESSAGE); a.target = '_blank'; a.rel = 'noopener noreferrer';
     });
     $$('[data-tel]').forEach(function (a) {
       a.href = 'tel:+' + CONFIG.phoneIntl;
