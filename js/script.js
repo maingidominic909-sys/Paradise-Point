@@ -21,7 +21,7 @@
     // Opening hours by day, 0 = Sunday ... 6 = Saturday. [open, close] in 24h. null = closed.
     hours: { 0: [8, 20], 1: [8, 20], 2: [8, 20], 3: [8, 20], 4: [8, 20], 5: [8, 20], 6: [8, 20] },
     musicFile: 'assets/audio/ambient.mp3',
-    musicVolume: 0.12,                   // 0 = silent, 1 = full. Lower number = quieter
+    musicVolume: 0.08,                   // soft background level (8% maximum)
 
     /* GOOGLE ANALYTICS 4 (optional)
        Paste your GA4 Measurement ID below and it is used automatically on
@@ -224,7 +224,13 @@
       });
       document.addEventListener('visibilitychange', function () {
         if (!audio) return;
-        if (document.hidden) { audio.pause(); } else if (store.get('pp_music_on', true) === '1') { audio.play().catch(function () {}); }
+        if (document.hidden) {
+          clearInterval(musicFadeTimer);
+          audio.pause();
+        } else if (store.get('pp_music_on', true) === '1') {
+          audio.volume = 0;
+          audio.play().then(fadeIn).catch(function () {});
+        }
       });
     }
     var p = audio.play();
@@ -232,17 +238,25 @@
       p.then(function () { store.set('pp_music_on', '1', true); fadeIn(); }).catch(waitForGesture);
     } else { fadeIn(); }
   }
+  var musicFadeTimer = null;
+  var musicGestureArmed = false;
   function fadeIn() {
+    if (!audio) return;
+    clearInterval(musicFadeTimer);
+    audio.volume = 0;
     var v = 0;
-    var iv = setInterval(function () {
-      v += 0.02;
-      if (v >= CONFIG.musicVolume) { v = CONFIG.musicVolume; clearInterval(iv); }
+    musicFadeTimer = setInterval(function () {
+      v = Math.min(CONFIG.musicVolume, v + 0.008);
       audio.volume = v;
-    }, 80);
+      if (v >= CONFIG.musicVolume) clearInterval(musicFadeTimer);
+    }, 100);
   }
   function waitForGesture() {
+    if (musicGestureArmed) return;
+    musicGestureArmed = true;
     var go = function () {
       ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) { document.removeEventListener(e, go, true); });
+      musicGestureArmed = false;
       startMusic();
     };
     ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) { document.addEventListener(e, go, true); });
@@ -253,9 +267,9 @@
      ------------------------------------------------------------------ */
   function initLoader() {
     var loader = $('#loader');
-    // The ambient track belongs to the entrance screen. On the other pages it
-    // used to load a 1.4 MB MP3 that could never autoplay anyway.
-    if (!loader) return;
+    // Inner pages do not show the entrance overlay, but can still start the
+    // same quiet ambient track after the visitor's first deliberate interaction.
+    if (!loader) { waitForGesture(); return; }
     // Skip the entrance screen whenever this is not the public production
     // site: inside an iframe (live previews, social in-app browsers), on
     // localhost / a sandbox preview host, on a file:// copy, and for anyone
