@@ -209,6 +209,21 @@
   var musicGestureArmed = false;
   var musicHasStarted = false;
 
+  // Keep the site out of the phone's media/lock-screen controls where the
+  // browser honours the Media Session API. The site never asks for
+  // notification permission or publishes track details.
+  function suppressMediaControls() {
+    try {
+      if (!('mediaSession' in navigator) || !navigator.mediaSession) return;
+      navigator.mediaSession.metadata = null;
+      navigator.mediaSession.playbackState = 'none';
+      ['play', 'pause', 'seekbackward', 'seekforward', 'previoustrack', 'nexttrack', 'stop'].forEach(function (action) {
+        try { navigator.mediaSession.setActionHandler(action, null); } catch (e) {}
+      });
+    } catch (e) {}
+  }
+  suppressMediaControls();
+
   function fadeIn() {
     if (!audio || document.hidden) return;
     clearInterval(musicFadeTimer);
@@ -226,6 +241,7 @@
   }
 
   function pauseMusic() {
+    suppressMediaControls();
     clearInterval(musicFadeTimer);
     if (!audio) return;
     // Keep currentTime in this live tab's Audio object only. It is deliberately
@@ -242,6 +258,7 @@
   }
 
   function startMusic() {
+    suppressMediaControls();
     if (!CONFIG.musicFile || musicHasStarted) return;
     if (!audio) {
       audio = new Audio(CONFIG.musicFile);
