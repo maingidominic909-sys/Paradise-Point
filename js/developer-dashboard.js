@@ -16,6 +16,8 @@
    const s=j.summary;set('visitors',s.visitors);set('sessions',s.sessions);set('pageviews',s.counts.page_view||0);set('whatsapp',s.whatsapp);set('phone',s.phone);set('booking',s.booking_links);
    list($('pages'),s.pages,n=>n);
    list($('clicks'),s.clicks,n=>n);
+   const daily=s.daily||[];const peak=Math.max(...daily.map(x=>x.views+x.clicks),1);
+   $('daily').innerHTML=daily.map(x=>'<div class="barrow"><span>'+x.day+'</span><strong>'+x.views+' views · '+x.clicks+' clicks</strong><div class="bar"><i style="width:'+Math.max(2,(x.views+x.clicks)/peak*100)+'%"></i></div></div>').join('')||'<p class="empty">No activity recorded yet.</p>';
    const rows=s.recent||[];
    $('recent').innerHTML=rows.length?rows.map(x=>{
     const d=new Date(x.at);const time=new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'}).format(d);
