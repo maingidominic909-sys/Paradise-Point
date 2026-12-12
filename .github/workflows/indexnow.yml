@@ -64,14 +64,29 @@ jobs:
               print("No changed HTML URLs to notify; skipping.")
               raise SystemExit(0)
 
+          import time
           key_url = f"{base}/{key}.txt"
-          try:
-              with urllib.request.urlopen(key_url, timeout=20) as key_response:
-                  published_key = key_response.read().decode("utf-8").strip()
-                  if key_response.status != 200 or published_key != key:
-                      raise SystemExit("IndexNow key file is not publicly available or does not match.")
-          except Exception as error:
-              raise SystemExit(f"IndexNow key verification failed at {key_url}: {error}")
+          key_verified = False
+          last_error = "key file not reachable yet"
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen(key_url, timeout=20) as key_response:
+                      published_key = key_response.read().decode("utf-8").strip()
+                      if key_response.status == 200 and published_key == key:
+                          key_verified = True
+                          print(f"Verified live Truehost key file: {key_url}")
+                          break
+                      last_error = f"HTTP {key_response.status}; file content did not match"
+              except Exception as error:
+                  last_error = str(error)
+              print(f"Waiting for Truehost upload of the IndexNow key file (check {attempt + 1}/30): {last_error}")
+              time.sleep(60)
+
+          if not key_verified:
+              raise SystemExit(
+                  f"IndexNow key file was not verified at {key_url}. "
+                  "Upload the key file to the Truehost public_html root, then rerun this workflow."
+              )
 
           payload = json.dumps({
               "host": "paradisepoint.co.ke",
