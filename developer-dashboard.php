@@ -27,7 +27,7 @@ main{width:min(1180px,calc(100% - 36px));margin:auto;padding:34px 0 64px}.top{di
 </head>
 <body>
 <main>
-<header class="top"><div><div class="eyebrow">Paradise Point · Private developer view</div><h1>Website activity</h1><p class="sub">Anonymous visitor activity from the last 30 days.</p></div><button class="logout" id="logout">Lock dashboard ↗</button></header>
+<header class="top"><div><div class="eyebrow">Paradise Point · Private developer view</div><h1>Website activity</h1><p class="sub">Anonymous visitor activity · rolling 30-day totals, with a daily 14-day view.</p></div><button class="logout" id="logout">Lock dashboard ↗</button></header>
 <p class="status" id="status" role="status">Loading analytics…</p>
 <section class="grid" aria-label="Key metrics">
  <article class="card"><div class="metric-label">Unique visitors</div><div class="metric" id="visitors">—</div><div class="metric-note">Browsers that accepted analytics</div></article>
@@ -41,6 +41,7 @@ main{width:min(1180px,calc(100% - 36px));margin:auto;padding:34px 0 64px}.top{di
  <article class="panel"><h2>Most visited pages</h2><div class="rows" id="pages"><p class="empty">No data yet.</p></div></article>
  <article class="panel"><h2>Most clicked links and buttons</h2><div class="rows" id="clicks"><p class="empty">No data yet.</p></div></article>
 </section>
+<section class="panel" style="margin-top:14px"><h2>Daily activity · last 14 days</h2><div class="rows" id="daily"><p class="empty">No data yet.</p></div></section>
 <section class="panel" style="margin-top:14px"><h2>Recent visitor activity</h2><div class="tablewrap"><table><thead><tr><th>Time (EAT)</th><th>Action</th><th>Page</th><th>Button / link</th><th>Source</th></tr></thead><tbody id="recent"><tr><td colspan="5" class="empty">No activity yet.</td></tr></tbody></table></div></section>
 <p class="footer">Analytics are recorded only after a visitor chooses “Accept all” in the cookie notice. This dashboard does not collect booking names, phone numbers, or message contents. Figures begin when this feature is uploaded and active.</p>
 </main>
