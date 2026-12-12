@@ -49,10 +49,14 @@ jobs:
               changed = result.stdout.splitlines()
 
           pages = set()
-          if "sitemap.xml" in changed:
-              root = ET.parse("sitemap.xml").getroot()
-              ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-              pages.update(node.text.strip() for node in root.findall("sm:url/sm:loc", ns) if node.text)
+          if "sitemap.xml" in changed or "sitemap.txt" in changed:
+              if os.path.exists("sitemap.xml"):
+                  root = ET.parse("sitemap.xml").getroot()
+                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                  pages.update(node.text.strip() for node in root.findall("sm:url/sm:loc", ns) if node.text)
+              if os.path.exists("sitemap.txt"):
+                  with open("sitemap.txt", encoding="utf-8") as sitemap_file:
+                      pages.update(line.strip() for line in sitemap_file if line.strip().startswith(base + "/"))
           else:
               for path in changed:
                   if path.endswith(".html"):
