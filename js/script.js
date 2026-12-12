@@ -209,9 +209,7 @@
   var musicGestureArmed = false;
   var musicHasStarted = false;
 
-  // Keep the site out of the phone's media/lock-screen controls where the
-  // browser honours the Media Session API. The site never asks for
-  // notification permission or publishes track details.
+  // Avoid publishing song details or media actions to supported phone controls.
   function suppressMediaControls() {
     try {
       if (!('mediaSession' in navigator) || !navigator.mediaSession) return;
@@ -227,34 +225,51 @@
   function fadeIn() {
     if (!audio || document.hidden) return;
     clearInterval(musicFadeTimer);
-    audio.volume = 0;
-    var v = 0;
+    var from = audio.volume;
+    var startedAt = Date.now();
+    var duration = 1000;
     musicFadeTimer = setInterval(function () {
       if (!audio || document.hidden) {
         clearInterval(musicFadeTimer);
         return;
       }
-      v = Math.min(CONFIG.musicVolume, v + 0.008);
-      audio.volume = v;
-      if (v >= CONFIG.musicVolume) clearInterval(musicFadeTimer);
-    }, 100);
+      var progress = Math.min(1, (Date.now() - startedAt) / duration);
+      // Smooth ease-out rather than audible volume steps.
+      var eased = 1 - Math.pow(1 - progress, 3);
+      audio.volume = Math.min(CONFIG.musicVolume, from + (CONFIG.musicVolume - from) * eased);
+      if (progress >= 1) {
+        audio.volume = CONFIG.musicVolume;
+        clearInterval(musicFadeTimer);
+      }
+    }, 25);
   }
 
   function pauseMusic() {
     suppressMediaControls();
     clearInterval(musicFadeTimer);
     if (!audio) return;
-    // Keep currentTime in this live tab's Audio object only. It is deliberately
-    // not written to storage: a fresh tab/browser visit must start at 0.
+    // Keep the exact position in this live tab's Audio object only.
     audio.pause();
+  }
+
+  function playExistingMusic() {
+    if (!audio || document.hidden) return;
+    suppressMediaControls();
+    var p;
+    try { p = audio.play(); } catch (e) { waitForGesture(); return; }
+    if (p && p.then) {
+      p.then(fadeIn).catch(function () {
+        // Keep the existing audio object and playback position; retry on a tap.
+        waitForGesture();
+      });
+    } else {
+      fadeIn();
+    }
   }
 
   function resumeMusic() {
     if (!audio || !musicHasStarted || document.hidden) return;
-    audio.play().then(fadeIn).catch(function () {
-      // Some mobile browsers require another user gesture after backgrounding.
-      waitForGesture();
-    });
+    playExistingMusic();
   }
 
   function startMusic() {
@@ -268,7 +283,12 @@
       audio.currentTime = 0;
     }
     musicHasStarted = true;
-    var p = audio.play();
+    var p;
+    try { p = audio.play(); } catch (e) {
+      musicHasStarted = false;
+      waitForGesture();
+      return;
+    }
     if (p && p.then) {
       p.then(function () {
         store.set('pp_music_on', '1', true);
@@ -283,27 +303,26 @@
   }
 
   function waitForGesture() {
-    if (musicGestureArmed || musicHasStarted) return;
+    if (musicGestureArmed) return;
     musicGestureArmed = true;
     var go = function () {
       ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) {
         document.removeEventListener(e, go, true);
       });
       musicGestureArmed = false;
-      startMusic();
+      if (musicHasStarted && audio) playExistingMusic();
+      else startMusic();
     };
     ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) {
       document.addEventListener(e, go, true);
     });
   }
 
-  // Switching to another tab/app pauses immediately. Returning to this still
-  // open tab resumes the same Audio object and exact playback position.
+  // Switching tabs/apps pauses; returning resumes this same audio at its position.
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) pauseMusic();
     else resumeMusic();
   });
-  // Also stop playback when this document is being left or the tab is closed.
   window.addEventListener('pagehide', pauseMusic);
   /* ------------------------------------------------------------------
      5. Entrance loader (shown once per visit, on the first page)
