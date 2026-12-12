@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+date_default_timezone_set('Africa/Nairobi');
 
 /*
  * Paradise Point first-party analytics + developer authentication.
@@ -165,7 +166,7 @@ if ($action === 'summary' && $method === 'GET') {
             fclose($handle);
         }
     }
-    $visitors = []; $sessions = []; $pages = []; $actions = []; $clicks = []; $counts = [];
+    $visitors = []; $sessions = []; $pages = []; $actions = []; $clicks = []; $counts = []; $daily = [];
     foreach ($rows as $row) {
         $visitors[$row['visitor'] ?? ''] = true;
         $sessions[$row['session'] ?? ''] = true;
@@ -173,6 +174,11 @@ if ($action === 'summary' && $method === 'GET') {
         $pages[$page] = ($pages[$page] ?? 0) + (($row['event'] ?? '') === 'page_view' ? 1 : 0);
         $event = (string)($row['event'] ?? '');
         $counts[$event] = ($counts[$event] ?? 0) + 1;
+        $eventTime = strtotime((string)($row['at'] ?? ''));
+        $day = $eventTime === false ? date('Y-m-d') : date('Y-m-d', $eventTime);
+        if (!isset($daily[$day])) $daily[$day] = ['day' => $day, 'views' => 0, 'clicks' => 0];
+        if ($event === 'page_view') $daily[$day]['views']++;
+        else $daily[$day]['clicks']++;
         if ($event !== 'page_view') $actions[$event] = ($actions[$event] ?? 0) + 1;
         if (in_array($event, ['link_click','button_click','whatsapp_click','phone_click','maps_click','booking_link_click'], true)) {
             $label = (string)($row['label'] ?? 'Unlabelled');
@@ -181,6 +187,12 @@ if ($action === 'summary' && $method === 'GET') {
         }
     }
     arsort($pages); arsort($actions);
+    $dailyRows = [];
+    $today = new DateTimeImmutable('today', new DateTimeZone('Africa/Nairobi'));
+    for ($offset = 13; $offset >= 0; $offset--) {
+        $day = $today->modify('-' . $offset . ' days')->format('Y-m-d');
+        $dailyRows[] = $daily[$day] ?? ['day' => $day, 'views' => 0, 'clicks' => 0];
+    }
     $recent = array_slice(array_reverse($rows), 0, 25);
     pp_reply(200, ['ok' => true, 'summary' => [
         'events' => count($rows),
@@ -193,6 +205,7 @@ if ($action === 'summary' && $method === 'GET') {
         'pages' => array_slice($pages, 0, 10, true),
         'actions' => $actions,
         'clicks' => array_slice($clicks, 0, 10, true),
+        'daily' => $dailyRows,
         'recent' => $recent
     ]]);
 }
