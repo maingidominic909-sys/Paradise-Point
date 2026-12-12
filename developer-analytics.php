@@ -9,6 +9,7 @@ date_default_timezone_set('Africa/Nairobi');
  * are collected by this endpoint.
  */
 session_name('PP_DEV_SESSION');
+session_cache_limiter('nocache');
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 session_set_cookie_params([
@@ -93,7 +94,7 @@ if ($action === 'login' && $method === 'POST') {
     pp_reply(200, ['ok' => true, 'redirect' => '/developer-dashboard.php']);
 }
 
-if ($action === 'logout' && $method === 'POST') {
+if (in_array($action, ['logout', 'lock'], true) && $method === 'POST') {
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $p = session_get_cookie_params();
