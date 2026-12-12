@@ -9,7 +9,7 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 ErrorDocument 403 /404.html
 
-# ---------- 1. Force HTTPS and one main address ----------
+# ---------- 1. Canonical domain: force HTTPS and https://paradisepoint.co.ke ----------
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -18,7 +18,7 @@ ErrorDocument 403 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://paradisepoint.co.ke%{REQUEST_URI} [L,R=301]
 
-  # www -> non-www
+  # www -> non-www (one canonical host for canonicals, sitemap and analytics)
   RewriteCond %{HTTP_HOST} ^www\.paradisepoint\.co\.ke$ [NC]
   RewriteRule ^ https://paradisepoint.co.ke%{REQUEST_URI} [L,R=301]
 
@@ -37,18 +37,28 @@ ErrorDocument 403 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  # Fonts are now self-hosted, so fonts.googleapis.com and fonts.gstatic.com
+  # are no longer needed in the policy.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
   # Tells browsers to use HTTPS only. Switch this on once HTTPS works on your domain.
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
   Header unset X-Powered-By
+
+  # Preload the two brand fonts as early as possible (replaces the old
+  # fonts.googleapis.com stylesheet). Only the Latin subsets are preloaded;
+  # the Latin-Extended files load automatically if a page needs them.
+  <FilesMatch "\.html$">
+    Header add Link "<https://paradisepoint.co.ke/assets/fonts/fraunces-latin-soft.woff2>; rel=preload; as=font; type=font/woff2; crossorigin"
+    Header add Link "<https://paradisepoint.co.ke/assets/fonts/plus-jakarta-sans-latin.woff2>; rel=preload; as=font; type=font/woff2; crossorigin"
+  </FilesMatch>
 </IfModule>
 
 # ---------- 3. Protect sensitive files ----------
-<FilesMatch "(^\.|\.(bak|config|sql|log|ini|sh|md|json)$)">
+<FilesMatch "(^\.|\.(bak|config|sql|log|ini|sh|md)$)">
   Require all denied
 </FilesMatch>
 # but allow the files browsers and search engines need
-<FilesMatch "^(site\.webmanifest)$">
+<FilesMatch "^(site\.webmanifest|sitemap\.xml|robots\.txt)$">
   Require all granted
 </FilesMatch>
 
@@ -57,12 +67,14 @@ ErrorDocument 403 /404.html
   AddType application/manifest+json .webmanifest
   AddType video/mp4 .mp4
   AddType audio/mpeg .mp3
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
   AddDefaultCharset UTF-8
 </IfModule>
 
 # ---------- 5. Speed: compression ----------
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/manifest+json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json application/manifest+json image/svg+xml font/woff2
 </IfModule>
 
 # ---------- 6. Speed: browser caching ----------
@@ -73,9 +85,19 @@ ErrorDocument 403 /404.html
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType video/mp4 "access plus 1 month"
   ExpiresByType audio/mpeg "access plus 1 month"
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
+
+# ---------- 7. SEO: keep XML declarations intact ----------
+# Some hosts add a BOM or whitespace to XML, which makes Google reject the
+# sitemap. These directives prevent that.
+<FilesMatch "\.(xml|txt)$">
+  <IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+  </IfModule>
+</FilesMatch>

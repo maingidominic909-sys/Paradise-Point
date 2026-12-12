@@ -5,99 +5,313 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <!-- ===== SEO ===== -->
-  <title>Our Spa &amp; Gallery in Nairobi | Paradise Point Massage Spa</title>
-  <meta name="description" content="Take a look inside Paradise Point Massage Spa in Nairobi: private treatment rooms, a couples suite, calm lounges and quiet spaces made for deep rest.">
+  <title>Inside Our Nairobi Spa: Rooms and Spaces | Paradise Point</title>
+  <meta name="description" content="Look inside Paradise Point Massage Spa in Nairobi: private treatment rooms, a couples room, hot stone therapy and quiet corners made for deep rest.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Paradise Point Massage Spa">
   <link rel="canonical" href="https://paradisepoint.co.ke/experience.html">
   <link rel="alternate" hreflang="en-ke" href="https://paradisepoint.co.ke/experience.html">
+  <link rel="alternate" hreflang="x-default" href="https://paradisepoint.co.ke/experience.html">
   <meta name="geo.region" content="KE-30">
   <meta name="geo.placename" content="Nairobi">
-  <meta name="theme-color" content="#0e2a27">
+  <meta name="theme-color" content="#0a1c17">
 
+  <!-- ===== Open Graph: WhatsApp, Facebook, LinkedIn, Instagram previews ===== -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paradise Point Massage Spa">
   <meta property="og:locale" content="en_KE">
-  <meta property="og:title" content="Our Spa &amp; Gallery in Nairobi | Paradise Point Massage Spa">
-  <meta property="og:description" content="Private rooms, a couples suite and calm spaces made for deep rest.">
+  <meta property="og:title" content="Inside Our Nairobi Spa: Rooms and Spaces | Paradise Point">
+  <meta property="og:description" content="Look inside Paradise Point Massage Spa in Nairobi: private treatment rooms, a couples room, hot stone therapy and quiet corners made for deep rest.">
   <meta property="og:url" content="https://paradisepoint.co.ke/experience.html">
   <meta property="og:image" content="https://paradisepoint.co.ke/assets/images/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://paradisepoint.co.ke/assets/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Paradise Point Massage Spa — massage and spa treatments in Nairobi, Kenya">
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Our Spa &amp; Gallery in Nairobi | Paradise Point Massage Spa">
-  <meta name="twitter:description" content="Private rooms, a couples suite and calm spaces made for deep rest.">
+  <meta name="twitter:title" content="Inside Our Nairobi Spa: Rooms and Spaces | Paradise Point">
+  <meta name="twitter:description" content="Look inside Paradise Point Massage Spa in Nairobi: private treatment rooms, a couples room, hot stone therapy and quiet corners made for deep rest.">
   <meta name="twitter:image" content="https://paradisepoint.co.ke/assets/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Paradise Point Massage Spa — massage and spa treatments in Nairobi, Kenya">
 
-  <!-- ===== Security ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <!-- ===== Security (matching headers are also sent by .htaccess) ===== -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ===== Favicons ===== -->
-  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192x192.png">
-  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Paradise Point">
+  <meta name="application-name" content="Paradise Point">
 
-  <!-- ===== Fonts & CSS ===== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ===== Fonts & CSS (self-hosted: no third-party connection needed) ===== -->
+  <link rel="preload" as="image" href="assets/logo/logo.png" type="image/png">
+  <!-- LCP image: preloaded (with the full srcset) so the hero paints
+       without waiting for CSS to resolve the <picture> element. -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/images/experience/room-1200.webp 1200w, assets/images/experience/room-900.webp 900w, assets/images/experience/room-600.webp 600w"
+        imagesizes="100vw">
+  <!-- Critical shell: keeps the first paint close to the final hero layout while
+       the full stylesheet is in flight, so the headline never flashes in the UA
+       default serif or at the wrong measure. Values are a copy of the hero
+       rules in css/style.css (hero section, "Phones" block and the short-screen
+       block) and must be kept in sync with them. -->
+  <style>
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:#f7f3ea;color:#243b33;
+         font-family:"Plus Jakarta Sans","Jakarta Fallback",system-ui,sans-serif;
+         line-height:1.65;-webkit-font-smoothing:antialiased}
+    h1,h2,h3{font-family:"Fraunces","Fraunces Adjusted",Georgia,serif;
+             font-weight:300;line-height:1.06;margin:0 0 .6em;letter-spacing:-.02em}
+    .hero,.page-hero,.notfound{background:#0a1c17;color:#f7f3ea;position:relative}
+    .hero{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+    .hero-content{width:100%;position:relative;z-index:3;
+                  padding-block:calc(82px + 2.1rem) clamp(6.5rem,15vh,8rem)}
+    .hero-content h1{color:#f7f3ea;font-size:clamp(2.15rem,9.1vw,2.9rem);
+                     line-height:1;letter-spacing:-.025em;max-width:26em;margin-bottom:1rem}
+    .hero-content .lead{color:rgba(247,243,234,.82);font-size:.95rem;line-height:1.62;max-width:34ch}
+    @media (max-width:380px){
+      .hero-content h1{font-size:2.05rem}
+      .hero-content .lead{font-size:.9rem}
+    }
+    @media (max-width:700px) and (max-height:720px){
+      .hero-content{padding-block:calc(82px + 1rem) 4.6rem}
+      .hero-content h1{font-size:clamp(1.7rem,7.6vw,2.1rem);line-height:1.02;margin-bottom:.7rem}
+      .hero-content .lead{font-size:.84rem;line-height:1.5}
+    }
+    @media (min-width:601px){
+      .hero{min-height:92svh}
+      .hero-content{padding-block:calc(82px + 5rem) clamp(7rem,12vh,9.5rem)}
+      .hero-content h1{font-size:clamp(2.7rem,6.6vw,5.4rem);line-height:.98;max-width:26em;margin-bottom:1.6rem}
+      .hero-content .lead{font-size:clamp(1rem,1.3vw,1.1rem);max-width:46ch}
+    }
+  </style>
+  <noscript><style>
+    /* No JavaScript: reveal everything the script would otherwise animate in. */
+    .reveal, .reveal-d1, .reveal-d2, .reveal-d3 { opacity: 1 !important; transform: none !important; }
+    .hero-enter .hero-eyebrow, .hero-enter .hero-content h1, .hero-enter .hero-content .lead,
+    .hero-enter .hero-actions, .hero-enter .hero-meta { opacity: 1 !important; transform: none !important; }
+    .js-only { display: none !important; }
+  </style></noscript>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- ===== Structured data ===== -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DaySpa",
+      "@id": "https://paradisepoint.co.ke/#business",
+      "name": "Paradise Point Massage Spa",
+      "alternateName": "Paradise Point",
+      "url": "https://paradisepoint.co.ke/",
+      "image": "https://paradisepoint.co.ke/assets/images/og-image.jpg",
+      "logo": "https://paradisepoint.co.ke/assets/logo/logo.png",
+      "description": "Massage and day spa in Nairobi, Kenya offering Swedish, deep tissue, couples, Thai, four-hands, signature and mobile massage, plus facials, body treatments and add-ons. Open daily 8:00 AM to 8:00 PM.",
+      "telephone": "+254711762700",
+      "email": "info@paradisepoint.co.ke",
+      "currenciesAccepted": "KES",
+      "priceRange": "KES 3,500 - KES 10,000",
+      "hasMap": "https://maps.app.goo.gl/iR1AnpUDgd6wdjtP8",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nairobi",
+        "addressRegion": "Nairobi County",
+        "addressCountry": "KE"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Nairobi"
+        },
+        {
+          "@type": "Country",
+          "name": "Kenya"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "08:00",
+          "closes": "20:00"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+254711762700",
+          "contactType": "reservations",
+          "areaServed": "KE",
+          "availableLanguage": [
+            "en",
+            "sw"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://paradisepoint.co.ke/#website",
+      "url": "https://paradisepoint.co.ke/",
+      "name": "Paradise Point Massage Spa",
+      "inLanguage": "en-KE",
+      "publisher": {
+        "@id": "https://paradisepoint.co.ke/#business"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paradisepoint.co.ke/experience.html#webpage",
+      "url": "https://paradisepoint.co.ke/experience.html",
+      "name": "Inside Our Nairobi Spa: Rooms and Spaces | Paradise Point",
+      "description": "Look inside Paradise Point Massage Spa in Nairobi: private treatment rooms, a couples room, hot stone therapy and quiet corners made for deep rest.",
+      "isPartOf": {
+        "@id": "https://paradisepoint.co.ke/#website"
+      },
+      "about": {
+        "@id": "https://paradisepoint.co.ke/#business"
+      },
+      "inLanguage": "en-KE",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://paradisepoint.co.ke/assets/images/og-image.jpg"
+      }
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://paradisepoint.co.ke/experience.html#gallery",
+      "name": "Paradise Point Massage Spa gallery, Nairobi",
+      "url": "https://paradisepoint.co.ke/experience.html",
+      "about": {
+        "@id": "https://paradisepoint.co.ke/#business"
+      },
+      "image": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://paradisepoint.co.ke/assets/images/gallery/room.jpg",
+          "name": "Private treatment room"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://paradisepoint.co.ke/assets/images/gallery/tables.jpg",
+          "name": "Couples treatment room"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://paradisepoint.co.ke/assets/images/gallery/detail.jpg",
+          "name": "Oils, towels and warm details"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://paradisepoint.co.ke/assets/images/gallery/facial.jpg",
+          "name": "Facial and add-on treatments"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://paradisepoint.co.ke/assets/images/gallery/neck.jpg",
+          "name": "Back and neck massage"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://paradisepoint.co.ke/assets/images/gallery/couples.jpg",
+          "name": "Couples massage in progress"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paradisepoint.co.ke/experience.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://paradisepoint.co.ke/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "The experience",
+          "item": "https://paradisepoint.co.ke/experience.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
-
 <body class="page-experience">
-  <a class="skip-link" href="#main">Skip to content</a>
+    <noscript>
+      <p style="padding:14px 18px;margin:0;background:#0a1c17;color:#f7f3ea;font:600 15px/1.5 system-ui,sans-serif;text-align:center">
+        Paradise Point Massage Spa &middot; Nairobi &middot; Open daily 8 AM &ndash; 8 PM &middot;
+        <a style="color:#d8b96f" href="tel:+254711762700">+254 711 762700</a> &middot;
+        <a style="color:#d8b96f" href="https://wa.me/254711762700">WhatsApp</a>
+      </p>
+    </noscript>
 
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html" aria-label="Paradise Point Massage Spa, home">
-        <img src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="150" height="46">
+        <img src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="160" height="80" fetchpriority="high">
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Main">
+        <div class="nav-drawer-brand">
+          <img src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="140" height="70">
+        </div>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="experience.html">Experience</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html" data-num="01">Home</a></li>
+          <li><a href="about.html" data-num="02">About</a></li>
+          <li><a href="services.html" data-num="03">Services</a></li>
+          <li><a href="experience.html" data-num="04" class="active" aria-current="page">Experience</a></li>
+          <li><a href="contact.html" data-num="05">Contact</a></li>
         </ul>
+        <div class="nav-drawer-cta">
+          <a class="btn btn-gold btn-block" href="contact.html">Book an appointment</a>
+          <a class="btn btn-ghost btn-block" href="https://wa.me/254711762700?text=Hello%20Paradise%20Point%2C%20I%20would%20like%20to%20book%20a%20massage." data-wa="Hello Paradise Point, I would like to book a massage.">Chat on WhatsApp</a>
+        </div>
       </nav>
       <a class="btn btn-gold header-cta" href="contact.html">Book now</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
     </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
 
     <!-- ===== HERO: 4 rotating pictures ===== -->
-    <section class="hero hero-short" data-interval="6000" aria-label="Inside Paradise Point">
-      <div class="hero-slides">
-        <div class="hero-slide is-active"><div class="ph" data-label="Experience hero picture 1 (experience-1.jpg)" data-src="assets/images/hero/experience-1.jpg"></div></div>
-        <div class="hero-slide"><div class="ph" data-label="Experience hero picture 2 (experience-2.jpg)" data-src="assets/images/hero/experience-2.jpg"></div></div>
-        <div class="hero-slide"><div class="ph" data-label="Experience hero picture 3 (experience-3.jpg)" data-src="assets/images/hero/experience-3.jpg"></div></div>
-        <div class="hero-slide"><div class="ph" data-label="Experience hero picture 4 (experience-4.jpg)" data-src="assets/images/hero/experience-4.jpg"></div></div>
+    <section class="page-hero" aria-label="Inside Paradise Point Massage Spa">
+      <div class="ph has-img" aria-hidden="true">
+        <picture class="pp-pic">
+          <source type="image/webp" srcset="assets/images/experience/room-1200.webp 1200w, assets/images/experience/room-900.webp 900w" sizes="100vw">
+          <img src="assets/images/experience/room.jpg" alt="" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async">
+        </picture>
       </div>
-      <div class="container hero-content">
+      <div class="container">
         <p class="eyebrow">The experience</p>
         <h1>Step inside and let the day fall away</h1>
         <p class="lead">Soft light, warm rooms and quiet corners. See where your treatment will happen.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#gallery">See the spaces</a>
-          <a class="btn btn-ghost" href="contact.html">Book a visit</a>
-        </div>
-      </div>
-      <div class="hero-ctrl">
-        <div class="container">
-          <div class="hero-dots" aria-label="Choose slide"></div>
-          <span class="hero-count" aria-hidden="true">01 / 04</span>
-          <div class="hero-arrows">
-            <button class="hero-arrow" type="button" data-dir="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-            <button class="hero-arrow" type="button" data-dir="1" aria-label="Next picture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-          </div>
+          <a class="btn btn-gold btn-lg" href="#gallery">See the spaces</a>
+          <a class="btn btn-ghost btn-lg" href="contact.html">Book a visit</a>
         </div>
       </div>
     </section>
@@ -106,35 +320,53 @@
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-head center">
-          <p class="eyebrow">Gallery</p>
+          <p class="eyebrow center">Gallery</p>
           <h2>Spaces made for stillness</h2>
           <p class="lead">Tap any picture to see it larger.</p>
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-item tall">
-            <div class="ph" data-label="Gallery 1 (gallery-1.jpg)" data-src="assets/images/gallery/gallery-1.jpg"></div>
-            <figcaption>Private treatment suite</figcaption>
+          <figure class="gallery-item g-room tall">
+            <picture class="pp-pic">
+              <source type="image/webp" srcset="assets/images/gallery/room-900.webp 900w, assets/images/gallery/room-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
+              <img src="assets/images/gallery/room.jpg" alt="Private treatment room prepared for a massage, with warm lighting and candlelight" width="900" height="675" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Private treatment room</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <div class="ph" data-label="Gallery 2 (gallery-2.jpg)" data-src="assets/images/gallery/gallery-2.jpg"></div>
-            <figcaption>Meditation garden</figcaption>
+          <figure class="gallery-item g-tables wide">
+            <picture class="pp-pic">
+              <source type="image/webp" srcset="assets/images/gallery/tables-900.webp 900w, assets/images/gallery/tables-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
+              <img src="assets/images/gallery/tables.jpg" alt="Two treatment tables side by side in a couples room with candles and eucalyptus" width="900" height="675" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Couples treatment room</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <div class="ph" data-label="Gallery 3 (gallery-3.jpg)" data-src="assets/images/gallery/gallery-3.jpg"></div>
-            <figcaption>Hydrotherapy lounge</figcaption>
+          <figure class="gallery-item g-detail">
+            <picture class="pp-pic">
+              <source type="image/webp" srcset="assets/images/gallery/detail-900.webp 900w, assets/images/gallery/detail-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
+              <img src="assets/images/gallery/detail.jpg" alt="Massage table detail with rolled towels, amber oil and an orchid" width="900" height="675" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Oils, towels and warm details</figcaption>
           </figure>
-          <figure class="gallery-item wide">
-            <div class="ph" data-label="Gallery 4 (gallery-4.jpg)" data-src="assets/images/gallery/gallery-4.jpg"></div>
-            <figcaption>Couples suite</figcaption>
+          <figure class="gallery-item g-facial tall">
+            <picture class="pp-pic">
+              <source type="image/webp" srcset="assets/images/gallery/facial-900.webp 900w, assets/images/gallery/facial-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
+              <img src="assets/images/gallery/facial.jpg" alt="Facial treatment being applied by a therapist" width="900" height="675" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Facial and add-on treatments</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <div class="ph" data-label="Gallery 5 (gallery-5.jpg)" data-src="assets/images/gallery/gallery-5.jpg"></div>
-            <figcaption>Herbal tea lounge</figcaption>
+          <figure class="gallery-item g-neck">
+            <picture class="pp-pic">
+              <source type="image/webp" srcset="assets/images/gallery/neck-900.webp 900w, assets/images/gallery/neck-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
+              <img src="assets/images/gallery/neck.jpg" alt="Seated back and neck massage on a cushioned face rest" width="900" height="675" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Back and neck massage</figcaption>
           </figure>
-          <figure class="gallery-item">
-            <div class="ph" data-label="Gallery 6 (gallery-6.jpg)" data-src="assets/images/gallery/gallery-6.jpg"></div>
-            <figcaption>Quiet courtyard</figcaption>
+          <figure class="gallery-item g-couples">
+            <picture class="pp-pic">
+              <source type="image/webp" srcset="assets/images/gallery/tables-900.webp 900w, assets/images/gallery/tables-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
+              <img src="assets/images/gallery/tables.jpg" alt="Two therapists working side by side during a couples massage" width="900" height="675" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Couples massage in progress</figcaption>
           </figure>
         </div>
       </div>
@@ -143,8 +375,8 @@
     <!-- ===== WHAT YOU'LL NOTICE ===== -->
     <section class="section bg-white">
       <div class="container grid-2">
-        <div class="ph" style="aspect-ratio:4/5;border-radius:28px" data-label="Atmosphere picture (atmosphere.jpg)" data-src="assets/images/about/atmosphere.jpg"></div>
-        <div>
+        
+        <div class="reveal">
           <p class="eyebrow">What you will notice</p>
           <h2>Everything is set up to help you slow down</h2>
           <p class="lead">From the moment you arrive, the space does half the work.</p>
@@ -156,6 +388,51 @@
           </ul>
           <a class="btn btn-dark" href="services.html">Choose a treatment</a>
         </div>
+        <div class="framed reveal">
+          <div class="frame portrait">
+            <picture class="pp-pic"><source type="image/webp" srcset="assets/images/experience/lounge-900.webp 900w, assets/images/experience/lounge-600.webp 600w" sizes="(max-width: 900px) 88vw, 470px"><img src="assets/images/experience/lounge.jpg" alt="Guest in a spa robe sitting on the edge of a treatment table with herbal tea" width="900" height="675" loading="lazy" decoding="async"></picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== THE APPOINTMENT, STEP BY STEP ===== -->
+    <section class="section" aria-labelledby="visit-flow">
+      <div class="container narrow article-body">
+        <p class="eyebrow">How an appointment runs</p>
+        <h2 id="visit-flow">What actually happens when you visit</h2>
+        <p class="lead">Nothing here is theatrical. The sequence is deliberately simple, because the
+          point of an appointment is that you stop having to make decisions for an hour.</p>
+
+        <h3>1. You arrive and are shown through</h3>
+        <p>We work by appointment, so the room is ready when you are. There is a short conversation
+          about what you want from the session &mdash; where you carry tension, how firm you like
+          pressure, anything the therapist should avoid. Two or three minutes, and it shapes the
+          whole treatment.</p>
+
+        <h3>2. You change in private</h3>
+        <p>You undress to your underwear, leave your clothes somewhere sensible, and get onto the
+          table under a towel. Nobody is in the room while you do this, and the therapist knocks
+          before returning.</p>
+
+        <h3>3. The treatment itself</h3>
+        <p>Warm oil, a room at a comfortable temperature, and low light. You stay covered throughout
+          &mdash; only the area being worked on is uncovered. Most people are silent, and falling
+          asleep is common. Pressure is adjusted as you go; say something and it changes immediately.</p>
+
+        <h3>4. Coming round</h3>
+        <p>The session ends with a few minutes to yourself, herbal tea, and no rush to leave. If it
+          was <a href="services.html#deep-tissue-massage">deep tissue</a>, expect to feel loose rather
+          than floaty, and possibly mildly stiff the next day.</p>
+
+        <h3>5. Booking the next one</h3>
+        <p>If you want to come back, message us rather than relying on a slot being free. Evenings and
+          weekends fill first, and confirmation is always by reply.</p>
+
+        <p class="note-line left">We do not offer steam rooms, pools, saunas or on-site parking that we
+          cannot confirm, and this page will not pretend otherwise. What is described here is what
+          happens in the room. If you need to know about a specific facility before booking,
+          <a href="contact.html">ask us directly</a>.</p>
       </div>
     </section>
 
@@ -163,11 +440,12 @@
     <section class="section">
       <div class="container">
         <div class="cta-band">
+          <p class="eyebrow center">Visit us</p>
           <h2>Come and feel it for yourself</h2>
           <p>We are open every day, 8:00 AM to 8:00 PM. Book ahead so your room is ready.</p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="#" data-wa="Hello Paradise Point, I would like to book a visit.">Book on WhatsApp</a>
-            <a class="btn btn-ghost" href="#" data-map>Get directions</a>
+            <a class="btn btn-gold btn-lg" href="https://wa.me/254711762700?text=Hello%20Paradise%20Point%2C%20I%20would%20like%20to%20book%20a%20visit." data-wa="Hello Paradise Point, I would like to book a visit.">Book on WhatsApp</a>
+            <a class="btn btn-ghost btn-lg" href="https://maps.app.goo.gl/iR1AnpUDgd6wdjtP8" data-map>Get directions</a>
           </div>
         </div>
       </div>
@@ -177,31 +455,43 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <img class="f-logo" src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="150" height="46">
-        <p>Massage and spa treatments in Nairobi. Skilled therapists, private rooms, natural products.</p>
+        <img class="f-logo" src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="168" height="84" loading="lazy" decoding="async">
+        <p>Massage and spa treatments in Nairobi. Skilled therapists, private rooms and natural oils,
+          open every day from 8:00 AM to 8:00 PM.</p>
       </div>
       <div>
         <h4>Explore</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services and prices</a></li>
-          <li><a href="experience.html">Experience</a></li>
+          <li><a href="about.html">About Paradise Point</a></li>
+          <li><a href="services.html">Treatments and prices</a></li>
+          <li><a href="experience.html">Inside the spa</a></li>
+          <li><a href="guides.html">Guides to massage</a></li>
+          <li><a href="international-visitors.html">Visitors to Kenya</a></li>
+          <li><a href="for-hotels-and-concierges.html">For hotels and concierges</a></li>
           <li><a href="contact.html">Contact and booking</a></li>
         </ul>
       </div>
       <div>
-        <h4>Visit or call</h4>
+        <h4>Treatments in Nairobi</h4>
         <ul>
-          <li>Nairobi, Kenya</li>
-          <li><a href="#" data-map>Get directions on Google Maps</a></li>
-          <li><a href="#" data-tel>+254 711 762700</a></li>
-          <li><a href="mailto:info@paradisepoint.co.ke">info@paradisepoint.co.ke</a></li>
-          <li>Open daily, 8:00 AM to 8:00 PM</li>
+          <li><a href="services.html#swedish-massage">Swedish massage</a></li>
+          <li><a href="services.html#deep-tissue-massage">Deep tissue massage</a></li>
+          <li><a href="services.html#couples-massage">Couples massage</a></li>
+          <li><a href="services.html#signature-massage">Signature massage</a></li>
+          <li><a href="services.html#mobile-massage">Home and mobile massage</a></li>
         </ul>
       </div>
+      <ul class="footer-contact">
+        <li><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><span>Nairobi, Kenya</span></li>
+        <li><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg><a href="tel:+254711762700" data-tel>+254 711 762700</a></li>
+        <li><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><a href="mailto:info@paradisepoint.co.ke">info@paradisepoint.co.ke</a></li>
+        <li><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><a href="https://maps.app.goo.gl/iR1AnpUDgd6wdjtP8" data-map>Directions on Google Maps</a></li>
+        <li><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Open daily, 8:00 AM to 8:00 PM</span></li>
+      </ul>
     </div>
     <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Paradise Point Massage Spa, Nairobi. All rights reserved.</span>
       <a href="privacy.html">Privacy Policy</a>
     </div>
   </footer>

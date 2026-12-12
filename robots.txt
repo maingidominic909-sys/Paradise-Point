@@ -1,5 +1,18 @@
+# =====================================================================
+# robots.txt — Paradise Point Massage Spa, Nairobi
+# Canonical domain: https://paradisepoint.co.ke
+# Nothing on this site should be hidden from search engines, so the
+# important pages, CSS, fonts and images stay fully crawlable.
+# =====================================================================
+
 User-agent: *
 Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+
+# The custom error page must never appear in search results.
 Disallow: /404.html
 
+# Sitemap for Google Search Console and Bing Webmaster Tools
 Sitemap: https://paradisepoint.co.ke/sitemap.xml
