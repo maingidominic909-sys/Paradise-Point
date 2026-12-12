@@ -54,9 +54,9 @@ const pageData = [];
 const existingImageEntries = new Map();
 try {
   const oldXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  for (const block of oldXml.matchAll(/<url>([\\s\\S]*?)<\\/url>/gi)) {
-    const loc = (block[1].match(/<loc>([\\s\\S]*?)<\\/loc>/i) || [,''])[1].trim();
-    const images = [...block[1].matchAll(/<image:loc>([\\s\\S]*?)<\\/image:loc>/gi)].map(m => m[1].trim());
+  for (const block of oldXml.matchAll(new RegExp('<url>([\\s\\S]*?)</url>', 'gi'))) {
+    const loc = (block[1].match(new RegExp('<loc>([\\s\\S]*?)</loc>', 'i')) || [,''])[1].trim();
+    const images = [...block[1].matchAll(new RegExp('<image:loc>([\\s\\S]*?)</image:loc>', 'gi'))].map(m => m[1].trim());
     if (loc && images.length) existingImageEntries.set(loc, images);
   }
 } catch {}
@@ -70,7 +70,7 @@ for (const file of pages) {
   const robotsTag = (html.match(/<meta\b(?=[^>]*\bname\s*=\s*["']robots["'])[^>]*>/i) || [,''])[0];
   const robots = attr(robotsTag, 'content').toLowerCase();
   const ogTitleTag = (html.match(/<meta\b(?=[^>]*\bproperty\s*=\s*["']og:title["'])[^>]*>/i) || [,''])[0];
-  const ogImageTag = (html.match(/<meta\b(?=[^>]*\bproperty\s*=\s*["']og:image["'])[^>]*>/i) || [,''])[0];
+  const ogImageTag = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => m[0]).find(tag => /\bproperty\s*=\s*["']og:image["']/i.test(tag)) || '';
 
   if (!title) addIssue(issues, 'error', file, 'Missing title element.');
   else {
@@ -118,7 +118,7 @@ const xmlLines = [
 for (const page of indexable) {
   const oldImages = existingImageEntries.get(page.url) || [];
   const html = fs.readFileSync(path.join(ROOT, page.file), 'utf8');
-  const ogImageTag = (html.match(/<meta\\b(?=[^>]*\\bproperty\\s*=\\s*["']og:image["'])[^>]*>/i) || [,''])[0];
+  const ogImageTag = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => m[0]).find(tag => /\bproperty\s*=\s*["']og:image["']/i.test(tag)) || '';
   const ogImage = attr(ogImageTag, 'content');
   const images = [...new Set([...oldImages, ...(ogImage ? [ogImage] : [])])].slice(0, 10);
   xmlLines.push('  <url>', '    <loc>' + escapeXml(page.url) + '</loc>', '    <lastmod>' + page.lastmod + '</lastmod>');
@@ -126,7 +126,7 @@ for (const page of indexable) {
   xmlLines.push('  </url>');
 }
 xmlLines.push('</urlset>', '');
-const xml = xmlLines.join('\\n');
+const xml = xmlLines.join('\n');
 const txt = indexable.map(p => p.url).join('\n') + '\n';
 if (writeSitemaps) {
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
