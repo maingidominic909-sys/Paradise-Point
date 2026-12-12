@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <title>Paradise Point Massage Spa</title>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25103f"/><stop offset=".55" stop-color="#100c20"/><stop offset="1" stop-color="#35104e"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ae"/><stop offset=".3" stop-color="#e5bd52"/><stop offset=".7" stop-color="#a8751d"/><stop offset="1" stop-color="#ffe49a"/></linearGradient></defs>
@@ -10,4 +11,42 @@
 <g transform="translate(169 139)" fill="url(#g)" stroke="#fff0b5" stroke-width="3"><ellipse cy="-17" rx="13" ry="24"/><ellipse cy="-17" rx="13" ry="24" transform="rotate(72)"/><ellipse cy="-17" rx="13" ry="24" transform="rotate(144)"/><ellipse cy="-17" rx="13" ry="24" transform="rotate(216)"/><ellipse cy="-17" rx="13" ry="24" transform="rotate(288)"/><circle r="9"/></g>
 <path d="M103 407 H409" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
 <text x="256" y="451" text-anchor="middle" fill="url(#g)" font-family="Georgia,serif" font-size="25" letter-spacing="4">PARADISE POINT</text>
+=======
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Paradise Point Massage Spa</title>
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
+    <stop stop-color="#fff1ad"/>
+    <stop offset=".24" stop-color="#e9c65f"/>
+    <stop offset=".58" stop-color="#b88724"/>
+    <stop offset=".82" stop-color="#f7dc86"/>
+    <stop offset="1" stop-color="#9d6c16"/>
+  </linearGradient>
+  <linearGradient id="darkgold" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#f9e8a2"/>
+    <stop offset="1" stop-color="#bd8c2b"/>
+  </linearGradient>
+</defs>
+<rect width="512" height="512" fill="#0a1c17"/>
+<g transform="translate(44 1) scale(1.58)">
+  <g transform="translate(16 13)">
+    <circle cx="148" cy="150" r="133" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M70 245 C36 201 46 126 89 77 C118 43 162 29 201 43 C164 48 139 68 128 91 C113 122 124 150 112 180 C103 206 88 225 70 245Z" fill="url(#gold)"/>
+    <path d="M111 248 C133 215 143 186 137 155 C130 119 143 87 173 68 C155 99 164 128 177 148 C195 177 188 213 161 245Z" fill="url(#darkgold)"/>
+    <path d="M148 82 C159 61 184 53 204 63 C221 72 224 91 216 107 C211 119 202 128 190 135 L197 151 L181 158 L176 176 C161 171 151 159 147 145 C137 127 137 101 148 82Z" fill="url(#gold)"/>
+    <path d="M161 89 C173 75 190 72 202 81" fill="none" stroke="#fff1b7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M92 241 C114 216 119 190 112 167 C106 146 111 124 128 106" fill="none" stroke="#fff0b0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M56 247 C93 229 118 236 144 250 C166 262 194 259 220 242 C209 273 177 289 143 283 C110 277 81 270 56 247Z" fill="url(#gold)"/>
+    <g transform="translate(82 71)" fill="url(#gold)" stroke="#fff0b0" stroke-width="1.2">
+      <ellipse cy="-15" rx="10" ry="18"/>
+      <ellipse cy="-15" rx="10" ry="18" transform="rotate(72)"/>
+      <ellipse cy="-15" rx="10" ry="18" transform="rotate(144)"/>
+      <ellipse cy="-15" rx="10" ry="18" transform="rotate(216)"/>
+      <ellipse cy="-15" rx="10" ry="18" transform="rotate(288)"/>
+      <circle r="7" fill="#fff0b0"/>
+    </g>
+    <path d="M78 90 C61 113 63 139 76 157" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</g>
+>>>>>>> origin/main
 </svg>

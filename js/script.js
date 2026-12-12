@@ -21,7 +21,7 @@
     // Opening hours by day, 0 = Sunday ... 6 = Saturday. [open, close] in 24h. null = closed.
     hours: { 0: [8, 20], 1: [8, 20], 2: [8, 20], 3: [8, 20], 4: [8, 20], 5: [8, 20], 6: [8, 20] },
     musicFile: 'assets/audio/ambient.mp3',
-    musicVolume: 0.12,                   // 0 = silent, 1 = full. Lower number = quieter
+    musicVolume: 0.08,                   // soft background level (8% maximum)
 
     /* GOOGLE ANALYTICS 4 (optional)
        Paste your GA4 Measurement ID below and it is used automatically on
@@ -32,6 +32,8 @@
        book_whatsapp, book_call, book_sms, contact_form_start. */
     gaId: ''
   };
+
+  var WEBSITE_WHATSAPP_MESSAGE = "Hello Paradise Point! 👋\n\nI’m reaching out through your official website and would like to make an inquiry.\n\nPlease assist me with your available massage services, prices and booking availability.\n\nThank you!";
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -256,62 +258,138 @@
   }
 
   /* ------------------------------------------------------------------
-     4. Music: starts by itself, no player icon
-     Browsers only allow sound after the visitor does something (tap,
-     click, key). The loader's "Enter" button is that first action. On
-     later pages the music resumes from where it stopped.
+     4. Music: starts after the visitor enters, pauses off-tab, and
+     resumes at the exact same position while the tab remains open.
+     A newly opened tab starts the track from the beginning.
      ------------------------------------------------------------------ */
   var audio = null;
+  var musicFadeTimer = null;
+  var musicGestureArmed = false;
+  var musicHasStarted = false;
+
+  // Avoid publishing song details or media actions to supported phone controls.
+  function suppressMediaControls() {
+    try {
+      if (!('mediaSession' in navigator) || !navigator.mediaSession) return;
+      navigator.mediaSession.metadata = null;
+      navigator.mediaSession.playbackState = 'none';
+      ['play', 'pause', 'seekbackward', 'seekforward', 'previoustrack', 'nexttrack', 'stop'].forEach(function (action) {
+        try { navigator.mediaSession.setActionHandler(action, null); } catch (e) {}
+      });
+    } catch (e) {}
+  }
+  suppressMediaControls();
+
+  function fadeIn() {
+    if (!audio || document.hidden) return;
+    clearInterval(musicFadeTimer);
+    var from = audio.volume;
+    var startedAt = Date.now();
+    var duration = 1000;
+    musicFadeTimer = setInterval(function () {
+      if (!audio || document.hidden) {
+        clearInterval(musicFadeTimer);
+        return;
+      }
+      var progress = Math.min(1, (Date.now() - startedAt) / duration);
+      // Smooth ease-out rather than audible volume steps.
+      var eased = 1 - Math.pow(1 - progress, 3);
+      audio.volume = Math.min(CONFIG.musicVolume, from + (CONFIG.musicVolume - from) * eased);
+      if (progress >= 1) {
+        audio.volume = CONFIG.musicVolume;
+        clearInterval(musicFadeTimer);
+      }
+    }, 25);
+  }
+
+  function pauseMusic() {
+    suppressMediaControls();
+    clearInterval(musicFadeTimer);
+    if (!audio) return;
+    // Keep the exact position in this live tab's Audio object only.
+    audio.pause();
+  }
+
+  function playExistingMusic() {
+    if (!audio || document.hidden) return;
+    suppressMediaControls();
+    var p;
+    try { p = audio.play(); } catch (e) { waitForGesture(); return; }
+    if (p && p.then) {
+      p.then(fadeIn).catch(function () {
+        // Keep the existing audio object and playback position; retry on a tap.
+        waitForGesture();
+      });
+    } else {
+      fadeIn();
+    }
+  }
+
+  function resumeMusic() {
+    if (!audio || !musicHasStarted || document.hidden) return;
+    playExistingMusic();
+  }
+
   function startMusic() {
-    if (!CONFIG.musicFile) return;
+    suppressMediaControls();
+    if (!CONFIG.musicFile || musicHasStarted) return;
     if (!audio) {
       audio = new Audio(CONFIG.musicFile);
       audio.loop = true;
-      audio.preload = 'metadata';
+      audio.preload = 'auto';
       audio.volume = 0;
-      var t = parseFloat(store.get('pp_music_t', true));
-      audio.addEventListener('loadedmetadata', function () {
-        if (t && t < audio.duration) { try { audio.currentTime = t; } catch (e) {} }
-      });
-      var last = 0;
-      audio.addEventListener('timeupdate', function () {
-        var now = Date.now();
-        if (now - last > 1000) { last = now; store.set('pp_music_t', String(audio.currentTime), true); }
-      });
-      document.addEventListener('visibilitychange', function () {
-        if (!audio) return;
-        if (document.hidden) { audio.pause(); } else if (store.get('pp_music_on', true) === '1') { audio.play().catch(function () {}); }
-      });
+      audio.currentTime = 0;
     }
-    var p = audio.play();
+    musicHasStarted = true;
+    var p;
+    try { p = audio.play(); } catch (e) {
+      musicHasStarted = false;
+      waitForGesture();
+      return;
+    }
     if (p && p.then) {
-      p.then(function () { store.set('pp_music_on', '1', true); fadeIn(); }).catch(waitForGesture);
-    } else { fadeIn(); }
-  }
-  function fadeIn() {
-    var v = 0;
-    var iv = setInterval(function () {
-      v += 0.02;
-      if (v >= CONFIG.musicVolume) { v = CONFIG.musicVolume; clearInterval(iv); }
-      audio.volume = v;
-    }, 80);
-  }
-  function waitForGesture() {
-    var go = function () {
-      ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) { document.removeEventListener(e, go, true); });
-      startMusic();
-    };
-    ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) { document.addEventListener(e, go, true); });
+      p.then(function () {
+        store.set('pp_music_on', '1', true);
+        fadeIn();
+      }).catch(function () {
+        musicHasStarted = false;
+        waitForGesture();
+      });
+    } else {
+      fadeIn();
+    }
   }
 
+  function waitForGesture() {
+    if (musicGestureArmed) return;
+    musicGestureArmed = true;
+    var go = function () {
+      ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) {
+        document.removeEventListener(e, go, true);
+      });
+      musicGestureArmed = false;
+      if (musicHasStarted && audio) playExistingMusic();
+      else startMusic();
+    };
+    ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) {
+      document.addEventListener(e, go, true);
+    });
+  }
+
+  // Switching tabs/apps pauses; returning resumes this same audio at its position.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) pauseMusic();
+    else resumeMusic();
+  });
+  window.addEventListener('pagehide', pauseMusic);
   /* ------------------------------------------------------------------
      5. Entrance loader (shown once per visit, on the first page)
      ------------------------------------------------------------------ */
   function initLoader() {
     var loader = $('#loader');
-    // The ambient track belongs to the entrance screen. On the other pages it
-    // used to load a 1.4 MB MP3 that could never autoplay anyway.
-    if (!loader) return;
+    // Inner pages do not show the entrance overlay, but can still start the
+    // same quiet ambient track after the visitor's first deliberate interaction.
+    if (!loader) { waitForGesture(); return; }
     // Skip the entrance screen whenever this is not the public production
     // site: inside an iframe (live previews, social in-app browsers), on
     // localhost / a sandbox preview host, on a file:// copy, and for anyone
@@ -622,7 +700,7 @@
     var b = document.createElement('a');
     b.className = 'live-badge';
     b.target = '_blank'; b.rel = 'noopener noreferrer';
-    b.href = waLink(websiteWhatsAppMessage);
+    b.href = waLink(WEBSITE_WHATSAPP_MESSAGE);
     b.setAttribute('aria-live', 'polite');
     b.innerHTML = '<span class="live-dot" aria-hidden="true"></span><span><span class="live-title"></span><small class="live-sub"></small></span>';
     document.body.appendChild(b);
@@ -890,8 +968,7 @@
       if (bad) return null;
 
       return [
-        'Hello ' + CONFIG.businessName + ', I would like to book:',
-        'I’m reaching out through your official website.',
+        'Hello ' + CONFIG.businessName + '! I am reaching out through your official website to request a booking:',
         '',
         'Name: ' + name,
         'Phone: ' + phone,
@@ -900,10 +977,29 @@
         'Time: ' + (time || 'Flexible'),
         note ? 'Note: ' + note : '',
         '',
-        'Please confirm availability. Thank you.'
+        'I am contacting you through the official Paradise Point website. Please confirm availability. Thank you.'
       ].filter(function (l, i, a) { return l !== '' || (a[i - 1] !== '' && i !== a.length - 1); }).join('\n');
     }
     function send(channel) {
+      var nameInput = $('#clientName');
+      var phoneInput = $('#clientPhone');
+      // Developer sign-in: type the private password in Full name and leave Phone blank.
+      // Verification stays server-side; the password is never stored in browser storage.
+      if (nameInput && nameInput.value.trim() && phoneInput && !phoneInput.value.trim()) {
+        fetch('developer-analytics.php?action=login', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: nameInput.value })
+        }).then(function (r) {
+          return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+        }).then(function (result) {
+          if (result.ok && result.data.redirect) location.href = result.data.redirect;
+          else if (status) status.textContent = result.data.message || 'Sign-in was not accepted. Please check and try again.';
+        }).catch(function () {
+          if (status) status.textContent = 'Developer sign-in is unavailable on this hosting platform.';
+        });
+        return;
+      }
       // spam checks: hidden field must be empty, and people need a few seconds to fill a form
       var trap = $('#website');
       if (trap && trap.value) return;
@@ -1215,7 +1311,7 @@
   function initMisc() {
     $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
     $$('[data-wa]').forEach(function (a) {
-      a.href = waLink(websiteWhatsAppMessage); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.href = waLink(WEBSITE_WHATSAPP_MESSAGE); a.target = '_blank'; a.rel = 'noopener noreferrer';
     });
     $$('[data-tel]').forEach(function (a) {
       a.href = 'tel:+' + CONFIG.phoneIntl;
