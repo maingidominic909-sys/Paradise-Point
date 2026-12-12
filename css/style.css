@@ -422,9 +422,8 @@ strong, b { font-weight: 600; }
 
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .brand { display: flex; align-items: center; flex: none; }
-/* The brand is a real 2:1 artwork lockup (emblem + script wordmark), not a
-   mark with separate type, so it needs a little more height than a glyph
-   would in order for the wordmark to stay legible on a dark hero. */
+/* The approved vector brand lockup is a wide emblem + script wordmark.
+   Keep its natural 3.33:1 ratio so the full name stays crisp and undistorted. */
 .brand img, .brand svg { display: block; height: 52px; width: auto; transition: height .45s var(--ease), opacity .3s; }
 .site-header.scrolled .brand img, .site-header.scrolled .brand svg { height: 44px; }
 @media (max-width: 420px) { .brand img, .brand svg { height: 40px; } }
