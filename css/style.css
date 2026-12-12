@@ -2394,3 +2394,89 @@ img, picture, video {
 @media (max-width: 380px) and (orientation: portrait) {
   .page-hero { min-height: 88svh; }
 }
+
+
+/* PARADISE POINT — CINEMATIC MOTION SYSTEM V2
+   Real directional movement, image wipes and tactile interactions.
+   No scale-in/scale-out reveal gimmicks. */
+html.pp-motion-ready .pp-motion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) rotateX(2deg);
+  transform-origin: 50% 100%;
+  transition: opacity .8s var(--ease-out), transform 1.05s var(--ease-out);
+  will-change: opacity, transform;
+}
+html.pp-motion-ready .pp-motion-reveal.pp-motion-left {
+  transform: translate3d(-38px, 12px, 0);
+}
+html.pp-motion-ready .pp-motion-reveal.pp-motion-right {
+  transform: translate3d(38px, 12px, 0);
+}
+html.pp-motion-ready .pp-motion-reveal.pp-motion-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0);
+}
+html.pp-motion-ready .pp-motion-image {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.15s cubic-bezier(.76, 0, .24, 1);
+  will-change: clip-path;
+}
+html.pp-motion-ready .pp-motion-image.pp-motion-visible {
+  clip-path: inset(0 0 0 0);
+}
+html.pp-motion-ready .pp-motion-image img {
+  transform: translate3d(0, 5%, 0);
+  transition: transform 1.45s cubic-bezier(.22, .8, .24, 1);
+  will-change: transform;
+}
+html.pp-motion-ready .pp-motion-image.pp-motion-visible img {
+  transform: translate3d(0, 0, 0);
+}
+.pp-motion-reveal[style*="--pp-motion-delay"] {
+  transition-delay: var(--pp-motion-delay);
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card, .guide-card, .faq details, .info-list li {
+    transition: transform .55s var(--ease-out), box-shadow .55s var(--ease-out), border-color .4s var(--ease);
+  }
+  .guide-card:hover, .faq details:hover {
+    transform: translate3d(0, -5px, 0);
+    box-shadow: var(--shadow-1);
+  }
+  .service-card:hover .service-body h3,
+  .guide-card:hover h3 {
+    color: var(--gold-deep);
+    transition: color .35s var(--ease);
+  }
+  .main-nav a { transition: color .3s var(--ease), letter-spacing .35s var(--ease); }
+  .main-nav a:hover { letter-spacing: .12em; }
+}
+@media (hover: none), (pointer: coarse) {
+  .btn:active { transform: translate3d(0, 2px, 0); }
+  .service-card:active { transform: translate3d(0, 1px, 0); }
+}
+@media (max-width: 700px) {
+  html.pp-motion-ready .pp-motion-reveal {
+    transform: translate3d(0, 22px, 0);
+    transition-duration: .68s;
+  }
+  html.pp-motion-ready .pp-motion-reveal.pp-motion-left,
+  html.pp-motion-ready .pp-motion-reveal.pp-motion-right {
+    transform: translate3d(0, 22px, 0);
+  }
+  html.pp-motion-ready .pp-motion-image,
+  html.pp-motion-ready .pp-motion-image img { transition-duration: .85s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.pp-motion-ready .pp-motion-reveal,
+  html.pp-motion-ready .pp-motion-image,
+  html.pp-motion-ready .pp-motion-image img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
