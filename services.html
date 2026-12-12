@@ -37,7 +37,7 @@
   <meta name="twitter:image:alt" content="Paradise Point Massage Spa — massage and spa treatments in Nairobi, Kenya">
 
   <!-- ===== Security (matching headers are also sent by .htaccess) ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.pexels.com https://images.unsplash.com https://www.dfschiangmai.com https://http2.mlstatic.com https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.unsplash.com https://www.dfschiangmai.com https://http2.mlstatic.com https://images.pexels.com https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ===== Favicons ===== -->
@@ -54,8 +54,11 @@
   <!-- LCP image: preloaded (with the full srcset) so the hero paints
        without waiting for CSS to resolve the <picture> element. -->
   <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/services/four-hands-1200.webp 1200w, assets/images/services/four-hands-800.webp 800w"
+        imagesrcset="assets/images/hero/hero-services-768.webp 768w, assets/images/hero/hero-services-1200.webp 1200w, assets/images/hero/hero-services-1600.webp 1600w"
         imagesizes="100vw">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/images/hero/hero-services-port-600.webp 600w, assets/images/hero/hero-services-port-900.webp 900w"
+        imagesizes="100vw" media="(max-width: 900px) and (orientation: portrait)">
   <!-- Critical shell: keeps the first paint close to the final hero layout while
        the full stylesheet is in flight, so the headline never flashes in the UA
        default serif or at the wrong measure. Values are a copy of the hero
@@ -590,8 +593,9 @@
     <section class="page-hero" aria-label="Massage and spa treatments in Nairobi">
       <div class="ph has-img" aria-hidden="true">
         <picture class="pp-pic">
-          <source media="(max-width: 600px)" srcset="https://images.pexels.com/photos/6187433/pexels-photo-6187433.jpeg?auto=compress&cs=tinysrgb&w=1440&h=2160&fit=crop"><source type="image/webp" srcset="assets/images/services/four-hands-1200.webp 1200w, assets/images/services/four-hands-800.webp 800w" sizes="100vw">
-          <img src="assets/images/services/four-hands.jpg" alt="" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/hero-services-port-600.webp 600w, assets/images/hero/hero-services-port-900.webp 900w" sizes="100vw">
+          <source type="image/webp" srcset="assets/images/hero/hero-services-768.webp 768w, assets/images/hero/hero-services-1200.webp 1200w, assets/images/hero/hero-services-1600.webp 1600w" sizes="100vw">
+          <img src="assets/images/hero/hero-services.jpg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" style="--focal:50% 50%;--focal-m:42% 50%">
         </picture>
       </div>
       <div class="container">
@@ -616,7 +620,7 @@
             focus to you. Prices are in Kenya shillings; your final price is confirmed when you book.</p>
         </div>
 
-        <div class="service-grid">
+        <div class="service-grid" data-stagger="1">
           <article class="service-card" id="swedish-massage">
             <div class="service-media">
               <span class="chip">90 min</span>
@@ -1069,42 +1073,7 @@
       </div>
     </div>
   </div>
-  <script>
-    (() => {
-      const trigger = document.querySelector('.nuru-image-trigger');
-      const dialog = document.getElementById('nuruAgeDialog');
-      if (!trigger || !dialog) return;
-      const confirmView = dialog.querySelector('.nuru-age-confirm');
-      const imageView = dialog.querySelector('.nuru-age-view');
-      const yes = dialog.querySelector('.nuru-age-yes');
-      const no = dialog.querySelector('.nuru-age-no');
-      const close = dialog.querySelector('.nuru-age-close');
-      const open = () => {
-        confirmView.style.display = '';
-        imageView.style.display = 'none';
-        dialog.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-        yes.focus();
-      };
-      const dismiss = () => {
-        dialog.classList.remove('is-open');
-        document.body.style.overflow = '';
-        trigger.focus();
-      };
-      trigger.addEventListener('click', open);
-      yes.addEventListener('click', () => {
-        confirmView.style.display = 'none';
-        imageView.style.display = 'block';
-        close.focus();
-      });
-      no.addEventListener('click', dismiss);
-      close.addEventListener('click', dismiss);
-      dialog.addEventListener('click', event => { if (event.target === dialog) dismiss(); });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && dialog.classList.contains('is-open')) dismiss();
-      });
-    })();
-  </script>
+  <script src="js/nuru-age-gate.js" defer></script>
   <script src="js/script.js"></script>
 </body>
 </html>

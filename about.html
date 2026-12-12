@@ -37,7 +37,7 @@
   <meta name="twitter:image:alt" content="Paradise Point Massage Spa — massage and spa treatments in Nairobi, Kenya">
 
   <!-- ===== Security (matching headers are also sent by .htaccess) ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.pexels.com https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ===== Favicons ===== -->
@@ -54,8 +54,11 @@
   <!-- LCP image: preloaded (with the full srcset) so the hero paints
        without waiting for CSS to resolve the <picture> element. -->
   <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/about/atmosphere-1200.webp 1200w, assets/images/about/atmosphere-820.webp 820w"
+        imagesrcset="assets/images/hero/hero-about-768.webp 768w, assets/images/hero/hero-about-1200.webp 1200w, assets/images/hero/hero-about-1600.webp 1600w"
         imagesizes="100vw">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/images/hero/hero-about-port-600.webp 600w, assets/images/hero/hero-about-port-900.webp 900w"
+        imagesizes="100vw" media="(max-width: 900px) and (orientation: portrait)">
   <!-- Critical shell: keeps the first paint close to the final hero layout while
        the full stylesheet is in flight, so the headline never flashes in the UA
        default serif or at the wrong measure. Values are a copy of the hero
@@ -261,7 +264,13 @@
 
     <!-- ===== PAGE HERO (single picture, fast on phones) ===== -->
     <section class="page-hero">
-      <div class="ph has-img" aria-hidden="true"><picture class="pp-pic"><source media="(max-width: 600px)" srcset="https://images.pexels.com/photos/8312837/pexels-photo-8312837.jpeg?auto=compress&cs=tinysrgb&w=1440&h=2160&fit=crop"><source type="image/webp" srcset="assets/images/about/atmosphere-1200.webp 1200w, assets/images/about/atmosphere-820.webp 820w" sizes="100vw"><img src="assets/images/about/atmosphere.jpg" alt="" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+      <div class="ph has-img" aria-hidden="true">
+        <picture class="pp-pic">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/hero-about-port-600.webp 600w, assets/images/hero/hero-about-port-900.webp 900w" sizes="100vw">
+          <source type="image/webp" srcset="assets/images/hero/hero-about-768.webp 768w, assets/images/hero/hero-about-1200.webp 1200w, assets/images/hero/hero-about-1600.webp 1600w" sizes="100vw">
+          <img src="assets/images/hero/hero-about.jpg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
       <div class="container">
         <p class="eyebrow">About us</p>
         <h1>A calm massage spa in Nairobi</h1>
@@ -285,7 +294,7 @@
           <p>Whether you come to ease back pain, recover after training, celebrate with a partner or simply
             rest, the goal is the same: you leave feeling restored.</p>
         </div>
-        <div class="media-stack reveal">
+        <div class="media-stack reveal" data-parallax="0.08">
           <div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/story-1-820.webp 820w, assets/images/about/story-1-560.webp 560w" sizes="(max-width: 900px) 88vw, 470px"><img src="assets/images/about/story-1.jpg" alt="Massage table detail with rolled towels, amber oil and a lit candle" width="820" height="1025" loading="lazy" decoding="async"></picture></div><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/gallery/facial-600.webp 600w" sizes="(max-width: 900px) 48vw, 220px"><img src="assets/images/gallery/facial.jpg" alt="Facial treatment being applied in a calm spa room" width="600" height="450" loading="lazy" decoding="async"></picture></div>
         </div>
       </div>
@@ -298,7 +307,7 @@
           <p class="eyebrow">What we stand for</p>
           <h2>Three promises to every guest</h2>
         </div>
-        <div class="service-grid">
+        <div class="service-grid" data-stagger="1">
           <div class="panel">
             <h3>Natural care</h3>
             <p>We use natural oils and botanical blends, chosen to be gentle on your skin.</p>
@@ -318,11 +327,12 @@
     <!-- ===== THERAPISTS ===== -->
     <section class="section on-dark">
       <div class="container grid-2">
-        <div class="framed reveal"><div class="frame portrait"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/therapists-820.webp 820w, assets/images/about/therapists-560.webp 560w" sizes="(max-width: 900px) 88vw, 470px"><img src="assets/images/about/therapists.jpg" alt="Therapist working on a client's shoulders during a massage in Nairobi" width="820" height="1025" loading="lazy" decoding="async"></picture></div></div>
+        <div class="framed img-reveal" data-parallax="0.05"><div class="frame portrait"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/therapists-820.webp 820w, assets/images/about/therapists-560.webp 560w" sizes="(max-width: 900px) 88vw, 470px"><img src="assets/images/about/therapists.jpg" alt="Therapist working on a client's shoulders during a massage in Nairobi" width="820" height="1025" loading="lazy" decoding="async"></picture></div></div>
         <div class="reveal">
           <p class="eyebrow">Our therapists</p>
           <h2>Trained hands you can trust</h2>
           <p class="lead">Our therapists are trained in relaxation, deep tissue, prenatal and sports massage.</p>
+          <p class="photo-note">Photographs on this page are illustrative and are not pictures of the Paradise Point team.</p>
           <ul class="ticks">
             <li>A short chat about your goals before every session</li>
             <li>Clear communication on pressure and comfort</li>
