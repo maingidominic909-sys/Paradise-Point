@@ -48,6 +48,35 @@
    body.append(tr);
   });
  }
+ let lockStarted=false;
+ const lockUrl='/developer-analytics.php?action=lock';
+ function sendLockBeacon(){
+  if(lockStarted)return;
+  lockStarted=true;
+  try{
+   if(navigator.sendBeacon){
+    navigator.sendBeacon(lockUrl,new Blob(['{}'],{type:'application/json'}));
+   }else{
+    fetch(lockUrl,{method:'POST',credentials:'same-origin',keepalive:true,headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});
+   }
+  }catch(_){}
+ }
+ async function lockAndLeave(){
+  if(lockStarted){location.replace('/contact.html#booking');return;}
+  lockStarted=true;
+  try{
+   await fetch(lockUrl,{method:'POST',credentials:'same-origin',keepalive:true,cache:'no-store',headers:{'Content-Type':'application/json'},body:'{}'});
+  }catch(_){}
+  location.replace('/contact.html#booking');
+ }
+ document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden')sendLockBeacon();
+  else if(lockStarted)location.replace('/contact.html#booking');
+ });
+ window.addEventListener('pagehide',sendLockBeacon);
+ window.addEventListener('pageshow',function(event){
+  if(event.persisted){lockAndLeave();}
+ });
  async function load(){
   try{
    const response=await fetch('/developer-analytics.php?action=summary',{credentials:'same-origin',cache:'no-store'});
@@ -79,10 +108,6 @@
   }catch(error){status(error.message||'Could not reset analytics. Please try again.','error');}
   finally{button.disabled=false;button.innerHTML='↻ <span>Reset data</span>';}
  });
- $('logout').addEventListener('click',async function(){
-  this.disabled=true;
-  try{await fetch('/developer-analytics.php?action=logout',{method:'POST',credentials:'same-origin'});}
-  finally{location.replace('/contact.html#booking');}
- });
+ $('logout').addEventListener('click',function(){this.disabled=true;lockAndLeave();});
  load();
 })();
