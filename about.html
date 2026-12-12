@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="x-default" href="https://paradisepoint.co.ke/about.html">
   <meta name="geo.region" content="KE-30">
   <meta name="geo.placename" content="Nairobi">
-  <meta name="theme-color" content="#0e2a27">
+  <meta name="theme-color" content="#0a1c17">
 
   <!-- ===== Open Graph: WhatsApp, Facebook, LinkedIn, Instagram previews ===== -->
   <meta property="og:type" content="website">
@@ -41,14 +41,22 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ===== Favicons ===== -->
-  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192x192.png">
-  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Paradise Point">
+  <meta name="application-name" content="Paradise Point">
 
   <!-- ===== Fonts & CSS (self-hosted: no third-party connection needed) ===== -->
+  <link rel="preload" as="image" href="assets/logo/logo-light.svg" type="image/svg+xml">
+  <!-- LCP image: preloaded (with the full srcset) so the hero paints
+       without waiting for CSS to resolve the <picture> element. -->
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/images/about/atmosphere-1200.webp 1200w, assets/images/about/atmosphere-820.webp 820w"
+        imagesizes="100vw">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 
@@ -174,29 +182,37 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html" aria-label="Paradise Point Massage Spa, home">
-        <img src="assets/logo/logo.png" alt="Paradise Point Massage Spa logo" width="150" height="46">
+        <img src="assets/logo/logo-light.svg" alt="Paradise Point Massage Spa" width="160" height="47" fetchpriority="high">
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Main">
+        <div class="nav-drawer-brand">
+          <img src="assets/logo/logo-light.svg" alt="Paradise Point Massage Spa" width="140" height="41">
+        </div>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="experience.html">Experience</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html" data-num="01">Home</a></li>
+          <li><a href="about.html" data-num="02" class="active" aria-current="page">About</a></li>
+          <li><a href="services.html" data-num="03">Services</a></li>
+          <li><a href="experience.html" data-num="04">Experience</a></li>
+          <li><a href="contact.html" data-num="05">Contact</a></li>
         </ul>
+        <div class="nav-drawer-cta">
+          <a class="btn btn-gold btn-block" href="contact.html">Book an appointment</a>
+          <a class="btn btn-ghost btn-block" href="https://wa.me/254711762700?text=Hello%20Paradise%20Point%2C%20I%20would%20like%20to%20book%20a%20massage." data-wa="Hello Paradise Point, I would like to book a massage.">Chat on WhatsApp</a>
+        </div>
       </nav>
       <a class="btn btn-gold header-cta" href="contact.html">Book now</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
     </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
 
     <!-- ===== PAGE HERO (single picture, fast on phones) ===== -->
     <section class="page-hero">
-      <div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/hero/about-hero-480.webp 480w, assets/images/hero/about-hero.webp 736w" sizes="368px"><img src="assets/images/hero/about-hero.jpg" alt="Calm treatment room at Paradise Point Massage Spa in Nairobi" width="736" height="981" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+      <div class="ph has-img" aria-hidden="true"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/atmosphere-1200.webp 1200w, assets/images/about/atmosphere-820.webp 820w" sizes="100vw"><img src="assets/images/about/atmosphere.jpg" alt="" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async"></picture></div>
       <div class="container">
         <p class="eyebrow">About us</p>
         <h1>A calm massage spa in Nairobi</h1>
@@ -209,7 +225,7 @@
     <section class="section">
       <h2 class="sr-only-h">The story behind Paradise Point</h2>
       <div class="container grid-2">
-        <div>
+        <div class="reveal">
           <p class="eyebrow">Our story</p>
           <h3>Made for people who rarely get to stop</h3>
           <p class="lead">We opened Paradise Point so busy people in Nairobi would have a place to switch off,
@@ -221,7 +237,7 @@
             rest, the goal is the same: you leave feeling restored.</p>
         </div>
         <div class="media-stack reveal">
-          <div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/story-1-480.webp 480w, assets/images/about/story-1.webp 736w" sizes="368px"><img src="assets/images/about/story-1.jpg" alt="Massage plate, oil and autumn leaves set out for a treatment" width="736" height="1308" loading="lazy" decoding="async"></picture></div><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/story-2-480.webp 480w, assets/images/about/story-2.webp 736w" sizes="368px"><img src="assets/images/about/story-2.jpg" alt="Watercolour illustration of feet resting after reflexology" width="736" height="952" loading="lazy" decoding="async"></picture></div>
+          <div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/story-1-820.webp 820w, assets/images/about/story-1-560.webp 560w" sizes="(max-width: 900px) 88vw, 470px"><img src="assets/images/about/story-1.jpg" alt="Massage table detail with rolled towels, amber oil and a lit candle" width="820" height="1025" loading="lazy" decoding="async"></picture></div><div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/gallery/facial-600.webp 600w" sizes="(max-width: 900px) 48vw, 220px"><img src="assets/images/gallery/facial.jpg" alt="Facial treatment being applied in a calm spa room" width="600" height="450" loading="lazy" decoding="async"></picture></div>
         </div>
       </div>
     </section>
@@ -253,8 +269,8 @@
     <!-- ===== THERAPISTS ===== -->
     <section class="section on-dark">
       <div class="container grid-2">
-        <div class="ph has-img" style="aspect-ratio:4/5;border-radius:28px"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/therapists-480.webp 480w, assets/images/about/therapists.webp 736w" sizes="368px"><img src="assets/images/about/therapists.jpg" alt="Therapist relaxing a client's neck and shoulders in a dim treatment room" width="736" height="920" loading="lazy" decoding="async"></picture></div>
-        <div>
+        <div class="framed reveal"><div class="frame" style="aspect-ratio:4/5"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/therapists-820.webp 820w, assets/images/about/therapists-560.webp 560w" sizes="(max-width: 900px) 88vw, 470px"><img src="assets/images/about/therapists.jpg" alt="Therapist working on a client's shoulders during a massage in Nairobi" width="820" height="1025" loading="lazy" decoding="async"></picture></div></div>
+        <div class="reveal">
           <p class="eyebrow">Our therapists</p>
           <h2>Trained hands you can trust</h2>
           <p class="lead">Our therapists are trained in relaxation, deep tissue, prenatal and sports massage.</p>
@@ -306,7 +322,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <img class="f-logo" src="assets/logo/logo.png" alt="Paradise Point Massage Spa logo" width="150" height="46" loading="lazy" decoding="async">
+        <img class="f-logo" src="assets/logo/logo-light.svg" alt="Paradise Point Massage Spa" width="168" height="50" loading="lazy" decoding="async">
         <p>Massage and spa treatments in Nairobi. Skilled therapists, private rooms and natural oils,
           open every day from 8:00 AM to 8:00 PM.</p>
       </div>

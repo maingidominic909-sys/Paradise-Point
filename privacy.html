@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="x-default" href="https://paradisepoint.co.ke/privacy.html">
   <meta name="geo.region" content="KE-30">
   <meta name="geo.placename" content="Nairobi">
-  <meta name="theme-color" content="#0e2a27">
+  <meta name="theme-color" content="#0a1c17">
 
   <!-- ===== Open Graph: WhatsApp, Facebook, LinkedIn, Instagram previews ===== -->
   <meta property="og:type" content="website">
@@ -41,12 +41,14 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ===== Favicons ===== -->
-  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192x192.png">
-  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Paradise Point">
+  <meta name="application-name" content="Paradise Point">
 
   <!-- ===== Fonts & CSS (self-hosted: no third-party connection needed) ===== -->
   <link rel="stylesheet" href="css/fonts.css">
@@ -171,26 +173,34 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html" aria-label="Paradise Point Massage Spa, home">
-        <img src="assets/logo/logo.png" alt="Paradise Point Massage Spa logo" width="150" height="46">
+        <img src="assets/logo/logo-light.svg" alt="Paradise Point Massage Spa" width="160" height="47" fetchpriority="high">
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Main">
+        <div class="nav-drawer-brand">
+          <img src="assets/logo/logo-light.svg" alt="Paradise Point Massage Spa" width="140" height="41">
+        </div>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="experience.html">Experience</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html" data-num="01">Home</a></li>
+          <li><a href="about.html" data-num="02">About</a></li>
+          <li><a href="services.html" data-num="03">Services</a></li>
+          <li><a href="experience.html" data-num="04">Experience</a></li>
+          <li><a href="contact.html" data-num="05">Contact</a></li>
         </ul>
+        <div class="nav-drawer-cta">
+          <a class="btn btn-gold btn-block" href="contact.html">Book an appointment</a>
+          <a class="btn btn-ghost btn-block" href="https://wa.me/254711762700?text=Hello%20Paradise%20Point%2C%20I%20would%20like%20to%20book%20a%20massage." data-wa="Hello Paradise Point, I would like to book a massage.">Chat on WhatsApp</a>
+        </div>
       </nav>
       <a class="btn btn-gold header-cta" href="contact.html">Book now</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span><span></span>
       </button>
     </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero page-hero-plain">
       <div class="container">
         <p class="eyebrow">Legal</p>
         <h1>Privacy Policy</h1>
@@ -199,8 +209,8 @@
     </section>
 
     <section class="section">
-      <div class="container" style="max-width:820px">
-        <div class="panel">
+      <div class="container narrow">
+        <div class="panel reveal">
           <h2>Who we are</h2>
           <p>Paradise Point Massage Spa, Nairobi, Kenya ("we", "us") runs this website,
             paradisepoint.co.ke. We are the data controller for the personal data described here.
@@ -268,7 +278,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <img class="f-logo" src="assets/logo/logo.png" alt="Paradise Point Massage Spa logo" width="150" height="46" loading="lazy" decoding="async">
+        <img class="f-logo" src="assets/logo/logo-light.svg" alt="Paradise Point Massage Spa" width="168" height="50" loading="lazy" decoding="async">
         <p>Massage and spa treatments in Nairobi. Skilled therapists, private rooms and natural oils,
           open every day from 8:00 AM to 8:00 PM.</p>
       </div>

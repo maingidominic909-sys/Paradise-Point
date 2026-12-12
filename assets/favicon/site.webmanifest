@@ -5,12 +5,14 @@
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0e2a27",
-  "theme_color": "#0e2a27",
+  "background_color": "#0a1c17",
+  "theme_color": "#0a1c17",
   "lang": "en-KE",
+  "categories": ["health", "lifestyle"],
   "icons": [
     {"src": "/assets/favicon/favicon-192x192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "/assets/favicon/favicon-512x512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "/assets/favicon/favicon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "/assets/favicon/maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "/assets/favicon/favicon.svg", "sizes": "any", "type": "image/svg+xml"}
   ]
 }

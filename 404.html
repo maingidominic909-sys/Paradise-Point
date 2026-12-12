@@ -22,11 +22,15 @@
   <meta name="twitter:image" content="https://paradisepoint.co.ke/assets/images/og-image.jpg">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#0e2a27">
-  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <meta name="theme-color" content="#0a1c17">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192x192.png">
-  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Paradise Point">
+  <meta name="application-name" content="Paradise Point">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
@@ -49,19 +53,18 @@
 <body class="page-404">
   <main class="notfound">
     <div>
-      <img src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="280" height="86">
+      <img src="assets/logo/logo-light.svg" alt="Paradise Point Massage Spa" width="566" height="168">
+      <span class="code" aria-hidden="true">404</span>
       <h1>This page has moved or never existed</h1>
       <p>The link may be wrong or out of date. Let us take you back to somewhere calm.</p>
-      <div class="hero-actions" style="justify-content:center">
-        <a class="btn btn-gold" href="index.html">Go to home</a>
-        <a class="btn btn-ghost" href="services.html">See treatments</a>
-        <a class="btn btn-ghost" href="https://wa.me/254711762700?text=Hello%20Paradise%20Point%2C%20I%20need%20some%20help." data-wa="Hello Paradise Point, I need some help.">Message us</a>
+      <div class="hero-actions">
+        <a class="btn btn-gold btn-lg" href="index.html">Go to home</a>
+        <a class="btn btn-ghost btn-lg" href="services.html">See treatments</a>
+        <a class="btn btn-ghost btn-lg" href="https://wa.me/254711762700?text=Hello%20Paradise%20Point%2C%20I%20need%20some%20help." data-wa="Hello Paradise Point, I need some help.">Message us</a>
       </div>
-      <p style="margin-top:2rem;font-size:.9rem">
-        Popular pages: <a href="about.html" style="color:#e6c877">About us</a> ·
-        <a href="contact.html" style="color:#e6c877">Contact and booking</a> ·
-        <a href="experience.html" style="color:#e6c877">Inside the spa</a>
-      </p>
+      <nav class="notfound-links" aria-label="Popular pages">
+        <a href="about.html">About us</a><span aria-hidden="true">·</span><a href="contact.html">Contact and booking</a><span aria-hidden="true">·</span><a href="experience.html">Inside the spa</a>
+      </nav>
     </div>
   </main>
   <script src="js/script.js"></script>
