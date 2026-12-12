@@ -30,6 +30,10 @@ User-agent: DuckDuckBot
 Allow: /
 Disallow: /404.html
 
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /404.html
+
 User-agent: Applebot
 Allow: /
 Disallow: /404.html
@@ -68,6 +72,10 @@ Disallow: /404.html
 
 # AI-assisted search discovery (separate from model-training crawlers).
 User-agent: OAI-SearchBot
+Allow: /
+Disallow: /404.html
+
+User-agent: PerplexityBot
 Allow: /
 Disallow: /404.html
 
