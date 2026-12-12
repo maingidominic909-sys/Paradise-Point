@@ -1375,7 +1375,7 @@ strong, b { font-weight: 600; }
 @media (min-width: 960px) { .footer-grid { grid-template-columns: 1.55fr .85fr 1.1fr; gap: 3rem 4rem; } }
 .site-footer .f-logo { height: 54px; width: auto; margin-bottom: 1.3rem; }
 .site-footer p { font-size: .92rem; line-height: 1.7; max-width: 34ch; }
-.site-footer h4 {
+.site-footer .footer-heading {
   color: var(--ivory);
   font-family: var(--font-body);
   font-size: .7rem; font-weight: 700;
