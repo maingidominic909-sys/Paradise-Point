@@ -1,18 +1,84 @@
 # =====================================================================
 # robots.txt — Paradise Point Massage Spa, Nairobi
 # Canonical domain: https://paradisepoint.co.ke
-# Nothing on this site should be hidden from search engines, so the
-# important pages, CSS, fonts and images stay fully crawlable.
+# Public pages and assets are open to legitimate search crawlers.
 # =====================================================================
 
+# Default policy for all well-behaved crawlers.
 User-agent: *
 Allow: /
 Allow: /css/
 Allow: /js/
 Allow: /assets/
-
-# The custom error page must never appear in search results.
 Disallow: /404.html
 
-# Sitemap for Google Search Console and Bing Webmaster Tools
+# Explicit search crawler access. These groups retain the same 404 exclusion.
+User-agent: Googlebot
+Allow: /
+Disallow: /404.html
+
+User-agent: Googlebot-Image
+Allow: /assets/
+Allow: /
+Disallow: /404.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /404.html
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /404.html
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /404.html
+
+User-agent: YandexBot
+Allow: /
+Disallow: /404.html
+
+User-agent: SeznamBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Yeti
+Allow: /
+Disallow: /404.html
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /404.html
+
+User-agent: PetalBot
+Allow: /
+Disallow: /404.html
+
+User-agent: MojeekBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Slurp
+Allow: /
+Disallow: /404.html
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /404.html
+
+# AI-assisted search discovery (separate from model-training crawlers).
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /404.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /404.html
+
+# Sitemap formats: XML is primary; plain-text list is a compatibility fallback.
 Sitemap: https://paradisepoint.co.ke/sitemap.xml
+Sitemap: https://paradisepoint.co.ke/sitemap.txt

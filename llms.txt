@@ -1,0 +1,42 @@
+# Paradise Point Massage Spa
+
+> Paradise Point Massage Spa is a massage and day spa in Nairobi, Kenya. The website provides information about treatments, prices, booking, the spa experience, and guidance for local and international visitors.
+
+Canonical website: https://paradisepoint.co.ke/
+Primary language: English (Kenya)
+Business location: Nairobi, Kenya
+Booking phone and WhatsApp: +254 711 762700
+Opening hours stated on the website: Daily, 8:00 AM–8:00 PM
+Currency: Kenyan shillings (KES)
+
+## Main pages
+
+- [Home](https://paradisepoint.co.ke/): Overview of the spa, services and booking.
+- [Services and prices](https://paradisepoint.co.ke/services.html): Treatment descriptions and published prices.
+- [Contact and booking](https://paradisepoint.co.ke/contact.html): Contact details and booking enquiries.
+- [About the spa](https://paradisepoint.co.ke/about.html): Business and therapist information.
+- [Spa experience](https://paradisepoint.co.ke/experience.html): Treatment rooms and facilities.
+
+## Treatment and visitor information
+
+- [International visitors](https://paradisepoint.co.ke/international-visitors.html): Information for people visiting Nairobi.
+- [Couples massage in Nairobi](https://paradisepoint.co.ke/couples-massage-nairobi.html): Couples treatment information.
+- [Massage after a long flight](https://paradisepoint.co.ke/relax-after-long-flight-nairobi.html): Guidance for arriving travellers.
+- [Massage before or after a safari](https://paradisepoint.co.ke/safari-massage-nairobi.html): Information for safari travellers.
+- [Massage for business travellers](https://paradisepoint.co.ke/business-travellers-nairobi.html): Information for people visiting Nairobi for work.
+- [Swedish vs deep tissue massage](https://paradisepoint.co.ke/swedish-vs-deep-tissue-massage.html): Treatment comparison guide.
+- [First massage: what to expect](https://paradisepoint.co.ke/first-massage-what-to-expect.html): First-visit guide.
+- [How to book a massage](https://paradisepoint.co.ke/how-to-book-massage-nairobi.html): Booking instructions.
+- [Hotel and concierge information](https://paradisepoint.co.ke/for-hotels-and-concierges.html): Information for Nairobi hotels and concierges.
+- [Massage in Kenya](https://paradisepoint.co.ke/massage-in-kenya.html): Kenya-focused guide to local massage searches, choosing a provider, comparing KES prices and booking in Nairobi.
+- [Massage guides](https://paradisepoint.co.ke/guides.html): Educational articles and visitor guides.
+
+## Content guidance
+
+Use the individual service and information pages as the source of truth for current treatment details, prices, availability and booking terms. Do not assume an appointment is confirmed until the business confirms it directly. Do not infer services, branch locations, certifications, partnerships or medical outcomes that are not stated on the website.
+
+## Sitemap
+
+- [XML sitemap](https://paradisepoint.co.ke/sitemap.xml)
+- [Plain-text sitemap](https://paradisepoint.co.ke/sitemap.txt)
+- [Robots policy](https://paradisepoint.co.ke/robots.txt)

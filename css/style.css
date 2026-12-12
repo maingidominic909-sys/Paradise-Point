@@ -1759,7 +1759,7 @@ html:not(.js) .hero-enter .hero-meta { opacity: 1; transform: none; }
   max-width: 62ch;
 }
 
-/* =====================================================================
+/* ==============================================================
    24. CINEMATIC LAYER
    One motion system for the whole site: hero camera moves, staged text
    reveals, a scroll cue, masked image reveals, magnetic buttons and a page
@@ -2266,4 +2266,131 @@ html.js #main { transition: opacity .42s var(--ease), transform .42s var(--ease-
 @media (max-width: 900px) and (orientation: portrait) {
   .hero-slide img,
   .page-hero img { aspect-ratio: 9 / 16; object-fit: cover; }
+}
+/* ---------- Mobile image clarity and framing ---------- */
+/* Keep source pixels crisp: never soften photographs with mobile filters.
+   Images stay responsive; these rules improve framing, not fake sharpness. */
+img, picture, video {
+  image-rendering: auto;
+}
+@media (max-width: 600px) {
+  /* Main rotating hero: use a deliberate portrait-friendly crop while keeping
+     the original high-resolution responsive source selected by <picture>. */
+  .hero-slide img {
+    object-fit: cover;
+    object-position: var(--mobile-focal, 50% 42%);
+    transform-origin: center center;
+  }
+  .hero-slide.is-active .ph img {
+    animation-duration: 8.5s;
+  }
+
+  /* Inner-page heroes across About, Services, Experience and Contact. */
+  .page-hero {
+    min-height: 64svh;
+    padding-top: calc(var(--header-h) + 3.2rem);
+    padding-bottom: 3.25rem;
+  }
+  .page-hero img {
+    object-fit: cover;
+    object-position: var(--mobile-focal, center 40%);
+  }
+  .page-hero::before {
+    background:
+      linear-gradient(180deg, rgba(10, 28, 23, .42) 0%, rgba(10, 28, 23, .18) 30%, rgba(10, 28, 23, .88) 100%),
+      linear-gradient(90deg, rgba(10, 28, 23, .34), rgba(10, 28, 23, .08));
+  }
+  .page-hero h1 {
+    max-width: 17ch;
+    font-size: clamp(2.15rem, 9vw, 2.85rem);
+    line-height: 1.02;
+  }
+
+  /* Service photos use a slightly taller frame on narrow screens so the
+     treatment subject is easier to see without stretching the photograph. */
+  .service-media {
+    aspect-ratio: 4 / 3;
+  }
+  .service-media img {
+    object-fit: cover;
+    object-position: center 38%;
+  }
+
+  /* Keep the gallery photographs large enough to inspect on a phone.
+     Captions are visible without hover, which touchscreens do not have. */
+  .gallery-grid {
+    grid-auto-rows: clamp(150px, 43vw, 205px);
+    gap: .65rem;
+  }
+  .gallery-item img {
+    object-fit: cover;
+    object-position: center center;
+  }
+  .gallery-item::after {
+    opacity: 1;
+    background: linear-gradient(180deg, transparent 48%, rgba(10, 28, 23, .62));
+  }
+  .gallery-item figcaption {
+    opacity: 1;
+    transform: none;
+    left: .7rem;
+    right: .7rem;
+    bottom: .65rem;
+    font-size: .72rem;
+    line-height: 1.3;
+  }
+
+  /* General image frames used in split sections and feature panels. */
+  .frame img,
+  .media-stack .ph img {
+    object-fit: cover;
+    object-position: center center;
+  }
+}
+@media (max-width: 380px) {
+  .page-hero {
+    min-height: 60svh;
+    padding-bottom: 2.7rem;
+  }
+  .gallery-grid {
+    grid-auto-rows: 148px;
+    gap: .5rem;
+  }
+  .gallery-item figcaption {
+    font-size: .66rem;
+  }
+}
+
+
+/* ---------- 24t. Reconciliation with main's mobile framing block ---------- */
+/* The block above is ordered before the cinematic layer but appended after it,
+   so at equal specificity its mobile declarations would win. Only three of
+   them actually clash; the rest (gallery captions, service framing,
+   image-rendering) are kept as-is. The three are restated here, explicitly,
+   with the values the cinematic layer intends. */
+@media (max-width: 760px) {
+  /* main's block points object-position at --mobile-focal, which is unset
+     everywhere; use the per-slide portrait focal the markup actually has. */
+  .hero-slide img { object-position: var(--focal-m, var(--focal, 58% 42%)); }
+  .page-hero img { object-position: var(--focal-m, var(--focal, 50% 50%)); }
+}
+@media (max-width: 600px) {
+  /* one weighted scrim (24p), not main's flatter two-stop version */
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(10, 28, 23, .42) 0%, rgba(10, 28, 23, .18) 24%, rgba(10, 28, 23, .40) 58%, rgba(10, 28, 23, .88) 100%),
+      linear-gradient(100deg, rgba(10, 28, 23, .52) 0%, rgba(10, 28, 23, .22) 48%, rgba(10, 28, 23, 0) 78%);
+  }
+  .hero.is-light::before {
+    background:
+      linear-gradient(180deg, rgba(10, 28, 23, .56) 0%, rgba(10, 28, 23, .30) 24%, rgba(10, 28, 23, .50) 58%, rgba(10, 28, 23, .90) 100%),
+      linear-gradient(100deg, rgba(10, 28, 23, .62) 0%, rgba(10, 28, 23, .30) 48%, rgba(10, 28, 23, .04) 78%);
+  }
+}
+/* Inner heroes open at 88svh (24p), not main's 64svh / 60svh. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .page-hero { min-height: 88svh; }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .page-hero { min-height: 88svh; }
 }
