@@ -992,7 +992,7 @@
     ];
     var targets = [];
     selectors.forEach(function (selector) {
-      $(selector).forEach(function (el) {
+      $$(selector).forEach(function (el) {
         if (el.closest('.site-header, .site-footer, .live-badge, .cookie-banner')) return;
         if (el.classList.contains('reveal') || el.classList.contains('reveal-stagger')) return;
         if (targets.indexOf(el) === -1) targets.push(el);
@@ -1006,7 +1006,10 @@
       var siblings = parent ? Array.prototype.filter.call(parent.children, function (n) {
         return n.classList.contains('pp-motion-reveal');
       }) : [];
-      var order = siblings.indexOf(el);
+      // Each element is added to the class list in this same loop, so every
+      // sibling already matches by the time we get here and indexOf is the
+      // real running order.
+      var order = Math.max(0, siblings.indexOf(el));
       if (order === 1) el.classList.add('pp-motion-left');
       else if (order === 2) el.classList.add('pp-motion-right');
       el.style.setProperty('--pp-motion-delay', Math.min(order, 4) * 85 + 'ms');
@@ -1014,7 +1017,7 @@
 
     // Images uncover with a vertical curtain wipe; the photograph itself
     // travels gently into place. This is not a zoom reveal.
-    var imageFrames = $('.frame, .service-media, .media-stack .ph, .img-reveal, .band');
+    var imageFrames = $$('.frame, .service-media, .media-stack .ph, .img-reveal, .band');
     imageFrames.forEach(function (frame) {
       if (frame.closest('.hero, .page-hero, .site-header, .site-footer')) return;
       if (!frame.querySelector('img')) return;
@@ -1025,7 +1028,7 @@
     });
 
     if (reduce || !('IntersectionObserver' in window)) {
-      $('.pp-motion-reveal, .pp-motion-image').forEach(function (el) { el.classList.add('pp-motion-visible'); });
+      $$('.pp-motion-reveal, .pp-motion-image').forEach(function (el) { el.classList.add('pp-motion-visible'); });
       return;
     }
     root.classList.add('pp-motion-ready');
@@ -1035,8 +1038,11 @@
         entry.target.classList.add('pp-motion-visible');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
-    $('.pp-motion-reveal, .pp-motion-image').forEach(function (el) { observer.observe(el); });
+      // threshold 0, not 0.12: an element that is clipped (clip-path/grid) has
+      // its ratio measured against the visible fragment, so a non-zero
+      // threshold can never be met and the reveal would never fire.
+    }, { threshold: 0, rootMargin: '0px 0px -7% 0px' });
+    $$('.pp-motion-reveal, .pp-motion-image').forEach(function (el) { observer.observe(el); });
     cleanups.push(function () { observer.disconnect(); });
   }
 
@@ -1208,7 +1214,7 @@
   }
   function initMisc() {
     $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
-    $('[data-wa]').forEach(function (a) {
+    $$('[data-wa]').forEach(function (a) {
       a.href = waLink(websiteWhatsAppMessage); a.target = '_blank'; a.rel = 'noopener noreferrer';
     });
     $$('[data-tel]').forEach(function (a) {

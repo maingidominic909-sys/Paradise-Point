@@ -2658,3 +2658,30 @@ p, li { text-wrap: pretty; }
   .price small { font-size: .8rem; }
   .field label { font-size: .86rem; }
 }
+
+/* ---------- 27. MOTION MUST NEVER CREATE HORIZONTAL SCROLL ---------- */
+/* The cinematic reveal offsets elements +/-38px on the x axis. In a
+   single-column layout that pushes the element past the viewport edge and
+   the page gains a horizontal scrollbar. Vertical movement carries the
+   effect just as well, so the x offset only applies where there is a
+   second column for the element to travel within. */
+html.pp-motion-ready .pp-motion-reveal.pp-motion-left {
+  transform: translate3d(0, 16px, 0);
+}
+html.pp-motion-ready .pp-motion-reveal.pp-motion-right {
+  transform: translate3d(0, 16px, 0);
+}
+@media (min-width: 900px) {
+  html.pp-motion-ready .pp-motion-reveal.pp-motion-left {
+    transform: translate3d(-38px, 12px, 0);
+  }
+  html.pp-motion-ready .pp-motion-reveal.pp-motion-right {
+    transform: translate3d(38px, 12px, 0);
+  }
+}
+
+/* Last-resort guard: a transformed child can never widen the page. */
+html { overflow-x: hidden; }
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
