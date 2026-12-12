@@ -103,6 +103,25 @@ if ($action === 'logout' && $method === 'POST') {
     pp_reply(200, ['ok' => true]);
 }
 
+if ($action === 'reset' && $method === 'POST') {
+    if (!pp_authenticated()) pp_reply(401, ['ok' => false, 'message' => 'Session expired.']);
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origin !== '' && !in_array(parse_url($origin, PHP_URL_HOST), ['paradisepoint.co.ke', 'www.paradisepoint.co.ke'], true)) {
+        pp_reply(403, ['ok' => false]);
+    }
+    if (!pp_data_dir()) pp_reply(503, ['ok' => false, 'message' => 'Analytics storage is unavailable.']);
+    $file = PP_DATA_DIR . '/events.jsonl';
+    $handle = @fopen($file, 'c+b');
+    if (!$handle) pp_reply(503, ['ok' => false, 'message' => 'Could not reset analytics.']);
+    if (!flock($handle, LOCK_EX)) { fclose($handle); pp_reply(503, ['ok' => false]); }
+    $ok = ftruncate($handle, 0);
+    fflush($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+    if (!$ok) pp_reply(503, ['ok' => false, 'message' => 'Could not reset analytics.']);
+    pp_reply(200, ['ok' => true, 'message' => 'Analytics reset.']);
+}
+
 if ($action === 'event' && $method === 'POST') {
     $body = pp_body();
     $allowed = [
