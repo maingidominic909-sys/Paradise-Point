@@ -39,7 +39,7 @@ main{width:min(1180px,calc(100% - 36px));margin:auto;padding:34px 0 64px}.top{di
 </section>
 <section class="sections">
  <article class="panel"><h2>Most visited pages</h2><div class="rows" id="pages"><p class="empty">No data yet.</p></div></article>
- <article class="panel"><h2>Contact and booking activity</h2><div class="rows" id="actions"><p class="empty">No data yet.</p></div></article>
+ <article class="panel"><h2>Most clicked links and buttons</h2><div class="rows" id="clicks"><p class="empty">No data yet.</p></div></article>
 </section>
 <section class="panel" style="margin-top:14px"><h2>Recent visitor activity</h2><div class="tablewrap"><table><thead><tr><th>Time (EAT)</th><th>Action</th><th>Page</th><th>Button / link</th><th>Source</th></tr></thead><tbody id="recent"><tr><td colspan="5" class="empty">No activity yet.</td></tr></tbody></table></div></section>
 <p class="footer">Analytics are recorded only after a visitor chooses “Accept all” in the cookie notice. This dashboard does not collect booking names, phone numbers, or message contents. Figures begin when this feature is uploaded and active.</p>
@@ -62,7 +62,7 @@ main{width:min(1180px,calc(100% - 36px));margin:auto;padding:34px 0 64px}.top{di
    const j=await r.json();if(!j.ok)throw new Error('Unable to load');
    const s=j.summary;set('visitors',s.visitors);set('sessions',s.sessions);set('pageviews',s.counts.page_view||0);set('whatsapp',s.whatsapp);set('phone',s.phone);set('booking',s.booking_links);
    list($('pages'),s.pages,n=>n);
-   list($('actions'),s.actions,n=>labels[n]||n.replaceAll('_',' '));
+   list($('clicks'),s.clicks,n=>n);
    const rows=s.recent||[];
    $('recent').innerHTML=rows.length?rows.map(x=>{
     const d=new Date(x.at);const time=new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'}).format(d);
