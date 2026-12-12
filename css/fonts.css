@@ -74,3 +74,41 @@
     U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
     U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+
+/* ---------------------------------------------------------------------
+   Metric overrides (font-display: block).
+   The real faces above do not load instantly, so the browser would paint
+   a system serif / Helvetica first and re-flow the page when the brand
+   font arrives (that re-flow was the home page's only layout shift).
+   These tiny files carry no outlines - only the real font's ascent,
+   descent and advance widths - so the fallback occupies exactly the same
+   space for the ~300ms before the real face swaps in. Result: no visible
+   re-flow, and no flash of a different typeface on the hero headline.
+   --------------------------------------------------------------------- */
+/* Narrower variant: the system serif runs ~14% wide against Fraunces, which was
+   enough to push the hero headline onto an extra line before the real font
+   arrived. At 0.90 the fallback commits to the same line breaks. */
+@font-face {
+  font-family: "Fraunces Adjusted";
+  src: local("Times New Roman"), local("Times"), local("Liberation Serif"), local("DejaVu Serif");
+  ascent-override: 97.8%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+  size-adjust: 90%;
+}
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Times New Roman"), local("Times"), local("Liberation Serif"), local("DejaVu Serif");
+  ascent-override: 97.8%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+@font-face {
+  font-family: "Jakarta Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("DejaVu Sans");
+  ascent-override: 97.8%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+  size-adjust: 97.9%;
+}

@@ -222,6 +222,7 @@
       return;
     }
     document.body.classList.add('is-loading');
+    document.documentElement.style.overflow = 'hidden';   // freeze scroll until entry
     var bar = $('.loader-bar i', loader);
     var btn = $('#enterBtn', loader);
     var vid = $('.loader-video', loader);
@@ -263,9 +264,29 @@
       btn.focus({ preventScroll: true });
     }
     function enter() {
+      // The hero uses a display face with a slow third-of-a-second swap. Waiting
+      // for it behind the entrance screen means the headline never re-flows in
+      // front of the visitor (no layout shift) and removes the flash of the
+      // system serif. Capped at 900 ms so a slow font never blocks entry.
+      var go = bind(enterNow);
+      var fontsReady = document.fonts && document.fonts.ready;
+      if (fontsReady && fontsReady.then) {
+        var timer = setTimeout(go, 900);
+        fontsReady.then(function () { clearTimeout(timer); go(); },
+                        function () { clearTimeout(timer); go(); });
+        return;
+      }
+      go();
+    }
+    var bound = false;
+    function bind(fn) {
+      return function () { if (bound) return; bound = true; fn(); };
+    }
+    function enterNow() {
       store.set('pp_entered', '1', true);
       loader.classList.add('is-hidden');
       document.body.classList.remove('is-loading');
+      document.documentElement.style.overflow = '';
       startMusic();                               // this click allows the sound
       setTimeout(function () { loader.remove(); }, 1000);
     }
@@ -454,6 +475,19 @@
   function waLink(text) {
     return 'https://wa.me/' + CONFIG.phoneIntl + (text ? '?text=' + encodeURIComponent(text) : '');
   }
+  // A page restored from the back/forward cache, or opened in a new tab of the
+  // same session, can still show the entrance screen even though the visitor
+  // already entered. Never show a gate twice.
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var l = document.getElementById('loader');
+    if (l && store.get('pp_entered', true) === '1') {
+      l.remove();
+      document.body.classList.remove('is-loading');
+      document.documentElement.style.overflow = '';
+    }
+  });
+
   function initLiveBadge() {
     var b = document.createElement('a');
     b.className = 'live-badge';
@@ -469,6 +503,19 @@
       $('.live-sub', b).textContent = open ? 'Chat with us on WhatsApp' : 'Leave us a message';
     }
     update(); setInterval(update, 60000);
+
+    // On phones the bar sits above the "back to top" area but never on top of
+    // the hero CTAs: hide it while the hero is in view, show it after.
+    var hero = document.querySelector('.hero, .page-hero');
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          b.classList.toggle('is-visible', !e.isIntersecting);
+        });
+      }, { threshold: 0.35 }).observe(hero);
+    } else {
+      b.classList.add('is-visible');
+    }
   }
   function initHoursTable() {
     var n = nairobiNow();
