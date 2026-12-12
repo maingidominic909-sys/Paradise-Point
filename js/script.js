@@ -981,6 +981,64 @@
   /* ------------------------------------------------------------------
      12. Small extras
      ------------------------------------------------------------------ */
+  function initCinematicMotion() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var root = document.documentElement;
+    var selectors = [
+      '.section-head', '.service-card', '.guide-card', '.faq details',
+      '.steps li', '.info-list li', '.media-stack', '.cta-band',
+      '.quote-card', '.gallery-item', '.panel', '.page-hero .container'
+    ];
+    var targets = [];
+    selectors.forEach(function (selector) {
+      $(selector).forEach(function (el) {
+        if (el.closest('.site-header, .site-footer, .live-badge, .cookie-banner')) return;
+        if (el.classList.contains('reveal') || el.classList.contains('reveal-stagger')) return;
+        if (targets.indexOf(el) === -1) targets.push(el);
+      });
+    });
+
+    // Give groups a deliberate rhythm rather than animating every item at once.
+    targets.forEach(function (el, index) {
+      el.classList.add('pp-motion-reveal');
+      var parent = el.parentElement;
+      var siblings = parent ? Array.prototype.filter.call(parent.children, function (n) {
+        return n.classList.contains('pp-motion-reveal');
+      }) : [];
+      var order = siblings.indexOf(el);
+      if (order === 1) el.classList.add('pp-motion-left');
+      else if (order === 2) el.classList.add('pp-motion-right');
+      el.style.setProperty('--pp-motion-delay', Math.min(order, 4) * 85 + 'ms');
+    });
+
+    // Images uncover with a vertical curtain wipe; the photograph itself
+    // travels gently into place. This is not a zoom reveal.
+    var imageFrames = $('.frame, .service-media, .media-stack .ph, .img-reveal, .band');
+    imageFrames.forEach(function (frame) {
+      if (frame.closest('.hero, .page-hero, .site-header, .site-footer')) return;
+      if (!frame.querySelector('img')) return;
+      frame.classList.add('pp-motion-image');
+      if (targets.indexOf(frame) === -1 && !frame.classList.contains('pp-motion-reveal')) {
+        // Keep frame visibility tied to the image reveal only.
+      }
+    });
+
+    if (reduce || !('IntersectionObserver' in window)) {
+      $('.pp-motion-reveal, .pp-motion-image').forEach(function (el) { el.classList.add('pp-motion-visible'); });
+      return;
+    }
+    root.classList.add('pp-motion-ready');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('pp-motion-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+    $('.pp-motion-reveal, .pp-motion-image').forEach(function (el) { observer.observe(el); });
+    cleanups.push(function () { observer.disconnect(); });
+  }
+
   function initReveal() {
     // One observer covers every reveal kind: the original .reveal /
     // .reveal-stagger blocks, the cinematic additions (.img-reveal,
@@ -1337,6 +1395,7 @@
     initHoursTable();
     initLightbox();
     initBooking();
+    initCinematicMotion();
     initReveal();
     initHeroArt();
     initParallax();
