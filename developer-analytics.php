@@ -61,7 +61,7 @@ function pp_body(): array {
 }
 function pp_clean(string $value, int $max): string {
     $value = preg_replace('/[\x00-\x1F\x7F<>]/u', '', $value) ?? '';
-    return mb_substr(trim($value), 0, $max);
+    return substr(trim($value), 0, $max);
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
