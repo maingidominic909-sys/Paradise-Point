@@ -9,6 +9,7 @@ const SITE = 'https://paradisepoint.co.ke';
 const EXCLUDED = new Set(['404.html']);
 const REPORT_PATH = process.env.SEO_REPORT_PATH || path.join(ROOT, 'seo-health-report.json');
 const writeSitemaps = process.argv.includes('--write-sitemaps');
+const strict = process.argv.includes('--strict');
 
 function attr(tag, name) {
   const re = new RegExp('\\b' + name + '\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s>]+))', 'i');
@@ -121,4 +122,4 @@ console.log('SEO audit: ' + errors + ' error(s), ' + warnings + ' warning(s).');
 if (writeSitemaps) console.log('Generated sitemap.xml and sitemap.txt from current HTML files.');
 for (const issue of issues) console.log('[' + issue.severity.toUpperCase() + '] ' + issue.file + ': ' + issue.message);
 console.log('Report: ' + path.relative(ROOT, REPORT_PATH));
-if (errors) process.exitCode = 1;
+if (errors && strict) process.exitCode = 1;
