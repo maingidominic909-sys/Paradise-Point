@@ -237,7 +237,12 @@
       else if (method === 'maps') sendDeveloperEvent('maps_click', { label: label });
       else if (/contact\\.html|#booking/i.test(a.getAttribute('href') || '')) {
         sendDeveloperEvent('booking_link_click', { label: label });
-      }
+      } else sendDeveloperEvent('link_click', { label: label });
+    }, true);
+    document.addEventListener('click', function (e) {
+      var button = e.target.closest && e.target.closest('button');
+      if (!button || button.hasAttribute('data-channel')) return;
+      sendDeveloperEvent('button_click', { label: button.getAttribute('aria-label') || button.textContent || 'Button' });
     }, true);
   }
   function contactMethodFor(a) {
