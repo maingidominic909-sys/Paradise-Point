@@ -157,22 +157,22 @@ strong, b { font-weight: 600; }
 
 /* Eyebrow: small caps label with a hairline rule */
 .eyebrow {
-  display: inline-flex; align-items: center; gap: .75rem;
+  /* Labels are set in the body face at a readable size with normal case.
+     The hairline dash that used to sit beside every one is gone: it read as
+     a generated flourish rather than a designed detail. */
+  display: block;
   font-family: var(--font-body);
-  font-size: .72rem; font-weight: 700;
-  letter-spacing: .2em; text-transform: uppercase;
+  font-size: .8rem; font-weight: 600;
+  letter-spacing: .08em;
   color: var(--gold-deep);
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 }
-.eyebrow::before {
-  content: ""; width: 26px; height: 1px;
-  background: currentColor; opacity: .8;
-}
+.eyebrow::before { content: none; }
 .on-dark .eyebrow, .hero .eyebrow, .page-hero .eyebrow, .cta-band .eyebrow {
   color: var(--gold-400);
 }
-.eyebrow.center { justify-content: center; }
-.eyebrow.center::after { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .8; }
+.eyebrow.center { text-align: center; }
+.eyebrow.center::after { content: none; }
 
 /* Small caps legal/meta text */
 .meta { font-size: .82rem; letter-spacing: .04em; color: var(--text-soft); }
@@ -317,11 +317,12 @@ strong, b { font-weight: 600; }
 .btn-gold {
   --btn-bg: var(--gold-500);
   --btn-fg: var(--forest-900);
-  box-shadow: 0 10px 28px -12px rgba(201, 162, 74, .8), inset 0 1px 0 rgba(255, 255, 255, .35);
+  /* A quiet contact shadow, not a coloured halo. */
+  box-shadow: 0 2px 6px -2px rgba(10, 28, 23, .28), 0 10px 22px -16px rgba(10, 28, 23, .5);
 }
 .btn-gold:hover {
   --btn-bg: var(--gold-400);
-  box-shadow: 0 18px 38px -14px rgba(201, 162, 74, .9), inset 0 1px 0 rgba(255, 255, 255, .4);
+  box-shadow: 0 3px 8px -2px rgba(10, 28, 23, .3), 0 14px 26px -16px rgba(10, 28, 23, .55);
 }
 
 .btn-dark { --btn-bg: var(--forest-800); --btn-fg: var(--ivory); box-shadow: var(--shadow-1); }
@@ -603,12 +604,14 @@ strong, b { font-weight: 600; }
 }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: .8rem;
-  font-size: .72rem; font-weight: 600;
-  letter-spacing: .22em; text-transform: uppercase;
+  /* Sentence case, not tracked-out caps: the caps-and-letterspacing treatment is
+     the single most template-looking detail on the page. */
+  font-size: .95rem; font-weight: 500;
+  letter-spacing: .01em; text-transform: none;
   color: var(--gold-400);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
-.hero-eyebrow i { display: block; width: 34px; height: 1px; background: currentColor; }
+.hero-eyebrow i { display: none; } /* the dash flourish is gone entirely */
 .hero-content h1 {
   font-size: clamp(2.7rem, 6.6vw, 5.4rem);
   font-weight: 300;
@@ -653,8 +656,7 @@ strong, b { font-weight: 600; }
   .hero-content {
     padding-block: calc(var(--header-h) + 2.1rem) clamp(6.5rem, 15vh, 8rem);
   }
-  .hero-eyebrow { margin-bottom: .9rem; font-size: .66rem; letter-spacing: .18em; gap: .6rem; }
-  .hero-eyebrow i { width: 22px; }
+  .hero-eyebrow { margin-bottom: .8rem; font-size: .86rem; letter-spacing: .01em; gap: .6rem; }
   .hero-content h1 {
     font-size: clamp(2.15rem, 9.1vw, 2.9rem);
     line-height: 1.0; letter-spacing: -.025em;
@@ -677,7 +679,7 @@ strong, b { font-weight: 600; }
    headline, lead and both CTAs still land above the fold. */
 @media (max-width: 700px) and (max-height: 720px) {
   .hero-content { padding-block: calc(var(--header-h) + 1rem) 4.6rem; }
-  .hero-eyebrow { margin-bottom: .55rem; font-size: .62rem; }
+  .hero-eyebrow { margin-bottom: .5rem; font-size: .82rem; }
   .hero-content h1 { font-size: clamp(1.7rem, 7.6vw, 2.1rem); line-height: 1.02; margin-bottom: .7rem; }
   .hero-content .lead {
     font-size: .84rem; line-height: 1.5; margin-bottom: .95rem;
@@ -1070,16 +1072,10 @@ strong, b { font-weight: 600; }
 }
 .cta-band::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    radial-gradient(60% 90% at 12% 0%, rgba(201, 162, 74, .22), transparent 70%),
-    radial-gradient(70% 100% at 92% 100%, rgba(43, 90, 76, .8), transparent 72%);
+  /* One calm wash instead of two competing glows. */
+  background: linear-gradient(160deg, rgba(43, 90, 76, .55), transparent 62%);
 }
-.cta-band::after {
-  content: ""; position: absolute; inset: 16px; z-index: -1;
-  border: 1px solid rgba(201, 162, 74, .28);
-  border-radius: calc(var(--r-xl) - 12px);
-  pointer-events: none;
-}
+.cta-band::after { content: none; }
 .cta-band h2 { color: var(--ivory); margin: 0 auto 1.1rem; max-width: 20ch; }
 .cta-band .eyebrow { margin-bottom: 1.4rem; }
 .cta-band p { color: rgba(247, 243, 234, .78); margin: 0 auto 2.2rem; max-width: 46ch; }
@@ -1333,11 +1329,12 @@ strong, b { font-weight: 600; }
 .cookie-banner h4 { color: var(--ivory); margin-bottom: .45rem; font-size: .98rem; font-weight: 500; }
 .cookie-banner p { font-size: .85rem; line-height: 1.6; color: rgba(217, 226, 221, .8); margin-bottom: 1.1rem; }
 .cookie-banner a { color: var(--gold-400); text-decoration: underline; text-underline-offset: 2px; }
+.cookie-short { display: none; }
 .cookie-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
-.cookie-actions .btn { min-height: 42px; padding: .6rem 1.15rem; font-size: .8rem; }
+.cookie-actions .btn { min-height: 44px; padding: .6rem 1.15rem; font-size: .8rem; }
 .cookie-later {
-  position: absolute; top: .7rem; right: .8rem;
-  width: 34px; height: 34px; border-radius: 50%;
+  position: absolute; top: .55rem; right: .55rem;
+  width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid rgba(247, 243, 234, .18); color: rgba(247, 243, 234, .7);
   background: none; font-size: 1.1rem; line-height: 1;
   display: grid; place-items: center;
@@ -1352,10 +1349,15 @@ strong, b { font-weight: 600; }
     border-radius: 16px;
   }
   .cookie-banner h4 { font-size: .88rem; margin-bottom: .25rem; padding-right: 2.2rem; }
-  .cookie-banner p { font-size: .78rem; line-height: 1.5; margin-bottom: .55rem; }
+  .cookie-banner p { font-size: .8rem; line-height: 1.45; margin-bottom: .55rem; }
+  /* The longer desktop sentence costs ~2 lines on a phone and would push the
+     bar up over the secondary hero button, so phones get the short version. */
+  .cookie-long { display: none; }
+  .cookie-short { display: block; }
   .cookie-actions { flex-wrap: nowrap; gap: .45rem; }
-  .cookie-actions .btn { flex: 1; min-height: 40px; padding: .5rem .7rem; font-size: .76rem; }
-  .cookie-later { top: .55rem; right: .55rem; width: 30px; height: 30px; font-size: 1rem; }
+  .cookie-actions .btn { flex: 1; min-height: 44px; padding: .5rem .7rem; font-size: .8rem; }
+  /* 44px minimum so the dismiss control is a comfortable thumb target */
+  .cookie-later { top: .5rem; right: .5rem; width: 44px; height: 44px; font-size: 1.15rem; }
 }
 
 /* ---------- 19. Footer ---------- */
@@ -1979,15 +1981,8 @@ html.js [data-parallax] {
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0) scale(.99); }
-  /* a soft sheen sweeps once on hover rather than looping */
-  .btn::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.16) 48%, transparent 66%);
-    transform: translateX(-120%);
-    transition: transform .85s var(--ease-out);
-    pointer-events: none;
-  }
-  .btn:hover::after { transform: translateX(120%); }
+  /* No sweeping highlight: a button should move a little and that is all. */
+  .btn::after { content: none; }
 }
 
 /* Navigation underline that grows from the centre */
@@ -2479,4 +2474,187 @@ html.pp-motion-ready .pp-motion-image.pp-motion-visible img {
     transition: none !important;
     will-change: auto !important;
   }
+}
+/* =====================================================================
+   25. DESIGN REFINEMENT (typography, rhythm, restraint)
+
+   Removing the things that made the pages read as generated: gold halos,
+   hairline dashes before every label, an inner picture-frame inside every
+   card, uppercase micro-text, and the sweeping button highlight (removed in
+   24h). Typography is set for readability first.
+   ===================================================================== */
+
+/* ---------- 25a. Type scale ---------- */
+:root {
+  /* Slightly tighter display sizes: the old scale pushed headlines to 5.2rem
+     and left the body copy looking incidental. */
+  --fs-display: clamp(2.5rem, 5.6vw, 4.4rem);
+  --fs-h2: clamp(1.75rem, 3.4vw, 2.6rem);
+  --fs-h3: clamp(1.18rem, 1.6vw, 1.4rem);
+}
+
+h1, h2, h3 {
+  /* Optical sizing on the variable Fraunces: larger headings get finer
+     hairlines automatically instead of looking uniformly heavy. */
+  font-optical-sizing: auto;
+  text-wrap: balance;
+  letter-spacing: -.018em;
+}
+h1 { line-height: 1.04; letter-spacing: -.024em; }
+h2 { line-height: 1.1; }
+.lead { letter-spacing: -.003em; }
+p, li { text-wrap: pretty; }
+
+/* Section heads: one measure, consistent breathing room, no ornament. */
+.section-head { max-width: 62ch; margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem); }
+.section-head h2 + .lead { margin-top: .9rem; }
+.section-head .lead { max-width: 56ch; }
+
+/* Body copy never runs the full width of a wide screen. */
+.section p, .split p { max-width: 68ch; }
+
+/* ---------- 25b. Cards ---------- */
+/* A single quiet shadow and one radius, instead of a ring inside a ring. */
+.card, .service-card, .gallery-item, .frame, .media-stack .ph {
+  border-radius: var(--r-md);
+}
+.service-card {
+  box-shadow: 0 1px 2px rgba(10, 28, 23, .05), 0 12px 24px -20px rgba(10, 28, 23, .35);
+  border-color: rgba(15, 39, 32, .09);
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    box-shadow: 0 2px 4px rgba(10, 28, 23, .06), 0 20px 36px -24px rgba(10, 28, 23, .42);
+    border-color: rgba(176, 140, 54, .34);
+  }
+}
+/* Photo mounts lose the doubled inner ring. */
+.frame::after, .ph.has-img::after { content: none; }
+
+/* Card chips: readable, not uppercase micro-labels. */
+.chip {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+  padding: .3rem .62rem;
+}
+
+/* ---------- 25c. Consistent section rhythm ---------- */
+/* Every section shares one vertical rhythm so pages stop feeling assembled
+   from parts with different spacing. */
+.section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.section + .section { padding-top: 0; }
+.bg-white + .section, .on-dark + .section { padding-top: clamp(3.5rem, 7vw, 6rem); }
+
+/* ---------- 25d. Focus and touch ---------- */
+:focus-visible {
+  outline: 2px solid var(--gold-600);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+@media (pointer: coarse) {
+  /* Comfortable targets everywhere a finger lands. */
+  .btn, .channel, .hero-dot, .to-top, .lb-close, .lb-prev, .lb-next { min-height: 44px; }
+  .main-nav a { min-height: 44px; display: flex; align-items: center; }
+  summary { min-height: 44px; }
+}
+
+/* ---------- 26. MICRO-TYPE: OUT OF CAPS, INTO READABLE SIZES ---------- */
+/* The site used tracked-out uppercase for every small label: nav items, hero
+   meta, price notes, field labels, footer headings, badges. At .6-.75rem with
+   .1-.16em tracking that reads as generic template furniture and is genuinely
+   hard to read on a phone. These selectors repeat the originals exactly and
+   land later in the file, so they win without touching the rules above. */
+
+.eyebrow {
+  font-size: .88rem;
+  letter-spacing: .01em;
+  font-weight: 600;
+}
+
+/* Navigation: sentence case reads calmer, and without the tracking it needs
+   less horizontal padding to keep five items plus the CTA on one line. */
+.main-nav a {
+  font-size: .92rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+  padding: .6rem .8rem;
+}
+.nav-drawer-note {
+  font-size: .85rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(217, 226, 221, .62);
+}
+
+.hero-meta {
+  font-size: .85rem;
+  letter-spacing: .01em;
+  text-transform: none;
+  color: rgba(247, 243, 234, .74);
+}
+
+.stats dd {
+  font-size: .85rem;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+.price small {
+  font-size: .78rem;
+  letter-spacing: .02em;
+  text-transform: none;
+  font-weight: 500;
+}
+
+.quote cite {
+  font-size: .84rem;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.field label {
+  font-size: .84rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--text-soft);
+}
+
+.hours tr.today th::after {
+  font-size: .72rem;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+.service-foot .btn {
+  font-size: .84rem;
+  letter-spacing: 0;
+  text-transform: none;
+  min-height: 44px;
+}
+
+.fact-list dt,
+.compare .label,
+.toc p {
+  font-size: .78rem;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+/* The small eyebrow trio in guides/footer/hero captions. */
+.site-footer .footer-note,
+.guide-meta,
+.caption-label {
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+@media (max-width: 600px) {
+  .main-nav a { font-size: .95rem; }
+  .hero-meta { font-size: .8rem; gap: .4rem 1.1rem; }
+  .price small { font-size: .8rem; }
+  .field label { font-size: .86rem; }
 }

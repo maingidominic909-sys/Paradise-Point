@@ -683,7 +683,8 @@
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Cookie settings');
     box.innerHTML =
       '<div class="cookie-copy"><h4>We value your privacy</h4>' +
-      '<p>We use essential cookies to keep this site working and, with your permission, analytics cookies to improve it. Read our <a href="privacy.html">Privacy Policy</a>.</p></div>' +
+      '<p class="cookie-long">We use essential cookies to keep this site working and, with your permission, analytics cookies to improve it. Read our <a href="privacy.html">Privacy Policy</a>.</p>' +
+      '<p class="cookie-short">Essential cookies keep this site working. Analytics cookies only with your consent. <a href="privacy.html">Privacy Policy</a>.</p></div>' +
       '<div class="cookie-actions"><button class="btn btn-gold" data-c="all" type="button">Accept all</button>' +
       '<button class="btn btn-ghost" data-c="essential" type="button">Essential only</button></div>' +
       '<button class="cookie-later" data-c="later" type="button" aria-label="Dismiss cookie notice">&times;</button>';

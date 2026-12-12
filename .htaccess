@@ -39,7 +39,7 @@ ErrorDocument 403 /404.html
   Header always set Cross-Origin-Opener-Policy "same-origin"
   # Fonts are now self-hosted, so fonts.googleapis.com and fonts.gstatic.com
   # are no longer needed in the policy.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.pexels.com https://images.unsplash.com https://www.dfschiangmai.com https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
   # Tells browsers to use HTTPS only. Switch this on once HTTPS works on your domain.
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
   Header unset X-Powered-By
@@ -69,6 +69,9 @@ ErrorDocument 403 /404.html
   AddType audio/mpeg .mp3
   AddType font/woff2 .woff2
   AddType image/webp .webp
+  # AVIF is the primary image format now; without an explicit type some
+  # Apache builds serve it as application/octet-stream and browsers refuse it.
+  AddType image/avif .avif
   AddDefaultCharset UTF-8
 </IfModule>
 
@@ -83,6 +86,7 @@ ErrorDocument 403 /404.html
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
@@ -91,6 +95,11 @@ ErrorDocument 403 /404.html
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
   ExpiresByType text/html "access plus 0 seconds"
+  # Images and fonts never change under the same filename on this site, so they
+  # can be marked immutable and skipped on reload entirely.
+  <FilesMatch "\.(avif|webp|jpe?g|png|woff2|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>
 
 # ---------- 7. SEO: keep XML declarations intact ----------

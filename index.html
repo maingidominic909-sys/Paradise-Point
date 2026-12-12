@@ -54,11 +54,12 @@
   <link rel="preload" as="image" href="assets/logo/logo-refined.svg" type="image/svg+xml">
   <!-- LCP image: preloaded (with the full srcset) so the hero paints
        without waiting for CSS to resolve the <picture> element. -->
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/hero/home-1-768.webp 768w, assets/images/hero/home-1-1200.webp 1200w, assets/images/hero/home-1-1600.webp 1600w"
+  
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/images/hero/home-1-768.avif 768w, assets/images/hero/home-1-1200.avif 1200w, assets/images/hero/home-1-1600.avif 1600w"
         imagesizes="100vw">
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/hero/home-1-port-600.webp 600w, assets/images/hero/home-1-port-900.webp 900w"
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/images/hero/home-1-port-600.avif 600w, assets/images/hero/home-1-port-900.avif 900w"
         imagesizes="100vw" media="(max-width: 900px) and (orientation: portrait)">
   <!-- Critical shell: keeps the first paint close to the final hero layout while
        the full stylesheet is in flight, so the headline never flashes in the UA
@@ -363,33 +364,45 @@
     <section class="hero hero--strip" data-interval="6500" aria-label="Welcome to Paradise Point Massage Spa, Nairobi">
       <div class="hero-slides">
         <div class="hero-slide is-active"><div class="ph has-img"><picture class="pp-pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-1-port-600.webp 600w, assets/images/hero/home-1-port-900.webp 900w" sizes="100vw">
-          <source type="image/webp" srcset="assets/images/hero/home-1-768.webp 768w, assets/images/hero/home-1-1200.webp 1200w, assets/images/hero/home-1-1600.webp 1600w" sizes="100vw">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/avif" srcset="assets/images/hero/home-1-port-600.avif 600w, assets/images/hero/home-1-port-900.avif 900w" sizes="100vw">
+<source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-1-port-600.webp 600w, assets/images/hero/home-1-port-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/images/hero/home-1-768.avif 768w, assets/images/hero/home-1-1200.avif 1200w, assets/images/hero/home-1-1600.avif 1600w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/hero/home-1-768.webp 768w, assets/images/hero/home-1-1200.webp 1200w, assets/images/hero/home-1-1600.webp 1600w" sizes="100vw">
           <img src="assets/images/hero/home-1.jpg" alt="A therapist working along a client's shoulders in a quiet treatment room at Paradise Point in Nairobi" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" style="--focal:58% 44%;--focal-m:62% 38%">
         </picture></div></div>
         <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-2-port-600.webp 600w, assets/images/hero/home-2-port-900.webp 900w" sizes="100vw">
-          <source type="image/webp" srcset="assets/images/hero/home-2-768.webp 768w, assets/images/hero/home-2-1200.webp 1200w, assets/images/hero/home-2-1600.webp 1600w" sizes="100vw">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/avif" srcset="assets/images/hero/home-2-port-600.avif 600w, assets/images/hero/home-2-port-900.avif 900w" sizes="100vw">
+<source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-2-port-600.webp 600w, assets/images/hero/home-2-port-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/images/hero/home-2-768.avif 768w, assets/images/hero/home-2-1200.avif 1200w, assets/images/hero/home-2-1600.avif 1600w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/hero/home-2-768.webp 768w, assets/images/hero/home-2-1200.webp 1200w, assets/images/hero/home-2-1600.webp 1600w" sizes="100vw">
           <img src="assets/images/hero/home-2.jpg" alt="A massage therapist in a green tunic working the upper back of a client resting on a linen-covered table" width="1920" height="1080" loading="lazy" data-defer="1" decoding="async" style="--focal:54% 50%;--focal-m:62% 50%">
         </picture></div></div>
         <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-3-port-600.webp 600w, assets/images/hero/home-3-port-900.webp 900w" sizes="100vw">
-          <source type="image/webp" srcset="assets/images/hero/home-3-768.webp 768w, assets/images/hero/home-3-1200.webp 1200w, assets/images/hero/home-3-1600.webp 1600w" sizes="100vw">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/avif" srcset="assets/images/hero/home-3-port-600.avif 600w, assets/images/hero/home-3-port-900.avif 900w" sizes="100vw">
+<source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-3-port-600.webp 600w, assets/images/hero/home-3-port-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/images/hero/home-3-768.avif 768w, assets/images/hero/home-3-1200.avif 1200w, assets/images/hero/home-3-1600.avif 1600w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/hero/home-3-768.webp 768w, assets/images/hero/home-3-1200.webp 1200w, assets/images/hero/home-3-1600.webp 1600w" sizes="100vw">
           <img src="assets/images/hero/home-3.jpg" alt="A seated shoulder massage in warm window light, therapist standing behind the client" width="1920" height="1080" loading="lazy" data-defer="1" decoding="async" style="--focal:48% 46%;--focal-m:56% 44%">
         </picture></div></div>
         <div class="hero-slide" data-light="1"><div class="ph has-img"><picture class="pp-pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-4-port-600.webp 600w, assets/images/hero/home-4-port-900.webp 900w" sizes="100vw">
-          <source type="image/webp" srcset="assets/images/hero/home-4-768.webp 768w, assets/images/hero/home-4-1200.webp 1200w, assets/images/hero/home-4-1600.webp 1600w" sizes="100vw">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/avif" srcset="assets/images/hero/home-4-port-600.avif 600w, assets/images/hero/home-4-port-900.avif 900w" sizes="100vw">
+<source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-4-port-600.webp 600w, assets/images/hero/home-4-port-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/images/hero/home-4-768.avif 768w, assets/images/hero/home-4-1200.avif 1200w, assets/images/hero/home-4-1600.avif 1600w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/hero/home-4-768.webp 768w, assets/images/hero/home-4-1200.webp 1200w, assets/images/hero/home-4-1600.webp 1600w" sizes="100vw">
           <img src="assets/images/hero/home-4.jpg" alt="Treatment table dressed with ivory linen, folded towels, oil and a lit candle" width="1920" height="1080" loading="lazy" data-defer="1" decoding="async" style="--focal:52% 55%;--focal-m:50% 52%">
         </picture></div></div>
         <div class="hero-slide" data-light="1"><div class="ph has-img"><picture class="pp-pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-5-port-600.webp 600w, assets/images/hero/home-5-port-900.webp 900w" sizes="100vw">
-          <source type="image/webp" srcset="assets/images/hero/home-5-768.webp 768w, assets/images/hero/home-5-1200.webp 1200w, assets/images/hero/home-5-1600.webp 1600w" sizes="100vw">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/avif" srcset="assets/images/hero/home-5-port-600.avif 600w, assets/images/hero/home-5-port-900.avif 900w" sizes="100vw">
+<source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-5-port-600.webp 600w, assets/images/hero/home-5-port-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/images/hero/home-5-768.avif 768w, assets/images/hero/home-5-1200.avif 1200w, assets/images/hero/home-5-1600.avif 1600w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/hero/home-5-768.webp 768w, assets/images/hero/home-5-1200.webp 1200w, assets/images/hero/home-5-1600.webp 1600w" sizes="100vw">
           <img src="assets/images/hero/home-5.jpg" alt="Couples massage room with two treatment tables, candles and greenery" width="1920" height="1080" loading="lazy" data-defer="1" decoding="async" style="--focal:56% 50%;--focal-m:52% 50%">
         </picture></div></div>
         <div class="hero-slide"><div class="ph has-img"><picture class="pp-pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-6-port-600.webp 600w, assets/images/hero/home-6-port-900.webp 900w" sizes="100vw">
-          <source type="image/webp" srcset="assets/images/hero/home-6-768.webp 768w, assets/images/hero/home-6-1200.webp 1200w, assets/images/hero/home-6-1600.webp 1600w" sizes="100vw">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/avif" srcset="assets/images/hero/home-6-port-600.avif 600w, assets/images/hero/home-6-port-900.avif 900w" sizes="100vw">
+<source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/home-6-port-600.webp 600w, assets/images/hero/home-6-port-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/images/hero/home-6-768.avif 768w, assets/images/hero/home-6-1200.avif 1200w, assets/images/hero/home-6-1600.avif 1600w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/hero/home-6-768.webp 768w, assets/images/hero/home-6-1200.webp 1200w, assets/images/hero/home-6-1600.webp 1600w" sizes="100vw">
           <img src="assets/images/hero/home-6.jpg" alt="Guest in a spa robe resting on a treatment table beside a warm lamp" width="1920" height="1080" loading="lazy" data-defer="1" decoding="async" style="--focal:58% 45%;--focal-m:62% 42%">
         </picture></div></div>
       </div>
@@ -446,8 +459,10 @@
       <h2 class="sr-only-h">Welcome to Paradise Point Massage Spa</h2>
       <div class="container grid-2 gap-lg">
         <div class="media-stack reveal" data-parallax="0.08">
-          <div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/welcome-1-820.webp 820w, assets/images/about/welcome-1-560.webp 560w" sizes="(max-width: 900px) 88vw, 460px"><img src="assets/images/about/welcome-1.jpg" alt="Rolled towels, a candle and massage oil ready in a private Nairobi treatment room" width="820" height="1025" loading="lazy" decoding="async"></picture></div>
-          <div class="ph has-img"><picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/welcome-2-820.webp 820w, assets/images/about/welcome-2-560.webp 560w" sizes="(max-width: 900px) 48vw, 220px"><img src="assets/images/about/welcome-2.jpg" alt="Therapist's hands working warm oil into a client's shoulders" width="820" height="820" loading="lazy" decoding="async"></picture></div>
+          <div class="ph has-img"><picture class="pp-pic"><source type="image/avif" srcset="assets/images/about/welcome-1-820.avif 820w, assets/images/about/welcome-1-560.avif 560w" sizes="(max-width: 900px) 88vw, 460px">
+<source type="image/webp" srcset="assets/images/about/welcome-1-820.webp 820w, assets/images/about/welcome-1-560.webp 560w" sizes="(max-width: 900px) 88vw, 460px"><img src="assets/images/about/welcome-1.jpg" alt="Rolled towels, a candle and massage oil ready in a private Nairobi treatment room" width="820" height="1025" loading="lazy" decoding="async"></picture></div>
+          <div class="ph has-img"><picture class="pp-pic"><source type="image/avif" srcset="assets/images/about/welcome-2-820.avif 820w, assets/images/about/welcome-2-560.avif 560w" sizes="(max-width: 900px) 48vw, 220px">
+<source type="image/webp" srcset="assets/images/about/welcome-2-820.webp 820w, assets/images/about/welcome-2-560.webp 560w" sizes="(max-width: 900px) 48vw, 220px"><img src="assets/images/about/welcome-2.jpg" alt="Therapist's hands working warm oil into a client's shoulders" width="820" height="820" loading="lazy" decoding="async"></picture></div>
         </div>
         <div class="reveal reveal-d1">
           <p class="eyebrow">Welcome to Paradise Point</p>
@@ -477,7 +492,8 @@
           <article class="service-card">
             <div class="service-media">
               <span class="chip">90 min</span><span class="chip gold">Popular</span>
-              <picture class="pp-pic"><source type="image/webp" srcset="assets/images/services/swedish-960.webp 960w, assets/images/services/swedish-640.webp 640w" sizes="(max-width: 760px) 82vw, 380px"><img src="assets/images/services/swedish.jpg" alt="Therapist's hands performing long relaxing strokes during a Swedish massage" width="960" height="640" loading="lazy" decoding="async"></picture>
+              <picture class="pp-pic"><source type="image/avif" srcset="assets/images/services/swedish-960.avif 960w, assets/images/services/swedish-640.avif 640w" sizes="(max-width: 760px) 82vw, 380px">
+<source type="image/webp" srcset="assets/images/services/swedish-960.webp 960w, assets/images/services/swedish-640.webp 640w" sizes="(max-width: 760px) 82vw, 380px"><img src="assets/images/services/swedish.jpg" alt="Therapist's hands performing long relaxing strokes during a Swedish massage" width="960" height="640" loading="lazy" decoding="async"></picture>
             </div>
             <div class="service-body">
               <h3>Swedish Massage</h3>
@@ -491,7 +507,8 @@
           <article class="service-card">
             <div class="service-media">
               <span class="chip">90 min</span><span class="chip gold">Popular</span>
-              <picture class="pp-pic"><source type="image/webp" srcset="assets/images/services/deep-tissue-960.webp 960w, assets/images/services/deep-tissue-640.webp 640w" sizes="(max-width: 760px) 82vw, 380px"><img src="assets/images/services/deep-tissue.jpg" alt="Therapist applying firm pressure to a client's shoulder blade during a deep tissue massage" width="960" height="640" loading="lazy" decoding="async"></picture>
+              <picture class="pp-pic"><source type="image/avif" srcset="assets/images/services/deep-tissue-960.avif 960w, assets/images/services/deep-tissue-640.avif 640w" sizes="(max-width: 760px) 82vw, 380px">
+<source type="image/webp" srcset="assets/images/services/deep-tissue-960.webp 960w, assets/images/services/deep-tissue-640.webp 640w" sizes="(max-width: 760px) 82vw, 380px"><img src="assets/images/services/deep-tissue.jpg" alt="Therapist applying firm pressure to a client's shoulder blade during a deep tissue massage" width="960" height="640" loading="lazy" decoding="async"></picture>
             </div>
             <div class="service-body">
               <h3>Deep Tissue Massage</h3>
@@ -505,7 +522,8 @@
           <article class="service-card">
             <div class="service-media">
               <span class="chip">60 min</span><span class="chip gold">Popular</span>
-              <picture class="pp-pic"><source type="image/webp" srcset="assets/images/services/couples-960.webp 960w, assets/images/services/couples-640.webp 640w" sizes="(max-width: 760px) 82vw, 380px"><img src="assets/images/services/couples.jpg" alt="Two guests side by side on treatment tables during a couples massage in a private double room" width="960" height="640" loading="lazy" decoding="async"></picture>
+              <picture class="pp-pic"><source type="image/avif" srcset="assets/images/services/couples-960.avif 960w, assets/images/services/couples-640.avif 640w" sizes="(max-width: 760px) 82vw, 380px">
+<source type="image/webp" srcset="assets/images/services/couples-960.webp 960w, assets/images/services/couples-640.webp 640w" sizes="(max-width: 760px) 82vw, 380px"><img src="assets/images/services/couples.jpg" alt="Two guests side by side on treatment tables during a couples massage in a private double room" width="960" height="640" loading="lazy" decoding="async"></picture>
             </div>
             <div class="service-body">
               <h3>Couples Massage</h3>
@@ -541,7 +559,8 @@
         </div>
         <div class="framed img-reveal reveal-d1" data-parallax="0.05">
           <div class="frame portrait">
-            <picture class="pp-pic"><source type="image/webp" srcset="assets/images/about/why-us-820.webp 820w, assets/images/about/why-us-560.webp 560w" sizes="(max-width: 900px) 88vw, 480px"><img src="assets/images/about/why-us.jpg" alt="Warm oil being poured from a bottle before a massage" width="820" height="1025" loading="lazy" decoding="async"></picture>
+            <picture class="pp-pic"><source type="image/avif" srcset="assets/images/about/why-us-820.avif 820w, assets/images/about/why-us-560.avif 560w" sizes="(max-width: 900px) 88vw, 480px">
+<source type="image/webp" srcset="assets/images/about/why-us-820.webp 820w, assets/images/about/why-us-560.webp 560w" sizes="(max-width: 900px) 88vw, 480px"><img src="assets/images/about/why-us.jpg" alt="Warm oil being poured from a bottle before a massage" width="820" height="1025" loading="lazy" decoding="async"></picture>
           </div>
         </div>
       </div>
@@ -549,7 +568,8 @@
 
     <!-- ============ IMAGE BAND ============ -->
     <section class="band" aria-label="Inside the spa">
-      <picture class="pp-pic"><source type="image/webp" srcset="assets/images/experience/room-1200.webp 1200w, assets/images/experience/room-800.webp 800w, assets/images/experience/room-520.webp 520w" sizes="100vw"><img src="assets/images/experience/room.jpg" alt="Couples treatment room with two tables, candles and eucalyptus" width="1200" height="675" loading="lazy" decoding="async"></picture>
+      <picture class="pp-pic"><source type="image/avif" srcset="assets/images/experience/room-1200.avif 1200w, assets/images/experience/room-800.avif 800w, assets/images/experience/room-520.avif 520w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/experience/room-1200.webp 1200w, assets/images/experience/room-800.webp 800w, assets/images/experience/room-520.webp 520w" sizes="100vw"><img src="assets/images/experience/room.jpg" alt="Couples treatment room with two tables, candles and eucalyptus" width="1200" height="675" loading="lazy" decoding="async"></picture>
       <div class="container narrow">
         <p class="eyebrow center">The room is part of the treatment</p>
         <h2>Low light, warm towels, nothing to rush</h2>
