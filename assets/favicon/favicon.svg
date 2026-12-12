@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Paradise Point Massage Spa</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25103f"/><stop offset=".55" stop-color="#100c20"/><stop offset="1" stop-color="#35104e"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ae"/><stop offset=".3" stop-color="#e5bd52"/><stop offset=".7" stop-color="#a8751d"/><stop offset="1" stop-color="#ffe49a"/></linearGradient></defs>
+<rect x="14" y="14" width="484" height="484" rx="108" fill="url(#bg)"/>
+<rect x="22" y="22" width="468" height="468" rx="100" fill="none" stroke="url(#g)" stroke-width="8"/>
+<circle cx="256" cy="218" r="145" fill="none" stroke="url(#g)" stroke-width="9"/>
+<path d="M125 316 C151 268 146 194 184 151 C208 123 251 116 282 130 C253 138 233 160 231 185 C229 211 250 225 262 248 C276 275 261 304 235 327 C209 348 157 348 125 316Z" fill="url(#g)"/>
+<path d="M219 148 C244 128 275 139 283 160 C290 180 278 195 261 207 L273 221 L257 231 L255 250 C232 245 216 226 211 204 C206 184 208 163 219 148Z" fill="url(#g)"/>
+<path d="M103 337 C160 301 205 324 255 343 C303 361 356 348 403 315 C379 371 321 396 258 382 C195 369 143 363 103 337Z" fill="url(#g)"/>
+<g transform="translate(169 139)" fill="url(#g)" stroke="#fff0b5" stroke-width="3"><ellipse cy="-17" rx="13" ry="24"/><ellipse cy="-17" rx="13" ry="24" transform="rotate(72)"/><ellipse cy="-17" rx="13" ry="24" transform="rotate(144)"/><ellipse cy="-17" rx="13" ry="24" transform="rotate(216)"/><ellipse cy="-17" rx="13" ry="24" transform="rotate(288)"/><circle r="9"/></g>
+<path d="M103 407 H409" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+<text x="256" y="451" text-anchor="middle" fill="url(#g)" font-family="Georgia,serif" font-size="25" letter-spacing="4">PARADISE POINT</text>
+</svg>
