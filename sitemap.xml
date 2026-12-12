@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- Paradise Point Massage Spa, Nairobi. Canonical domain: https://paradisepoint.co.ke
-       The 404 page is intentionally excluded (noindex) and is blocked in robots.txt. -->
+       The 404 page is intentionally excluded (noindex) and is blocked in robots.txt. Updated pages are notified to IndexNow by GitHub Actions. -->
   <url>
     <loc>https://paradisepoint.co.ke/</loc>
     <lastmod>2026-12-12</lastmod>
