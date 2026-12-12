@@ -37,7 +37,7 @@
   <meta name="twitter:image:alt" content="Paradise Point Massage Spa — massage and spa treatments in Nairobi, Kenya">
 
   <!-- ===== Security (matching headers are also sent by .htaccess) ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://images.pexels.com https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ===== Favicons ===== -->
@@ -301,7 +301,7 @@
     <section class="page-hero" aria-label="Inside Paradise Point Massage Spa">
       <div class="ph has-img" aria-hidden="true">
         <picture class="pp-pic">
-          <source type="image/webp" srcset="assets/images/experience/room-1200.webp 1200w, assets/images/experience/room-900.webp 900w" sizes="100vw">
+          <source media="(max-width: 600px)" srcset="https://images.pexels.com/photos/5888079/pexels-photo-5888079.jpeg?auto=compress&cs=tinysrgb&w=1440&h=2160&fit=crop"><source type="image/webp" srcset="assets/images/experience/room-1200.webp 1200w, assets/images/experience/room-900.webp 900w" sizes="100vw">
           <img src="assets/images/experience/room.jpg" alt="" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async">
         </picture>
       </div>
