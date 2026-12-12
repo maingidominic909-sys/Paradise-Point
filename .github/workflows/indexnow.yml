@@ -64,6 +64,15 @@ jobs:
               print("No changed HTML URLs to notify; skipping.")
               raise SystemExit(0)
 
+          key_url = f"{base}/{key}.txt"
+          try:
+              with urllib.request.urlopen(key_url, timeout=20) as key_response:
+                  published_key = key_response.read().decode("utf-8").strip()
+                  if key_response.status != 200 or published_key != key:
+                      raise SystemExit("IndexNow key file is not publicly available or does not match.")
+          except Exception as error:
+              raise SystemExit(f"IndexNow key verification failed at {key_url}: {error}")
+
           payload = json.dumps({
               "host": "paradisepoint.co.ke",
               "key": key,
