@@ -692,13 +692,17 @@ strong, b { font-weight: 600; }
 /* The hero copy keeps the page container width (otherwise width:100% above
    would push the headline to the very edge on wide screens). */
 .hero-content.container { width: min(1200px, 100% - 2.75rem); margin-inline: auto; }
+/* The trust strip is pulled up 3.5rem over the hero's lower edge. The
+   indicator row is absolutely positioned against the padding box, so the
+   clearance has to be given to the row itself, not to the hero's padding. */
+.hero.hero--strip .hero-ctrl { bottom: clamp(4.3rem, 7vh, 5.6rem); }
 
 /* Slide controls */
 .hero-ctrl { position: absolute; z-index: 4; left: 0; right: 0; bottom: clamp(1.3rem, 3vh, 2.2rem); }
 .hero-ctrl .container { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .hero-dots { display: flex; gap: .45rem; flex: 1; max-width: 300px; }
 .hero-dot { position: relative; flex: 1; height: 44px; display: grid; align-items: center; background: none; }
-.hero-dot::before { content: ""; display: block; height: 1.5px; background: rgba(247, 243, 234, .26); }
+.hero-dot::before { content: ""; display: block; height: 2px; background: rgba(247, 243, 234, .38); box-shadow: 0 1px 6px rgba(10,28,23,.5); }
 .hero-dot::after {
   content: ""; position: absolute; left: 0; top: 50%; height: 1.5px; width: 0; margin-top: -.75px;
   background: var(--gold-400);
@@ -732,14 +736,28 @@ strong, b { font-weight: 600; }
 .hero.is-ready .hero-content .lead { animation: riseIn 1s var(--ease-out) .45s forwards; }
 .hero.is-ready .hero-actions     { animation: riseIn .95s var(--ease-out) .6s forwards; }
 .hero.is-ready .hero-meta        { animation: riseIn .95s var(--ease-out) .72s forwards; }
+
+/* Manual slide changes re-settle the copy with a short, shallow lift. It is
+   deliberately brief so the headline is never unreadable and never blocks
+   anything; automatic rotation leaves the copy still. */
+.hero.is-resettle .hero-eyebrow,
+.hero.is-resettle .hero-content h1,
+.hero.is-resettle .hero-content .lead { animation: settle .55s var(--ease-out) both; }
+.hero.is-resettle .hero-content h1 { animation-delay: .04s; }
+.hero.is-resettle .hero-content .lead { animation-delay: .09s; }
+@keyframes settle {
+  from { opacity: .35; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: none; }
+}
 @keyframes riseIn { to { opacity: 1; transform: none; } }
 
-/* Compact hero for inner pages */
+/* Cinematic hero for inner pages: near-full-screen, same grammar as the
+   homepage so every page opens on a photograph rather than a banner. */
 .page-hero {
   position: relative;
-  min-height: 62vh; min-height: 62svh;
+  min-height: 88vh; min-height: 88svh;
   display: flex; align-items: flex-end;
-  padding: calc(var(--header-h) + 4rem) 0 clamp(3.5rem, 7vh, 5rem);
+  padding: calc(var(--header-h) + 5rem) 0 clamp(4.5rem, 9vh, 7rem);
   background: var(--forest-900);
   color: var(--ivory);
   overflow: hidden;
@@ -750,12 +768,12 @@ strong, b { font-weight: 600; }
 .page-hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgba(10, 28, 23, .55), rgba(10, 28, 23, .25) 40%, rgba(10, 28, 23, .92) 100%),
-    linear-gradient(96deg, rgba(10, 28, 23, .8), rgba(10, 28, 23, .1) 75%);
+    linear-gradient(180deg, rgba(10, 28, 23, .62), rgba(10, 28, 23, .30) 40%, rgba(10, 28, 23, .93) 100%),
+    linear-gradient(96deg, rgba(10, 28, 23, .88), rgba(10, 28, 23, .18) 76%);
 }
 .page-hero .container { position: relative; z-index: 2; }
 .page-hero h1 {
-  font-size: clamp(2.3rem, 5.4vw, 4rem);
+  font-size: clamp(2.5rem, 6.2vw, 4.6rem);
   font-weight: 300;
   color: var(--ivory);
   max-width: 20ch;
@@ -1131,6 +1149,18 @@ strong, b { font-weight: 600; }
 .channel.whatsapp { background: #0a6b39; }
 .channel.call { background: var(--forest-800); }
 .channel.sms { background: #6f5518; }
+/* The chosen channel is marked by a gold rule and ring rather than a colour
+   change, so it never reads as a different state than "we opened this one". */
+.channel.is-flash::after {
+  content: "";
+  position: absolute; left: 14%; right: 14%; bottom: .42rem; height: 2px;
+  border-radius: 2px;
+  background: var(--gold-400);
+  animation: chanRule .5s var(--ease-out) both;
+}
+.channel { position: relative; }
+@keyframes chanRule { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .channel.is-flash::after { animation: none; } }
 
 .info-list { display: grid; gap: 1.15rem; margin-bottom: 1.9rem; }
 .info-list li { display: flex; gap: 1rem; align-items: flex-start; }
@@ -1727,4 +1757,513 @@ html:not(.js) .hero-enter .hero-meta { opacity: 1; transform: none; }
   padding-left: .9rem;
   margin-top: .9rem;
   max-width: 62ch;
+}
+
+/* =====================================================================
+   24. CINEMATIC LAYER
+   One motion system for the whole site: hero camera moves, staged text
+   reveals, a scroll cue, masked image reveals, magnetic buttons and a page
+   transition veil. Everything here is transform/opacity only, is gated on
+   `html.js` so a script failure leaves the page fully visible, and is
+   disabled wholesale under prefers-reduced-motion (section 28).
+   ===================================================================== */
+
+/* ---------- 24a. Hero camera: slow push-in and drift ---------- */
+/* Each slide drifts on its own cycle; because the keyframes are longer than
+   the slide interval, successive slides never appear to move in sync. */
+@keyframes herDriftA {
+  from { transform: scale(1.06) translate3d(0, 0, 0); }
+  to   { transform: scale(1.15) translate3d(-1.4%, -1%, 0); }
+}
+@keyframes herDriftB {
+  from { transform: scale(1.13) translate3d(1.2%, 0, 0); }
+  to   { transform: scale(1.04) translate3d(0, 1.2%, 0); }
+}
+@keyframes herDriftC {
+  from { transform: scale(1.05) translate3d(0, 1%, 0); }
+  to   { transform: scale(1.14) translate3d(1.6%, -1.4%, 0); }
+}
+
+.hero-slide .ph img,
+.hero-slide .ph picture { will-change: transform; }
+.hero-slide:nth-child(1).is-active .ph img { animation: herDriftA 19s var(--ease-out) forwards; }
+.hero-slide:nth-child(2).is-active .ph img { animation: herDriftB 21s var(--ease-out) forwards; }
+.hero-slide:nth-child(3).is-active .ph img { animation: herDriftC 20s var(--ease-out) forwards; }
+.hero-slide:nth-child(4).is-active .ph img { animation: herDriftA 22s var(--ease-out) forwards; }
+/* the old short zoom is superseded by the drift above */
+.hero-slide.is-active .ph img { animation-fill-mode: forwards; }
+
+/* Hero atmosphere: a slow grading sweep so the still frame breathes. */
+.hero::before { transition: opacity 1.2s var(--ease); }
+.hero::after {
+  animation: herHairline 7s ease-in-out infinite;
+}
+@keyframes herHairline { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* ---------- 24b. Staged hero text for inner pages ---------- */
+/* The homepage hero already stages itself (.hero-enter/.is-ready). Inner
+   pages get the same treatment through script-applied classes. */
+.page-hero .eyebrow,
+.page-hero h1,
+.page-hero .lead,
+.page-hero .hero-actions {
+  --stage-y: 26px;
+}
+html.js .page-hero.is-staging .eyebrow,
+html.js .page-hero.is-staging h1,
+html.js .page-hero.is-staging .lead,
+html.js .page-hero.is-staging .hero-actions {
+  opacity: 0;
+  transform: translate3d(0, var(--stage-y), 0);
+  animation: heroStage 1.05s var(--ease-out) forwards;
+}
+html.js .page-hero.is-staging .eyebrow      { animation-delay: .18s; }
+html.js .page-hero.is-staging h1            { animation-delay: .32s; }
+html.js .page-hero.is-staging .lead         { animation-delay: .48s; }
+html.js .page-hero.is-staging .hero-actions { animation-delay: .62s; }
+@keyframes heroStage {
+  from { opacity: 0; transform: translate3d(0, var(--stage-y), 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Inner-page hero photograph: a single slow push on load, then rest. */
+html.js .page-hero:not(.page-hero-plain) .ph img {
+  animation: pageHeroIn 24s var(--ease-out) forwards;
+  will-change: transform;
+}
+@keyframes pageHeroIn {
+  from { transform: scale(1.09); }
+  to   { transform: scale(1.0); }
+}
+
+/* ---------- 24c. Scroll cue ---------- */
+.hero-scroll {
+  /* Sits in the empty right-hand gutter above the arrows, so it never
+     collides with the meta line or the indicator row. */
+  position: absolute;
+  right: clamp(1rem, 4vw, 2.6rem);
+  bottom: 5.4rem;
+  z-index: 4;
+  display: inline-flex; flex-direction: column; align-items: center; gap: .55rem;
+  color: rgba(247, 243, 234, .72);
+  font-size: .64rem; font-weight: 600;
+  letter-spacing: .24em; text-transform: uppercase;
+  text-decoration: none;
+  transition: color .35s var(--ease);
+}
+.hero-scroll:hover { color: var(--gold-400); }
+.hero-scroll i {
+  display: block; width: 1px; height: 46px;
+  background: linear-gradient(180deg, rgba(216, 185, 111, .9), rgba(216, 185, 111, 0));
+  position: relative; overflow: hidden;
+}
+.hero-scroll i::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent, var(--gold-400), transparent);
+  animation: scrollCue 2.4s ease-in-out infinite;
+}
+@keyframes scrollCue {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  35%  { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+@media (max-height: 700px) { .hero-scroll { display: none; } }
+@media (max-width: 860px) { .hero-scroll { display: none; } }
+/* On inner pages the cue sits alone at the bottom centre of the hero. */
+.page-hero .hero-scroll { left: 50%; right: auto; bottom: 1.4rem; transform: translateX(-50%); }
+
+/* ---------- 24d. Masked image reveal ---------- */
+/* A curtain lifts off the photograph while the photograph itself settles
+   from a slight over-scale. Deliberately NOT done with clip-path: clipping
+   an ancestor collapses the element's intersection rect to zero area, and
+   Chromium then never triggers the lazy load on the <img> inside it.
+   transform + opacity only, so the image loads exactly as before. */
+html.js .img-reveal { position: relative; overflow: hidden; }
+html.js .img-reveal::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 3;
+  background: var(--curtain, var(--ivory));
+  transform-origin: 50% 0;
+  transition: transform 1.05s var(--ease-out) .04s;
+  pointer-events: none;
+}
+html.js .img-reveal.in::before { transform: scaleY(0); }
+html.js .img-reveal picture,
+html.js .img-reveal > img,
+html.js .img-reveal .ph img {
+  transform: scale(1.06);
+  transition: transform 1.6s var(--ease-out);
+}
+html.js .img-reveal.in picture,
+html.js .img-reveal.in > img,
+html.js .img-reveal.in .ph img { transform: scale(1); }
+/* On dark sections the curtain matches the surrounding ground. */
+.on-dark .img-reveal::before, .band .img-reveal::before { background: var(--curtain, var(--forest-900)); }
+
+/* ---------- 24e. Section-level stagger and text reveal ---------- */
+html.js .reveal-scale { opacity: 0; transform: scale(.965) translateY(16px); transition: opacity .95s var(--ease-out), transform 1.05s var(--ease-out); }
+html.js .reveal-scale.in { opacity: 1; transform: none; }
+
+html.js .reveal-line { /* heading with a wipe that follows the text baseline */
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+}
+html.js .reveal-line.in { opacity: 1; transform: none; }
+
+/* Stagger helper: any container can opt in without per-item classes. */
+html.js [data-stagger] > * {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .85s var(--ease-out), transform .95s var(--ease-out);
+}
+html.js [data-stagger].in > * { opacity: 1; transform: none; }
+html.js [data-stagger] > *:nth-child(2) { transition-delay: .09s; }
+html.js [data-stagger] > *:nth-child(3) { transition-delay: .18s; }
+html.js [data-stagger] > *:nth-child(4) { transition-delay: .27s; }
+html.js [data-stagger] > *:nth-child(5) { transition-delay: .36s; }
+html.js [data-stagger] > *:nth-child(6) { transition-delay: .45s; }
+html.js [data-stagger] > *:nth-child(7) { transition-delay: .54s; }
+html.js [data-stagger] > *:nth-child(8) { transition-delay: .63s; }
+
+/* ---------- 24f. Parallax (driven by --py from the script) ---------- */
+html.js [data-parallax] {
+  transform: translate3d(0, calc(var(--py, 0) * 1px), 0);
+  will-change: transform;
+}
+
+/* ---------- 24g. Premium card interaction ---------- */
+/* Photograph lifts inside its frame, the border warms, and a booking row
+   slides up. Hover effects are wrapped in (hover: hover) so touch devices
+   never get stuck in a hovered state. */
+.service-card { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease), border-color .5s var(--ease); }
+.service-card .service-media,
+.service-card .ph { overflow: hidden; }
+.service-card .service-media img,
+.service-card .ph img { transition: transform 1.1s var(--ease-out), filter .6s var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover { transform: translateY(-6px); }
+  .service-card:hover .service-media img,
+  .service-card:hover .ph img { transform: scale(1.055); }
+  .service-card:hover .service-media::after { opacity: 1; }
+
+  /* accent hairline that draws itself along the top of the card */
+  .service-card::after {
+    content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+    background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+    transform: scaleX(0); transform-origin: 50% 50%;
+    transition: transform .7s var(--ease-out);
+    pointer-events: none;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+}
+
+/* Card footer: price and booking are always present. On a fine pointer the
+   border warms and the booking button gains a small forward nudge on hover,
+   so the card rewards the cursor without ever hiding information. */
+.service-foot { transition: border-color .45s var(--ease); }
+.service-card .service-body p {
+  transition: color .45s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover .service-foot { border-color: rgba(201, 162, 74, .38); }
+  .service-card .service-foot .btn { transition: transform .45s var(--ease-out), background-color .35s var(--ease), color .35s var(--ease), box-shadow .45s var(--ease); }
+  .service-card:hover .service-foot .btn,
+  .service-card:focus-within .service-foot .btn {
+    transform: translateX(2px);
+    box-shadow: 0 8px 18px -10px rgba(10, 28, 23, .55);
+  }
+}
+
+/* ---------- 24h. Magnetic buttons and link underlines ---------- */
+.btn { position: relative; overflow: hidden; transition: transform .4s var(--ease-out), box-shadow .45s var(--ease), background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.99); }
+  /* a soft sheen sweeps once on hover rather than looping */
+  .btn::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.16) 48%, transparent 66%);
+    transform: translateX(-120%);
+    transition: transform .85s var(--ease-out);
+    pointer-events: none;
+  }
+  .btn:hover::after { transform: translateX(120%); }
+}
+
+/* Navigation underline that grows from the centre */
+.main-nav a { position: relative; }
+.main-nav a::after {
+  content: ""; position: absolute; left: 50%; bottom: -.45rem;
+  width: 0; height: 1px; background: currentColor;
+  transform: translateX(-50%);
+  transition: width .4s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .main-nav a:hover::after { width: 64%; }
+}
+.main-nav a.active::after, .main-nav a[aria-current="page"]::after { width: 64%; }
+
+/* Scroll-to-top control */
+.to-top {
+  /* Sits above the WhatsApp pill (z-index 900) and is lifted clear of it, so
+     the two never overlap and both stay tappable. */
+  position: fixed; right: clamp(1rem, 3vw, 1.9rem);
+  bottom: calc(clamp(1rem, 3vw, 1.9rem) + 62px);
+  z-index: 950;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(10, 28, 23, .82);
+  color: var(--gold-400);
+  border: 1px solid rgba(216, 185, 111, .38);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease-out), visibility .45s, background-color .35s var(--ease), border-color .35s var(--ease);
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: rgba(10, 28, 23, .95); border-color: var(--gold-400); }
+.to-top svg { width: 18px; height: 18px; }
+@media (max-width: 700px) { .to-top { bottom: calc(1rem + 54px); width: 42px; height: 42px; } }
+@media (max-width: 520px) { .to-top { right: .9rem; bottom: calc(1rem + 48px); } }
+
+/* Gallery tiles respond before opening, and the lightbox eases in. */
+.gallery-item { overflow: hidden; }
+.gallery-item img { transition: transform .9s var(--ease-out), opacity .5s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover img { transform: scale(1.045); }
+  .gallery-item { cursor: zoom-in; }
+}
+.lightbox { animation: lbIn .38s var(--ease-out) both; }
+.lightbox figure { animation: lbFig .55s var(--ease-out) both; }
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lbFig { from { opacity: 0; transform: scale(.975); } to { opacity: 1; transform: none; } }
+
+/* ---------- 24i. Page transition veil ---------- */
+/* One element, reused. It covers the viewport for a few hundred ms between
+   pages. It can never trap input: pointer-events stay off until it is
+   actually animating, and any failure state resolves on a timer. */
+.page-veil {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--forest-900);
+  opacity: 0; visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s var(--ease), visibility .3s;
+}
+.page-veil.is-on { opacity: 1; visibility: visible; }
+.page-veil::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 42px; height: 1px; margin-left: -21px;
+  background: var(--gold-400);
+  opacity: .7;
+}
+
+/* Content entrance after a swap: the new <main> fades up as one unit. */
+html.js #main.is-swapping { opacity: 0; transform: translateY(10px); }
+html.js #main { transition: opacity .42s var(--ease), transform .42s var(--ease-out); }
+
+/* Dropdowns and the mobile drawer open with the same easing as everything
+   else, so the navigation feels like one system. */
+.nav-drop, .mega, .dropdown-panel { transition: opacity .35s var(--ease), transform .4s var(--ease-out), visibility .35s; }
+.main-nav.open { transition: clip-path .78s var(--ease-out); }
+.main-nav.open a { animation: navLink .5s var(--ease-out) both; }
+.main-nav.open a:nth-child(2) { animation-delay: .05s; }
+.main-nav.open a:nth-child(3) { animation-delay: .10s; }
+.main-nav.open a:nth-child(4) { animation-delay: .15s; }
+.main-nav.open a:nth-child(5) { animation-delay: .20s; }
+.main-nav.open a:nth-child(6) { animation-delay: .25s; }
+@keyframes navLink { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 24j. Accordion polish ---------- */
+.faq details[open] .faq-body { animation: faqIn .45s var(--ease-out) both; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.faq summary { transition: color .3s var(--ease); }
+.faq summary::-webkit-details-marker { display: none; }
+
+/* ---------- 24k. Mobile cinematic tuning ---------- */
+/* Phones get a taller, more portrait-friendly crop, a gentler drift (large
+   scale transforms on a phone GPU cost battery), and tighter staging. */
+@media (max-width: 760px) {
+  .hero { min-height: 100svh; }
+  .hero-slide img { object-position: var(--focal-m, var(--focal, 58% 40%)); }
+  .hero-slide:nth-child(1).is-active .ph img,
+  .hero-slide:nth-child(2).is-active .ph img,
+  .hero-slide:nth-child(3).is-active .ph img,
+  .hero-slide:nth-child(4).is-active .ph img { animation-duration: 26s; }
+  html.js .page-hero:not(.page-hero-plain) .ph img { animation-duration: 30s; }
+  .page-hero { min-height: 74svh; }
+  .page-hero .hero-actions { margin-top: 1.6rem; }
+  .btn::after { display: none; }
+}
+
+/* A hero caption strip for the inner pages: keeps the same grammar as the
+   homepage without needing a slideshow. */
+.page-hero .hero-scroll { bottom: 1.1rem; }
+.page-hero.has-actions .hero-scroll { display: none; }
+
+/* ---------- 24l. Print / forced colours safety ---------- */
+@media (print) {
+  .page-veil, .to-top, .hero-scroll { display: none !important; }
+}
+
+/* ---------- 24m. Hero theme adaptation ---------- */
+/* Two of the six homepage frames are bright ivory scenes. The default grade
+   keeps body copy readable on them, but the eyebrow/meta gold washes out, so
+   light slides get a slightly deeper text scrim and a stronger gold. */
+.hero-slide[data-theme="light"] ~ .hero-content,
+.hero.is-light .hero-content .lead,
+.hero.is-light .hero-meta { text-shadow: 0 1px 18px rgba(10, 28, 23, .5); }
+.hero.is-light .hero-eyebrow { color: var(--gold-300, #e8d08d); }
+.hero.is-light::before {
+  background:
+    linear-gradient(180deg, rgba(10,28,23,.62), rgba(10,28,23,.34) 42%, rgba(10,28,23,.94) 100%),
+    linear-gradient(96deg, rgba(10,28,23,.86), rgba(10,28,23,.16) 74%);
+}
+
+/* Six indicators need to stay elegant at every width: shorter bars, a
+   tighter gap, and the progress fill shows only on the active slide. */
+.hero-dots { gap: .32rem; max-width: 260px; }
+.hero-dot { height: 40px; }
+.hero-dot::before { background: rgba(247, 243, 234, .42); }
+.hero-dot.is-done::before { background: rgba(216, 185, 111, .62); }
+.hero-dot:focus-visible { outline: 2px solid var(--gold-400); outline-offset: 4px; border-radius: 2px; }
+
+/* The control row now carries dots, scroll cue, counter and arrows. */
+@media (max-width: 640px) {
+  .hero-count { display: none; }
+  .hero-dots { max-width: none; }
+  .hero-dot { height: 34px; }
+  /* Only one arrow fits comfortably between the dots; the swipe gesture and
+     the dots carry the rest of the navigation. */
+  .hero-arrows { display: none; }
+  /* Stack the control row under the copy. The hero is a flex column so the
+     row keeps its own space instead of floating over the buttons. */
+  .hero.hero--strip { flex-direction: column; align-items: stretch; justify-content: flex-end; padding-bottom: 4.2rem; }
+  .hero.hero--strip .hero-ctrl { position: static; margin-top: 1.1rem; }
+  /* The trust strip is pulled up -3.5rem over the hero; keep the indicator
+     row clear of it. */
+}
+
+/* On taller portrait phones the copy block gets extra room so the CTA pair
+   stays above the fold without shrinking the headline. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .hero { min-height: 100svh; }
+  .page-hero { min-height: 88svh; padding-bottom: clamp(3.2rem, 7vh, 5rem); }
+}
+
+/* Video-free Ken Burns is expensive to composite on very small screens, so
+   the mobile drift is a straight scale with no sub-pixel translation. */
+@media (max-width: 520px) {
+  .hero-slide:nth-child(1).is-active .ph img,
+  .hero-slide:nth-child(2).is-active .ph img,
+  .hero-slide:nth-child(3).is-active .ph img,
+  .hero-slide:nth-child(4).is-active .ph img,
+  .hero-slide:nth-child(5).is-active .ph img,
+  .hero-slide:nth-child(6).is-active .ph img { animation-name: herDriftA; }
+}
+
+/* ---------- 24n. Reduced motion: the whole cinematic layer ---------- */
+/* The block in section 23 already stops the timers. These rules remove the
+   static offsets my layer introduces, so a reduced-motion visitor gets the
+   final composed frame immediately - no drifting, no curtains, no scale. */
+@media (prefers-reduced-motion: reduce) {
+  html.js .img-reveal::before { display: none; }
+  html.js .img-reveal picture,
+  html.js .img-reveal > img,
+  html.js .img-reveal .ph img { transform: none !important; }
+  html.js .page-hero .ph img,
+  html.js .page-hero:not(.page-hero-plain) .ph img { animation: none !important; transform: none !important; }
+  html.js .page-hero.is-staging .eyebrow,
+  html.js .page-hero.is-staging h1,
+  html.js .page-hero.is-staging .lead,
+  html.js .page-hero.is-staging .hero-actions { opacity: 1; transform: none; animation: none !important; }
+  html.js .reveal-scale,
+  html.js .reveal-line,
+  html.js [data-stagger] > * { opacity: 1 !important; transform: none !important; }
+  html.js [data-parallax] { transform: none !important; }
+  html.js #main { transition: none; }
+  .hero-scroll i::after { display: none; }
+  .hero::after { animation: none; opacity: .8; }
+  .hero-slide:nth-child(n) .ph img { animation: none !important; transform: none !important; }
+  .hero.is-resettle .hero-eyebrow,
+  .hero.is-resettle .hero-content h1,
+  .hero.is-resettle .hero-content .lead { animation: none !important; opacity: 1; transform: none; }
+  .gallery-item img { transform: none !important; }
+}
+
+/* ---------- 24o. Coarse pointers: no hover-only affordances ---------- */
+@media (hover: none), (pointer: coarse) {
+  .service-card:hover { transform: none; }
+  .service-card .service-media img,
+  .service-card .ph img { transform: none; }
+}
+
+/* ---------- 24p. Mobile hero legibility ---------- */
+/* A portrait crop puts a bright face or pillow directly behind the copy on
+   several frames, so phones get one extra, slightly stronger vertical scrim.
+   It is a separate layer rather than a changed gradient, so desktop is
+   untouched. */
+@media (max-width: 900px) {
+  /* One weighted scrim, not two stacked ones: stacking opaque layers turned
+     the photograph almost black. The vertical stop does the work; the
+     horizontal one only darkens the left third where the copy sits. */
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(10, 28, 23, .42) 0%, rgba(10, 28, 23, .18) 24%, rgba(10, 28, 23, .40) 58%, rgba(10, 28, 23, .88) 100%),
+      linear-gradient(100deg, rgba(10, 28, 23, .52) 0%, rgba(10, 28, 23, .22) 48%, rgba(10, 28, 23, 0) 78%);
+  }
+  .hero.is-light::before {
+    background:
+      linear-gradient(180deg, rgba(10, 28, 23, .56) 0%, rgba(10, 28, 23, .30) 24%, rgba(10, 28, 23, .50) 58%, rgba(10, 28, 23, .90) 100%),
+      linear-gradient(100deg, rgba(10, 28, 23, .62) 0%, rgba(10, 28, 23, .30) 48%, rgba(10, 28, 23, .04) 78%);
+  }
+  .hero-content .lead { text-shadow: 0 1px 14px rgba(10, 28, 23, .45); }
+}
+
+/* ---------- 24q. Button feedback states ---------- */
+/* A button says what it just did ("Opening WhatsApp...") and returns to its
+   own label. It never says a booking was made - nothing is confirmed until
+   the spa replies in the chat. */
+/* The chosen channel keeps its own label and icons: only a soft gold ring
+   and a gentle lift mark that it was just used. */
+.btn.is-flash,
+.channel.is-flash {
+  border-color: var(--gold-400) !important;
+  box-shadow: 0 0 0 3px rgba(216, 185, 111, .26), 0 14px 30px -18px rgba(10, 28, 23, .5) !important;
+}
+.channel.is-flash { transform: translateY(-2px); }
+.channel { transition: transform .4s var(--ease-out), border-color .35s var(--ease), box-shadow .4s var(--ease), background-color .35s var(--ease); }
+
+/* The status line is visually quiet but announced politely. */
+.book-status {
+  margin: .85rem 0 0;
+  min-height: 1.2em;
+  font-size: .82rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease-out);
+}
+.book-status:not(:empty) { opacity: 1; transform: none; }
+
+/* ---------- 24r. Photograph disclosure ---------- */
+.photo-note {
+  margin-top: 1rem;
+  font-size: .78rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+  opacity: .92;
+  max-width: 52ch;
+}
+
+
+/* ---------- 24s. Portrait hero frames ---------- */
+/* On a phone the hero box is roughly 9:16, and the portrait art direction
+   hands the browser a 9:16 file. Stating the ratio keeps the crop honest: the
+   image fills the frame with no stretch and no cropping of the subject. The
+   declared width/height still reserve the box before the file arrives, so
+   there is no layout shift either way. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero-slide img,
+  .page-hero img { aspect-ratio: 9 / 16; object-fit: cover; }
 }

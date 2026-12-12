@@ -470,18 +470,31 @@
         dotsWrap.appendChild(d); dots.push(d);
       });
     }
-    function render() {
-      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === cur); s.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
+    function render(user) {
+      slides.forEach(function (s, i) {
+        s.classList.toggle('is-active', i === cur);
+        s.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+      });
+      // A manual change (dot, arrow, swipe, key) re-settles the copy so it
+      // reads as one movement with the photograph. Automatic rotation leaves
+      // the copy perfectly still - re-animating text on a timer is noise.
+      if (user && !reduce) {
+        hero.classList.remove('is-resettle');
+        void hero.offsetWidth;
+        hero.classList.add('is-resettle');
+      }
       dots.forEach(function (d, i) {
         d.classList.remove('is-active', 'is-done');
         if (i < cur) d.classList.add('is-done');
         if (i === cur) { void d.offsetWidth; d.classList.add('is-active'); }
       });
       if (count) count.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+      // Bright frames need a heavier scrim behind the copy (see 24m).
+      hero.classList.toggle('is-light', slides[cur].hasAttribute('data-light'));
     }
     function go(i, user) {
       cur = (i + slides.length) % slides.length;
-      render(); schedule();
+      render(user === true); schedule();
     }
     function schedule() {
       clearTimeout(timer);
@@ -489,21 +502,21 @@
       timer = setTimeout(function () { go(cur + 1); }, interval);
     }
     $$('.hero-arrow', hero).forEach(function (b) {
-      b.addEventListener('click', function () { go(cur + parseInt(b.getAttribute('data-dir'), 10)); });
+      b.addEventListener('click', function () { go(cur + parseInt(b.getAttribute('data-dir'), 10), true); });
     });
     // swipe on phones
     var sx = 0, sy = 0;
     hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
     hero.addEventListener('touchend', function (e) {
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1), true);
     }, { passive: true });
     hero.addEventListener('mouseenter', function () { paused = true; clearTimeout(timer); dots.forEach(function (d) { d.style.animationPlayState = 'paused'; }); });
     hero.addEventListener('mouseleave', function () { paused = false; render(); schedule(); });
     var onVis = function () { if (!document.hidden) { render(); schedule(); } };
     var onKey = function (e) {
-      if (e.key === 'ArrowRight') go(cur + 1);
-      if (e.key === 'ArrowLeft') go(cur - 1);
+      if (e.key === 'ArrowRight') go(cur + 1, true);
+      if (e.key === 'ArrowLeft') go(cur - 1, true);
     };
     document.addEventListener('visibilitychange', onVis);
     document.addEventListener('keydown', onKey);
@@ -513,6 +526,7 @@
       document.removeEventListener('keydown', onKey);
     });
     render(); schedule();
+    hero.classList.toggle('is-light', slides[0].hasAttribute('data-light'));
   }
 
   /* ------------------------------------------------------------------
@@ -831,12 +845,43 @@
       track('contact_form_start', { page_path: location.pathname });
     }, { passive: true });
 
+    // Handoff feedback. The booking is only ever passed to WhatsApp / SMS /
+    // the dialler; nothing is stored on this site, so no control may claim a
+    // booking was received. The chosen button gets a quiet "working" ring and
+    // a polite status line states exactly what is happening.
+    var status = $('#bookStatus');
+    if (!status) {
+      status = document.createElement('p');
+      status.id = 'bookStatus';
+      status.className = 'book-status';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      var actWrap = form.querySelector('.book-actions');
+      if (actWrap && actWrap.parentNode) actWrap.parentNode.insertBefore(status, actWrap.nextSibling);
+      else form.appendChild(status);
+    }
+    function flash(btn, message) {
+      if (!btn) return;
+      btn.classList.add('is-flash');
+      clearTimeout(btn._ppFlash);
+      btn._ppFlash = setTimeout(function () { btn.classList.remove('is-flash'); }, 2400);
+      status.textContent = message;
+      clearTimeout(status._ppClear);
+      status._ppClear = setTimeout(function () { status.textContent = ''; }, 7000);
+    }
+
     $$('[data-channel]', form).forEach(function (b) {
       b.addEventListener('click', function (e) {
         e.preventDefault();
         var before = lastSend;
         send(b.getAttribute('data-channel'));
         if (lastSend !== before || b.getAttribute('data-channel') === 'call') {
+          var ch = b.getAttribute('data-channel');
+          flash(b, ch === 'call'
+            ? 'Opening your dialler — call to confirm your booking.'
+            : ch === 'sms'
+              ? 'Opening your Messages app — send the message to request your booking.'
+              : 'Opening WhatsApp — send the message in the chat to request your booking. The spa replies there to confirm.');
           track('booking_enquiry', {
             method: b.getAttribute('data-channel'),
             treatment: select ? select.value : '',
@@ -853,13 +898,170 @@
      12. Small extras
      ------------------------------------------------------------------ */
   function initReveal() {
-    var els = $$('.reveal, .reveal-stagger');
+    // One observer covers every reveal kind: the original .reveal /
+    // .reveal-stagger blocks, the cinematic additions (.img-reveal,
+    // .reveal-scale, .reveal-line) and any container marked [data-stagger].
+    // Everything animates on viewport entry, never on load, so a long page
+    // does not fire a hundred transitions at once.
+    var sel = '.reveal, .reveal-stagger, .img-reveal, .reveal-scale, .reveal-line, [data-stagger]';
+    var els = $$(sel);
     if (!els.length) return;
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var reduce = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('in'); });
+      return;
+    }
     var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
-    }, { threshold: 0.15 });
+      en.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        x.target.classList.add('in');
+        io.unobserve(x.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (e) { io.observe(e); });
+    // Anything already inside the first viewport is released on the next
+    // frame so the entrance is immediate rather than waiting for a scroll.
+    requestAnimationFrame(function () {
+      els.forEach(function (e) {
+        var r = e.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92) { e.classList.add('in'); io.unobserve(e); }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     12b. Cinematic motion: hero art direction, parallax, scroll cue,
+     page veil and the scroll-to-top control.
+
+     Deliberately small and dependency-free:
+       - art direction swaps the hero <source> when the viewport crosses
+         between portrait phone and landscape desktop, so phones get a
+         genuine portrait crop instead of a squeezed landscape frame;
+       - parallax reads a single scroll position per frame (rAF-throttled)
+         and only touches transform;
+       - all of it is skipped for reduced-motion visitors.
+     ------------------------------------------------------------------ */
+  var aspectMQ = null, artDirHandler = null;
+
+  function initHeroArt() {
+    // <picture> already picks the portrait source on first paint via the
+    // media attribute. This keeps it correct if the device is rotated or the
+    // window is resized afterwards, which <picture> alone does not do.
+    var pics = $$('.hero picture.pp-pic, .page-hero picture.pp-pic');
+    if (!pics.length || !window.matchMedia) return;
+    if (artDirHandler) { aspectMQ.removeEventListener('change', artDirHandler); artDirHandler = null; }
+    aspectMQ = window.matchMedia('(max-width: 900px) and (orientation: portrait)');
+    artDirHandler = function () {
+      pics.forEach(function (pic) {
+        var img = pic.querySelector('img');
+        if (!img) return;
+        var sources = pic.querySelectorAll('source');
+        if (sources.length < 2) return;
+        var usePortrait = aspectMQ.matches;
+        var pick = usePortrait ? sources[0] : sources[sources.length - 1];
+        // Re-assigning srcset forces the browser to re-run source selection.
+        var ss = pick.getAttribute('srcset');
+        if (!ss) return;
+        pick.setAttribute('srcset', '');
+        pick.setAttribute('srcset', ss);
+      });
+    };
+    if (aspectMQ.addEventListener) aspectMQ.addEventListener('change', artDirHandler);
+    cleanups.push(function () { if (artDirHandler) aspectMQ.removeEventListener('change', artDirHandler); });
+  }
+
+  function initParallax() {
+    var items = $$('[data-parallax]');
+    if (!items.length) return;
+    var reduce = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var coarse = matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (reduce || coarse) return;                     // phones skip it: battery and smoothness
+    var ticking = false, vh = window.innerHeight;
+    function frame() {
+      ticking = false;
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var speed = parseFloat(el.getAttribute('data-parallax')) || 0.12;
+        // centre-based offset so the element is neutral when centred
+        var mid = r.top + r.height / 2 - vh / 2;
+        el.style.setProperty('--py', (mid * -speed).toFixed(2));
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { vh = window.innerHeight; onScroll(); }, { passive: true });
+    cleanups.push(function () {
+      window.removeEventListener('scroll', onScroll);
+      items.forEach(function (el) { el.style.removeProperty('--py'); });
+    });
+    frame();
+  }
+
+  function initPageHeroStage() {
+    // Inner-page heroes get the same staged entrance the homepage uses.
+    var h = $('.page-hero');
+    if (!h) return;
+    if (h.classList.contains('page-hero-plain')) return;
+    var reduce = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    h.classList.add('is-staging');
+    // Drop the class afterwards so nothing stays animated forever.
+    setTimeout(function () { h.classList.remove('is-staging'); }, 2200);
+  }
+
+  function initScrollCue() {
+    $$('.hero-scroll').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (!id || id.charAt(0) !== '#') return;
+        var t = document.querySelector(id);
+        if (!t) return;
+        e.preventDefault();
+        var reduce = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  function initToTop() {
+    var btn = $('.to-top');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.className = 'to-top';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Back to top');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+      document.body.appendChild(btn);
+    }
+    if (btn.dataset.ppWired) return;
+    btn.dataset.ppWired = '1';
+    var ticking = false;
+    function check() {
+      ticking = false;
+      btn.classList.toggle('show', window.pageYOffset > window.innerHeight * 0.9);
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(check); }
+    }, { passive: true });
+    btn.addEventListener('click', function () {
+      var reduce = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    check();
+  }
+
+  function initVeil() {
+    // The veil is created once and reused. It fades in as a page swap starts
+    // and never blocks pointer events while idle, so a failed fetch can never
+    // leave the site unclickable.
+    var v = $('.page-veil');
+    if (!v) {
+      v = document.createElement('div');
+      v.className = 'page-veil';
+      v.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(v);
+    }
   }
   function initMisc() {
     $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
@@ -935,6 +1137,7 @@
     if (!main || !fresh) throw new Error('no main');
     runCleanups();
     main.innerHTML = fresh.innerHTML;
+    main.classList.add('is-swapping');
     document.title = doc.title;
     var d1 = $('meta[name="description"]'), d2 = doc.querySelector('meta[name="description"]');
     if (d1 && d2) d1.setAttribute('content', d2.getAttribute('content'));
@@ -951,24 +1154,51 @@
     root.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); root.style.scrollBehavior = '';
     markActive(); closeMenu(); document.body.style.overflow = '';
     initPage();
-    main.classList.remove('is-swapping');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { main.classList.remove('is-swapping'); });
+    });
+    veil(false);
     if (typeof window.gtag === 'function' && store.get('pp_cookie_choice') === 'all') {
       window.gtag('event', 'page_view', { page_title: document.title, page_path: location.pathname });
     }
   }
+  var veilTimer = null;
+  function veil(on) {
+    var v = $('.page-veil');
+    if (!v) return;
+    clearTimeout(veilTimer);
+    if (on) {
+      v.classList.add('is-on');
+    } else {
+      // Let the fade finish before hiding, so it does not snap.
+      veilTimer = setTimeout(function () { v.classList.remove('is-on'); }, 340);
+    }
+  }
+
   function goTo(u, push) {
     var main = $('#main');
     if (!main) { location.href = u.href; return; }
+    var reduce = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) veil(true);
     main.classList.add('is-swapping');
     var t0 = Date.now(), done = false;
-    var fallback = setTimeout(function () { if (!done) location.href = u.href; }, 6000);
+    // Hard stop: if anything at all goes wrong the veil is removed and the
+    // browser navigates normally. Content is never held back by an animation.
+    var fallback = setTimeout(function () {
+      if (done) return;
+      done = true; veil(false);
+      location.href = u.href;
+    }, 6000);
     fetchPage(u).then(function (doc) {
-      var wait = Math.max(0, 150 - (Date.now() - t0));
+      var wait = Math.max(0, 130 - (Date.now() - t0));
       setTimeout(function () {
         done = true; clearTimeout(fallback);
-        try { swapTo(doc, u, push); } catch (e) { location.href = u.href; }
+        try {
+          swapTo(doc, u, push);
+          veil(false);
+        } catch (e) { veil(false); location.href = u.href; }
       }, wait);
-    }).catch(function () { done = true; clearTimeout(fallback); location.href = u.href; });
+    }).catch(function () { done = true; clearTimeout(fallback); veil(false); location.href = u.href; });
   }
   function initSpa() {
     if (!window.fetch || !window.DOMParser || !window.history || !history.pushState) return;
@@ -1023,9 +1253,16 @@
     initLightbox();
     initBooking();
     initReveal();
+    initHeroArt();
+    initParallax();
+    initPageHeroStage();
+    initScrollCue();
+    initToTop();
     initMisc();
   }
   function init() {              // runs once
+    document.documentElement.classList.add('js');
+    initVeil();
     initLoader();
     initNav();
     initLiveBadge();

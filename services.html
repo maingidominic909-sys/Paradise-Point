@@ -54,8 +54,11 @@
   <!-- LCP image: preloaded (with the full srcset) so the hero paints
        without waiting for CSS to resolve the <picture> element. -->
   <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/services/four-hands-1200.webp 1200w, assets/images/services/four-hands-800.webp 800w"
+        imagesrcset="assets/images/hero/hero-services-768.webp 768w, assets/images/hero/hero-services-1200.webp 1200w, assets/images/hero/hero-services-1600.webp 1600w"
         imagesizes="100vw">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/images/hero/hero-services-port-600.webp 600w, assets/images/hero/hero-services-port-900.webp 900w"
+        imagesizes="100vw" media="(max-width: 900px) and (orientation: portrait)">
   <!-- Critical shell: keeps the first paint close to the final hero layout while
        the full stylesheet is in flight, so the headline never flashes in the UA
        default serif or at the wrong measure. Values are a copy of the hero
@@ -590,8 +593,9 @@
     <section class="page-hero" aria-label="Massage and spa treatments in Nairobi">
       <div class="ph has-img" aria-hidden="true">
         <picture class="pp-pic">
-          <source type="image/webp" srcset="assets/images/services/four-hands-1200.webp 1200w, assets/images/services/four-hands-800.webp 800w" sizes="100vw">
-          <img src="assets/images/services/four-hands.jpg" alt="" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/hero-services-port-600.webp 600w, assets/images/hero/hero-services-port-900.webp 900w" sizes="100vw">
+          <source type="image/webp" srcset="assets/images/hero/hero-services-768.webp 768w, assets/images/hero/hero-services-1200.webp 1200w, assets/images/hero/hero-services-1600.webp 1600w" sizes="100vw">
+          <img src="assets/images/hero/hero-services.jpg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" style="--focal:50% 50%;--focal-m:42% 50%">
         </picture>
       </div>
       <div class="container">
@@ -616,7 +620,7 @@
             focus to you. Prices are in Kenya shillings; your final price is confirmed when you book.</p>
         </div>
 
-        <div class="service-grid">
+        <div class="service-grid" data-stagger="1">
           <article class="service-card" id="swedish-massage">
             <div class="service-media">
               <span class="chip">90 min</span>

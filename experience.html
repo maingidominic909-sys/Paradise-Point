@@ -54,8 +54,11 @@
   <!-- LCP image: preloaded (with the full srcset) so the hero paints
        without waiting for CSS to resolve the <picture> element. -->
   <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/experience/room-1200.webp 1200w, assets/images/experience/room-900.webp 900w, assets/images/experience/room-600.webp 600w"
+        imagesrcset="assets/images/hero/hero-experience-768.webp 768w, assets/images/hero/hero-experience-1200.webp 1200w, assets/images/hero/hero-experience-1600.webp 1600w"
         imagesizes="100vw">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="assets/images/hero/hero-experience-port-600.webp 600w, assets/images/hero/hero-experience-port-900.webp 900w"
+        imagesizes="100vw" media="(max-width: 900px) and (orientation: portrait)">
   <!-- Critical shell: keeps the first paint close to the final hero layout while
        the full stylesheet is in flight, so the headline never flashes in the UA
        default serif or at the wrong measure. Values are a copy of the hero
@@ -301,8 +304,9 @@
     <section class="page-hero" aria-label="Inside Paradise Point Massage Spa">
       <div class="ph has-img" aria-hidden="true">
         <picture class="pp-pic">
-          <source type="image/webp" srcset="assets/images/experience/room-1200.webp 1200w, assets/images/experience/room-900.webp 900w" sizes="100vw">
-          <img src="assets/images/experience/room.jpg" alt="" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/hero-experience-port-600.webp 600w, assets/images/hero/hero-experience-port-900.webp 900w" sizes="100vw">
+          <source type="image/webp" srcset="assets/images/hero/hero-experience-768.webp 768w, assets/images/hero/hero-experience-1200.webp 1200w, assets/images/hero/hero-experience-1600.webp 1600w" sizes="100vw">
+          <img src="assets/images/hero/hero-experience.jpg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" style="--focal:52% 52%;--focal-m:52% 50%">
         </picture>
       </div>
       <div class="container">
@@ -325,43 +329,43 @@
           <p class="lead">Tap any picture to see it larger.</p>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-item g-room tall">
+        <div class="gallery-grid" data-stagger="1">
+          <figure class="gallery-item img-reveal g-room tall">
             <picture class="pp-pic">
               <source type="image/webp" srcset="assets/images/gallery/room-900.webp 900w, assets/images/gallery/room-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
               <img src="assets/images/gallery/room.jpg" alt="Private treatment room prepared for a massage, with warm lighting and candlelight" width="900" height="675" loading="lazy" decoding="async">
             </picture>
             <figcaption>Private treatment room</figcaption>
           </figure>
-          <figure class="gallery-item g-tables wide">
+          <figure class="gallery-item img-reveal g-tables wide">
             <picture class="pp-pic">
               <source type="image/webp" srcset="assets/images/gallery/tables-900.webp 900w, assets/images/gallery/tables-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
               <img src="assets/images/gallery/tables.jpg" alt="Two treatment tables side by side in a couples room with candles and eucalyptus" width="900" height="675" loading="lazy" decoding="async">
             </picture>
             <figcaption>Couples treatment room</figcaption>
           </figure>
-          <figure class="gallery-item g-detail">
+          <figure class="gallery-item img-reveal g-detail">
             <picture class="pp-pic">
               <source type="image/webp" srcset="assets/images/gallery/detail-900.webp 900w, assets/images/gallery/detail-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
               <img src="assets/images/gallery/detail.jpg" alt="Massage table detail with rolled towels, amber oil and an orchid" width="900" height="675" loading="lazy" decoding="async">
             </picture>
             <figcaption>Oils, towels and warm details</figcaption>
           </figure>
-          <figure class="gallery-item g-facial tall">
+          <figure class="gallery-item img-reveal g-facial tall">
             <picture class="pp-pic">
               <source type="image/webp" srcset="assets/images/gallery/facial-900.webp 900w, assets/images/gallery/facial-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
               <img src="assets/images/gallery/facial.jpg" alt="Facial treatment being applied by a therapist" width="900" height="675" loading="lazy" decoding="async">
             </picture>
             <figcaption>Facial and add-on treatments</figcaption>
           </figure>
-          <figure class="gallery-item g-neck">
+          <figure class="gallery-item img-reveal g-neck">
             <picture class="pp-pic">
               <source type="image/webp" srcset="assets/images/gallery/neck-900.webp 900w, assets/images/gallery/neck-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
               <img src="assets/images/gallery/neck.jpg" alt="Seated back and neck massage on a cushioned face rest" width="900" height="675" loading="lazy" decoding="async">
             </picture>
             <figcaption>Back and neck massage</figcaption>
           </figure>
-          <figure class="gallery-item g-couples">
+          <figure class="gallery-item img-reveal g-couples">
             <picture class="pp-pic">
               <source type="image/webp" srcset="assets/images/gallery/tables-900.webp 900w, assets/images/gallery/tables-600.webp 600w" sizes="(max-width: 900px) 45vw, 300px">
               <img src="assets/images/gallery/tables.jpg" alt="Two therapists working side by side during a couples massage" width="900" height="675" loading="lazy" decoding="async">
@@ -388,7 +392,7 @@
           </ul>
           <a class="btn btn-dark" href="services.html">Choose a treatment</a>
         </div>
-        <div class="framed reveal">
+        <div class="framed img-reveal" data-parallax="0.05">
           <div class="frame portrait">
             <picture class="pp-pic"><source type="image/webp" srcset="assets/images/experience/lounge-900.webp 900w, assets/images/experience/lounge-600.webp 600w" sizes="(max-width: 900px) 88vw, 470px"><img src="assets/images/experience/lounge.jpg" alt="Guest in a spa robe sitting on the edge of a treatment table with herbal tea" width="900" height="675" loading="lazy" decoding="async"></picture>
           </div>
