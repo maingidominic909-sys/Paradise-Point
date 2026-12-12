@@ -191,6 +191,63 @@
     if (store.get('pp_cookie_choice') !== 'all') return;
     window.gtag('event', eventName, params || {});
   }
+  function analyticsConsentGranted() {
+    return store.get('pp_cookie_choice') === 'all';
+  }
+  function analyticsId(key, sessionOnly) {
+    var id = store.get(key, !!sessionOnly);
+    if (!id) {
+      var bytes = new Uint8Array(16);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+      else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      id = Array.prototype.map.call(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      store.set(key, id, !!sessionOnly);
+    }
+    return id;
+  }
+  function sendDeveloperEvent(eventName, detail) {
+    if (!analyticsConsentGranted()) return;
+    var payload = {
+      event: eventName,
+      visitor_id: analyticsId('pp_analytics_visitor', false),
+      session_id: analyticsId('pp_analytics_session', true),
+      page: location.pathname,
+      title: document.title,
+      label: clean((detail && detail.label) || '', 100),
+      source: clean(store.get('pp_first_referrer', true) || 'direct', 32)
+    };
+    var body = JSON.stringify(payload);
+    try {
+      var blob = new Blob([body], { type: 'application/json' });
+      if (navigator.sendBeacon && navigator.sendBeacon('/developer-analytics.php?action=event', blob)) return;
+    } catch (e) {}
+    fetch('/developer-analytics.php?action=event', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: body, credentials: 'same-origin', keepalive: true
+    }).catch(function () {});
+  }
+  function initDeveloperTracking() {
+    if (document.body.dataset.ppDevTrack) return;
+    document.body.dataset.ppDevTrack = '1';
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var method = contactMethodFor(a);
+      var label = a.getAttribute('aria-label') || a.textContent || a.href;
+      if (method === 'whatsapp') sendDeveloperEvent('whatsapp_click', { label: label });
+      else if (method === 'phone') sendDeveloperEvent('phone_click', { label: label });
+      else if (method === 'maps') sendDeveloperEvent('maps_click', { label: label });
+      else if (/contact\\.html|#booking/i.test(a.getAttribute('href') || '')) {
+        sendDeveloperEvent('booking_link_click', { label: label });
+      } else sendDeveloperEvent('link_click', { label: label });
+    }, true);
+    document.addEventListener('click', function (e) {
+      var button = e.target.closest && e.target.closest('button');
+      if (!button || button.hasAttribute('data-channel')) return;
+      sendDeveloperEvent('button_click', { label: button.getAttribute('aria-label') || button.textContent || 'Button' });
+    }, true);
+  }
+
   function contactMethodFor(a) {
     if (!a) return '';
     if (a.hasAttribute('data-wa') || /wa\.me|whatsapp\.com/.test(a.href)) return 'whatsapp';
@@ -1344,6 +1401,7 @@
      Start everything
      ------------------------------------------------------------------ */
   function initPage() {          // runs on every page view
+    sendDeveloperEvent('page_view');
     loadPlaceholders();
     initHero();
     initHoursTable();
@@ -1363,6 +1421,7 @@
     initLoader();
     initNav();
     initLiveBadge();
+    initDeveloperTracking();
     initCookies();
     initSpa();
     initPage();
