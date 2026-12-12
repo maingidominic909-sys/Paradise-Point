@@ -19,7 +19,15 @@
     hours: { 0: [8, 20], 1: [8, 20], 2: [8, 20], 3: [8, 20], 4: [8, 20], 5: [8, 20], 6: [8, 20] },
     musicFile: 'assets/audio/ambient.mp3',
     musicVolume: 0.12,                   // 0 = silent, 1 = full. Lower number = quieter
-    gaId: ''                              // Google Analytics ID e.g. 'G-XXXXXXX' (loads only if cookies accepted)
+
+    /* GOOGLE ANALYTICS 4 (optional)
+       Paste your GA4 Measurement ID below and it is used automatically on
+       every page: gaId: 'G-XXXXXXXXXX'. It only loads after a visitor
+       accepts analytics cookies. Leave it empty and no tracking runs.
+       Recommended GA4 setup: create one web data stream for
+       https://paradisepoint.co.ke, then mark these events as conversions:
+       book_whatsapp, book_call, book_sms, contact_form_start. */
+    gaId: ''
   };
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -78,8 +86,26 @@
      If the picture exists it replaces the placeholder, otherwise the
      placeholder stays. You never need to edit the HTML to add photos.
      ------------------------------------------------------------------ */
+  /* <div class="ph" data-src="assets/images/x.jpg" data-alt="Alt text">
+       <img src="assets/images/x.jpg" alt="Alt text" width="736" height="1104" loading="lazy">
+     </div>
+     The markup already contains the real <img>, so search engines and the
+     browser find one image with the right alt text. This function keeps a
+     count so the page never fires a request twice, and (for older markup)
+     turns a bare data-src placeholder into an image at runtime. */
   function loadPlaceholders() {
+    // A failed image (offline, missing file, very old browser) is hidden so the
+    // box keeps its dark gradient rather than showing a broken-image icon.
+    $$('.ph img').forEach(function (img) {
+      if (img.dataset.ppErr) return;
+      img.dataset.ppErr = '1';
+      img.addEventListener('error', function () {
+        img.style.display = 'none';
+        if (img.parentElement) img.parentElement.classList.remove('has-img');
+      });
+    });
     $$('.ph[data-src]').forEach(function (el) {
+      if (el.querySelector('img')) { el.classList.add('has-img'); return; }
       var src = el.getAttribute('data-src');
       var img = new Image();
       img.onload = function () {
@@ -88,6 +114,26 @@
       };
       img.src = src;
     });
+  }
+
+  /* ------------------------------------------------------------------
+     3b. Analytics helpers (Google Analytics 4, only after consent)
+     Every event is a no-op when gtag is not loaded, so nothing is sent
+     when the visitor chooses "Essential only".
+     ------------------------------------------------------------------ */
+  function track(eventName, params) {
+    if (typeof window.gtag !== 'function') return;
+    if (store.get('pp_cookie_choice') !== 'all') return;
+    window.gtag('event', eventName, params || {});
+  }
+  function contactMethodFor(a) {
+    if (!a) return '';
+    if (a.hasAttribute('data-wa') || /wa\.me|whatsapp\.com/.test(a.href)) return 'whatsapp';
+    if (a.hasAttribute('data-tel') || a.href.indexOf('tel:') === 0) return 'phone';
+    if (a.href.indexOf('sms:') === 0) return 'sms';
+    if (a.href.indexOf('mailto:') === 0) return 'email';
+    if (a.hasAttribute('data-map')) return 'maps';
+    return '';
   }
 
   /* ------------------------------------------------------------------
@@ -156,7 +202,14 @@
     var bar = $('.loader-bar i', loader);
     var btn = $('#enterBtn', loader);
     var vid = $('.loader-video', loader);
-    if (vid) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    // The loader video is 3 MB, so it is not in the page's critical path.
+    // Start it only once the page has loaded (or after a short delay), so the
+    // hero image and fonts win the bandwidth race on slow mobile connections.
+    if (vid) {
+      var startVid = function () { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); };
+      if (document.readyState === 'complete') setTimeout(startVid, 900);
+      else window.addEventListener('load', function () { setTimeout(startVid, 900); }, { once: true });
+    }
 
     var pct = 0, loaded = false, ready = false;
     var tick = setInterval(function () {
@@ -218,6 +271,23 @@
   function initHero() {
     var hero = $('.hero');
     if (!hero) return;
+    // Rotating-slide images marked data-defer are only fetched once the page is
+    // usable, so slide 2-4 never compete with the first slide or the fonts.
+    // The hero still rotates normally; slides 2-4 are simply one frame behind.
+    var deferred = $$('.hero-slide img[data-defer]', hero);
+    if (deferred.length) {
+      var wake = function () {
+        deferred.forEach(function (img) {
+          img.removeAttribute('data-defer');
+          img.loading = 'eager';
+          // forcing a re-evaluation of srcset starts the download
+          var src = img.getAttribute('src');
+          if (src) { img.src = src; }
+        });
+      };
+      if (document.readyState === 'complete') setTimeout(wake, 400);
+      else window.addEventListener('load', function () { setTimeout(wake, 400); }, { once: true });
+    }
     var slides = $$('.hero-slide', hero);
     if (slides.length < 2) return;
     var interval = parseInt(hero.getAttribute('data-interval'), 10) || 6000;
@@ -391,8 +461,9 @@
     items.forEach(function (it) {
       it.setAttribute('tabindex', '0'); it.setAttribute('role', 'button');
       var open = function () {
-        var ph = $('.ph', it), c = $('figcaption', it);
-        var src = ph && ph.classList.contains('has-img') ? ph.style.backgroundImage : '';
+        var ph = $('.ph', it), c = $('figcaption', it), inner = ph && $('img', ph);
+        var src = inner ? 'url("' + (inner.currentSrc || inner.src) + '")'
+          : (ph && ph.classList.contains('has-img') ? ph.style.backgroundImage : '');
         fig.style.backgroundImage = src || 'linear-gradient(135deg,#17403b,#0e2a27)';
         cap.textContent = c ? c.textContent : '';
         lbEl.classList.add('open');
@@ -472,8 +543,27 @@
         location.href = 'sms:+' + CONFIG.phoneIntl + (ios ? '&' : '?') + 'body=' + encodeURIComponent(msg);
       }
     }
+    // "contact_form_start": fired once, when someone actually engages.
+    var engaged = false;
+    form.addEventListener('input', function () {
+      if (engaged) return;
+      engaged = true;
+      track('contact_form_start', { page_path: location.pathname });
+    }, { passive: true });
+
     $$('[data-channel]', form).forEach(function (b) {
-      b.addEventListener('click', function (e) { e.preventDefault(); send(b.getAttribute('data-channel')); });
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var before = lastSend;
+        send(b.getAttribute('data-channel'));
+        if (lastSend !== before || b.getAttribute('data-channel') === 'call') {
+          track('booking_enquiry', {
+            method: b.getAttribute('data-channel'),
+            treatment: select ? select.value : '',
+            page_path: location.pathname
+          });
+        }
+      });
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); send('whatsapp'); }); // Enter key = WhatsApp
     $$('input', form).forEach(function (i) { i.addEventListener('input', function () { var w = i.closest('.field'); if (w) w.classList.remove('invalid'); }); });
@@ -496,8 +586,28 @@
     $$('[data-wa]').forEach(function (a) {
       a.href = waLink(a.getAttribute('data-wa') || ''); a.target = '_blank'; a.rel = 'noopener noreferrer';
     });
-    $$('[data-tel]').forEach(function (a) { a.href = 'tel:+' + CONFIG.phoneIntl; });
+    $$('[data-tel]').forEach(function (a) {
+      a.href = 'tel:+' + CONFIG.phoneIntl;
+      if (!a.getAttribute('aria-label')) a.setAttribute('aria-label', 'Call Paradise Point Massage Spa on ' + CONFIG.phoneDisplay);
+    });
     $$('[data-map]').forEach(function (a) { a.href = CONFIG.mapsLink; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+
+    // One delegated listener covers header, footer, CTA bands and cards.
+    if (!document.body.dataset.ppTrack) {
+      document.body.dataset.ppTrack = '1';
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href], button[data-channel]');
+        if (!a) return;
+        var channel = a.hasAttribute('data-channel') ? a.getAttribute('data-channel') : contactMethodFor(a);
+        if (!channel) return;
+        var eventName = channel === 'phone' ? 'book_call' : channel === 'sms' ? 'book_sms'
+          : channel === 'whatsapp' ? 'book_whatsapp' : channel === 'maps' ? 'get_directions' : 'contact_email';
+        track(eventName, {
+          link_location: (a.closest('footer') ? 'footer' : a.closest('.site-header') ? 'header' : 'page'),
+          page_path: location.pathname
+        });
+      }, { passive: true });
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -598,9 +708,18 @@
     };
     document.addEventListener('pointerover', warm, { passive: true });
     document.addEventListener('touchstart', warm, { passive: true });
-    setTimeout(function () {
-      $$('.main-nav a').forEach(function (a) { var u = internalUrl(a); if (u) fetchPage(u).catch(function () {}); });
-    }, 1500);
+    // Warm the other pages for instant navigation, but never at the cost of the
+    // current page's images: wait until the page is idle, and skip it entirely
+    // on slow connections or when the visitor has asked to save data.
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var slow = conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
+    if (!slow) {
+      var warmPages = function () {
+        $$('.main-nav a').forEach(function (a) { var u = internalUrl(a); if (u) fetchPage(u).catch(function () {}); });
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(warmPages, { timeout: 4000 });
+      else setTimeout(warmPages, 3000);
+    }
   }
 
   /* ------------------------------------------------------------------
