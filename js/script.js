@@ -994,7 +994,7 @@
           }
           if (status) {
             if (!result.data) {
-              status.textContent = 'The developer login service did not return a valid response. PHP must be enabled on the hosting account; Vercel static hosting cannot run this PHP dashboard.';
+              status.textContent = 'The developer login service returned an unexpected response. Please try again.';
             } else if (result.response.status === 401) {
               status.textContent = 'Password not accepted. Please check it and try again.';
             } else {
@@ -1004,7 +1004,7 @@
           }
         }).catch(function () {
           if (status) {
-            status.textContent = 'Could not reach the developer login service. Check the internet connection and PHP hosting.';
+            status.textContent = 'Could not reach the developer login service. Check your internet connection and try again.';
             status.classList.add('error');
           }
         }).finally(function () { authPending = false; });
