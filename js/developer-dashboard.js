@@ -88,7 +88,7 @@
    $('whatsapp').textContent=number(s.whatsapp);$('phone').textContent=number(s.phone);$('booking').textContent=number(s.booking_links);
    renderDaily(s.daily);renderBars('pages',s.pages);renderBars('clicks',s.clicks);renderRecent(s.recent||[]);
    status('Updated '+new Intl.DateTimeFormat('en-KE',{timeZone:'Africa/Nairobi',dateStyle:'medium',timeStyle:'short'}).format(new Date())+' · Rolling 30 days');
-  }catch(error){status('Could not load analytics. Check PHP and the private storage folder permissions.','error');}
+  }catch(error){status('Could not load analytics. Check the Vercel analytics service and database connection.','error');}
  }
  $('reset').addEventListener('click',async function(){
   const button=this;
