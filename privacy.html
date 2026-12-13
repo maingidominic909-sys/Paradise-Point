@@ -297,8 +297,10 @@
               Analytics 4 and first-party site analytics to understand visits and which pages, contact links
               and buttons are used. First-party events use random visitor and session IDs with page paths
               and short link labels. They do not include booking names, visitors' phone numbers, message
-              contents or raw IP addresses. Google Analytics is configured with IP anonymisation. If you
-              choose "Essential only", analytics is not loaded and first-party events are not recorded.</li>
+              contents or raw IP addresses. A one-way IP digest is temporarily used to limit repeated
+              dashboard login attempts and is not used as a visitor identifier. Google Analytics is
+              configured with IP anonymisation. If you choose "Essential only", analytics is not loaded
+              and first-party events are not recorded.</li>
           </ul>
           <p>You can clear this data in your browser settings at any time. To change your cookie choice,
             clear this site's data and reload the page.</p>
