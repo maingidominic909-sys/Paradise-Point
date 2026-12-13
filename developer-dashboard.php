@@ -20,55 +20,296 @@ header('Referrer-Policy: no-referrer');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#0b1512">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="referrer" content="no-referrer">
 <title>Developer Analytics | Paradise Point</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1512;--surface:#111f1a;--surface2:#162720;--surface3:#1b3027;--line:rgba(220,194,133,.13);--gold:#d9bd7b;--gold2:#a8894d;--text:#f3f1e9;--muted:#94a69c;--green:#8fc3a3;--red:#e2a09a;--shadow:0 18px 55px rgba(0,0,0,.18}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% -15%,rgba(100,128,91,.16),transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-button{font:inherit}.shell{max-width:1440px;margin:auto;padding:30px clamp(16px,3.4vw,52px) 52px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:25px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:13px;min-width:0}.mark{width:44px;height:44px;border:1px solid rgba(217,189,123,.38);border-radius:15px;display:grid;place-items:center;color:var(--gold);font:24px Georgia,serif;background:linear-gradient(145deg,#243a2d,#101e18);box-shadow:inset 0 1px rgba(255,255,255,.06)}
-.brand strong{display:block;font:20px Georgia,serif;letter-spacing:.01em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.19em;text-transform:uppercase;margin-top:3px}
-.top-actions{display:flex;align-items:center;gap:9px}.btn{border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--surface2);color:var(--text);cursor:pointer;transition:.2s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:650}.btn:hover{border-color:rgba(217,189,123,.5);transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:wait;transform:none}.btn-reset{color:#f0b5ae;border-color:rgba(226,160,154,.25);background:rgba(100,39,35,.17)}.btn-reset:hover{border-color:rgba(226,160,154,.65);background:rgba(100,39,35,.3)}.btn-lock{background:transparent}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:36px 0 22px}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:750}.intro h1{font:400 clamp(31px,4vw,48px)/1.06 Georgia,serif;margin:9px 0 8px;letter-spacing:-.025em}.intro p{color:var(--muted);margin:0;font-size:13px}.live{display:flex;align-items:center;gap:8px;color:var(--green);font-size:11px;white-space:nowrap;padding:9px 12px;border:1px solid rgba(143,195,163,.18);border-radius:999px;background:rgba(53,102,74,.12)}.live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(143,195,163,.1)}
-.status{min-height:20px;color:var(--muted);font-size:11px;margin:0 0 14px}.status.error{color:var(--red)}.status.success{color:var(--green)}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.metric{position:relative;overflow:hidden;min-height:142px;padding:20px 21px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(25,45,35,.95),rgba(16,31,24,.98));box-shadow:var(--shadow)}.metric:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-48px;top:-56px;border:1px solid rgba(217,189,123,.11);box-shadow:0 0 0 14px rgba(217,189,123,.025),0 0 0 29px rgba(217,189,123,.018)}.metric-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.metric-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:var(--gold);background:rgba(217,189,123,.1);font-size:15px}.metric-value{font-size:clamp(32px,3.4vw,43px);line-height:1;font-weight:650;letter-spacing:-.055em;margin-top:18px;font-variant-numeric:tabular-nums}.metric-note{color:var(--muted);font-size:10px;margin-top:8px}
-.content{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:14px;margin-top:14px}.panel{min-width:0;padding:21px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(19,36,28,.97),rgba(14,27,21,.98));box-shadow:var(--shadow)}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.panel h2{font:400 22px Georgia,serif;margin:0}.panel-sub{color:var(--muted);font-size:11px;margin:5px 0 0}.range{font-size:10px;color:var(--gold);border:1px solid var(--line);padding:6px 9px;border-radius:999px;white-space:nowrap}
-.chart{height:190px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:8px;align-items:end;padding:5px 0 0}.day{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:8px;min-width:0}.day-bars{height:155px;width:100%;display:flex;align-items:end;justify-content:center;gap:3px;border-bottom:1px solid var(--line)}.day-bars i{display:block;width:min(13px,42%);min-height:2px;border-radius:5px 5px 1px 1px;background:linear-gradient(180deg,#ddc78f,#8f7541)}.day-bars i.clicks{background:linear-gradient(180deg,#86b69a,#477b60)}.day label{font-size:9px;color:var(--muted);white-space:nowrap}.legend{display:flex;gap:15px;margin-top:13px;color:var(--muted);font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:2px;background:var(--gold)}.legend .lg-click{background:#75a88a}
-.rows{display:grid;gap:14px}.barrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;font-size:11px;align-items:center}.barrow .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dfe5dd}.barrow strong{font-variant-numeric:tabular-nums;color:var(--gold);font-size:11px}.bar{grid-column:1/-1;height:5px;background:#09140f;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8f7541,#ddc78f)}
-.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.empty{color:var(--muted);font-size:12px;padding:12px 0}.table-wrap{overflow:auto;margin:0 -3px}table{width:100%;border-collapse:collapse;min-width:610px;font-size:11px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}td{color:#dce5df}td:first-child{white-space:nowrap;color:#bdc9c0}.pill{display:inline-block;border:1px solid rgba(217,189,123,.2);border-radius:999px;padding:3px 8px;color:var(--gold);font-size:9px;white-space:nowrap}
-.foot{display:flex;justify-content:space-between;gap:18px;margin-top:19px;color:#71847a;font-size:10px}.foot strong{color:#a6b3aa;font-weight:600}
-@media(min-width:1100px){.metrics{grid-template-columns:repeat(6,minmax(0,1fr))}.metric{padding:17px 16px;min-height:132px}.metric-value{font-size:35px}.content{grid-template-columns:minmax(0,1.35fr) minmax(330px,.65fr)}}
-@media(max-width:820px){.shell{padding:20px 18px 36px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.content,.lower{grid-template-columns:1fr}.intro{padding-top:28px}.metric{min-height:130px}.chart{gap:5px}}
-@media(max-width:520px){.shell{padding:13px 12px 28px}.topbar{padding-bottom:16px}.mark{width:39px;height:39px;border-radius:13px}.brand{gap:9px}.brand strong{font-size:17px}.brand small{font-size:8px;letter-spacing:.14em}.top-actions{gap:6px}.btn{padding:9px 10px;font-size:10px;border-radius:10px}.intro{align-items:flex-start;padding:26px 0 17px;flex-direction:column;gap:13px}.intro h1{font-size:34px}.metrics{gap:8px}.metric{padding:14px 13px;min-height:119px;border-radius:14px}.metric-head{font-size:9px;letter-spacing:.08em}.metric-icon{width:26px;height:26px;border-radius:8px}.metric-value{font-size:31px;margin-top:14px}.metric-note{font-size:9px}.panel{padding:16px 14px;border-radius:14px}.panel h2{font-size:20px}.chart{height:168px;gap:3px}.day-bars{height:133px;gap:2px}.day label{font-size:8px}.panel-head{margin-bottom:14px}.foot{flex-direction:column;gap:5px}}
-@media(max-width:350px){.brand small{display:none}.btn{padding:8px}.metric-value{font-size:28px}.chart{gap:1px}}
-</style>
+<link rel="icon" href="/assets/favicon/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/css/developer-dashboard.css">
 </head>
 <body>
-<main class="shell">
-<header class="topbar">
- <div class="brand"><div class="mark" aria-hidden="true">P</div><div><strong>Paradise Point</strong><small>Private developer analytics</small></div></div>
- <div class="top-actions"><button class="btn btn-reset" id="reset" type="button" title="Immediately clear all stored analytics">↻ <span>Reset data</span></button><button class="btn btn-lock" id="logout" type="button">Lock dashboard ↗</button></div>
-</header>
-<section class="intro"><div><div class="eyebrow">Your website at a glance</div><h1>Visitor insights</h1><p>Understand your visitors, what they explore, and how they contact you.</p></div><div class="live"><i></i><span>Private dashboard</span></div></section>
-<p class="status" id="status" role="status" aria-live="polite">Loading your website activity…</p>
-<section class="metrics" aria-label="Key website metrics">
- <article class="metric"><div class="metric-head"><span>Unique visitors</span><span class="metric-icon">◉</span></div><div class="metric-value" id="visitors">—</div><div class="metric-note">Browsers that accepted analytics</div></article>
- <article class="metric"><div class="metric-head"><span>Visits / sessions</span><span class="metric-icon">⌁</span></div><div class="metric-value" id="sessions">—</div><div class="metric-note">Separate browsing sessions</div></article>
- <article class="metric"><div class="metric-head"><span>Page views</span><span class="metric-icon">▤</span></div><div class="metric-value" id="pageviews">—</div><div class="metric-note">Pages opened on your website</div></article>
- <article class="metric"><div class="metric-head"><span>WhatsApp actions</span><span class="metric-icon">↗</span></div><div class="metric-value" id="whatsapp">—</div><div class="metric-note">WhatsApp clicks and booking handoffs</div></article>
- <article class="metric"><div class="metric-head"><span>Phone actions</span><span class="metric-icon">⌕</span></div><div class="metric-value" id="phone">—</div><div class="metric-note">Phone links and call requests</div></article>
- <article class="metric"><div class="metric-head"><span>Booking clicks</span><span class="metric-icon">▣</span></div><div class="metric-value" id="booking">—</div><div class="metric-note">Links leading to the booking page</div></article>
-</section>
-<section class="content">
- <article class="panel"><div class="panel-head"><div><h2>Traffic overview</h2><p class="panel-sub">Daily page views and clicks · last 14 days</p></div><span class="range">14 DAYS</span></div><div class="chart" id="daily"><div class="empty">No activity yet.</div></div><div class="legend"><span><i></i> Page views</span><span><i class="lg-click"></i> Clicks</span></div></article>
- <article class="panel"><div class="panel-head"><div><h2>Top pages</h2><p class="panel-sub">Pages visitors open most often</p></div><span class="range">TOP 10</span></div><div class="rows" id="pages"><p class="empty">No data yet.</p></div></article>
-</section>
-<section class="lower">
- <article class="panel"><div class="panel-head"><div><h2>Most clicked</h2><p class="panel-sub">Links and buttons visitors interact with</p></div></div><div class="rows" id="clicks"><p class="empty">No activity yet.</p></div></article>
- <article class="panel"><div class="panel-head"><div><h2>Recent activity</h2><p class="panel-sub">Latest page visits and contact actions</p></div></div><div class="table-wrap"><table><thead><tr><th>Time (EAT)</th><th>Action</th><th>Page</th><th>Link / button</th><th>Source</th></tr></thead><tbody id="recent"><tr><td colspan="5" class="empty">No activity yet.</td></tr></tbody></table></div></article>
-</section>
-<footer class="foot"><span><strong>Privacy-first tracking.</strong> Activity is recorded only after a visitor accepts analytics cookies.</span><span>Totals cover the last 30 days · All times East Africa Time</span></footer>
-</main>
+<div class="scrim" id="scrim" hidden></div>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+    <a class="brand" href="/" aria-label="Paradise Point home">
+      <img src="/assets/logo/logo.png" alt="" width="46" height="46">
+      <span class="brand-text">
+        <strong>Paradise Point</strong>
+        <small>Developer studio</small>
+      </span>
+    </a>
+
+    <nav class="nav-group">
+      <div class="nav-label">Analytics</div>
+      <nav class="nav" aria-label="Sections">
+        <a class="active" href="#overview" aria-current="page">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="#traffic">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>
+          Traffic &amp; trends
+        </a>
+        <a href="#pages-section">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10M4 12h16M4 19h7"/></svg>
+          Popular pages
+        </a>
+        <a href="#contact-section">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 013 11.5 8.4 8.4 0 0111.6 3 8.4 8.4 0 0121 11.5z"/></svg>
+          Contact activity
+        </a>
+        <a href="#activity">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          Recent activity
+        </a>
+      </nav>
+    </nav>
+
+    <nav class="nav-group">
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Workspace">
+        <a href="https://paradisepoint.co.ke/" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg>
+          View live website
+        </a>
+        <button class="nav-lock" type="button" id="logout">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          Lock dashboard
+        </button>
+      </nav>
+    </nav>
+
+    <div class="side-footer">
+      <div class="site-card">
+        <span>Public website</span>
+        <strong>paradisepoint.co.ke</strong>
+        <a href="https://paradisepoint.co.ke/" target="_blank" rel="noopener">Open site ↗</a>
+      </div>
+      <div class="session-pill"><span class="dot" aria-hidden="true"></span> Private session · auto-locks</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="greeting">
+          <h1>Website analytics</h1>
+          <p id="today-line">Loading report period…</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="refresh" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3.2-6.9"/><path d="M21 3v5h-5"/></svg>
+          <span class="lbl">Refresh</span>
+        </button>
+        <button class="btn btn-danger" id="reset" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>
+          <span class="lbl">Reset data</span>
+        </button>
+        <button class="btn btn-primary" id="lock" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          <span class="lbl">Lock</span>
+        </button>
+      </div>
+    </header>
+
+    <p class="status" id="status" role="status" aria-live="polite">Loading your website activity…</p>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <div class="section-head">
+        <div>
+          <h2 id="overview-h">Key numbers</h2>
+          <p>Rolling 30-day totals from first-party analytics</p>
+        </div>
+        <span class="range-chip">Last 30 days</span>
+      </div>
+
+      <div class="metrics">
+        <article class="metric reveal">
+          <div class="metric-top">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0115 0"/></svg></span>
+            <span class="metric-label">Unique visitors</span>
+          </div>
+          <div class="metric-value" id="visitors">—</div>
+          <div class="metric-note">Browsers that accepted analytics</div>
+        </article>
+
+        <article class="metric reveal">
+          <div class="metric-top">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+            <span class="metric-label">Sessions</span>
+          </div>
+          <div class="metric-value" id="sessions">—</div>
+          <div class="metric-note">Separate browsing sessions</div>
+        </article>
+
+        <article class="metric reveal">
+          <div class="metric-top">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+            <span class="metric-label">Page views</span>
+          </div>
+          <div class="metric-value" id="pageviews">—</div>
+          <div class="metric-note">Pages opened on the website</div>
+          <div class="metric-spark" data-spark="pageviews"></div>
+        </article>
+
+        <article class="metric reveal">
+          <div class="metric-top">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 9 9 0 01-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 013 11.5 8.4 8.4 0 0111.6 3 8.4 8.4 0 0121 11.5z"/></svg></span>
+            <span class="metric-label">WhatsApp</span>
+          </div>
+          <div class="metric-value" id="whatsapp">—</div>
+          <div class="metric-note">WhatsApp taps and handoffs</div>
+          <div class="metric-spark" data-spark="whatsapp"></div>
+        </article>
+
+        <article class="metric reveal">
+          <div class="metric-top">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5c0 8 6 14 14 14l2-3.5-4-2-2 2a12 12 0 01-6.5-6.5l2-2-2-4z"/></svg></span>
+            <span class="metric-label">Phone</span>
+          </div>
+          <div class="metric-value" id="phone">—</div>
+          <div class="metric-note">Call links and call requests</div>
+        </article>
+
+        <article class="metric reveal">
+          <div class="metric-top">
+            <span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+            <span class="metric-label">Booking clicks</span>
+          </div>
+          <div class="metric-value" id="booking">—</div>
+          <div class="metric-note">Links leading to the booking page</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="traffic" aria-labelledby="traffic-h">
+      <div class="section-head">
+        <div>
+          <h2 id="traffic-h">Traffic over time</h2>
+          <p>Daily page views and clicks · last 14 days</p>
+        </div>
+        <span class="range-chip">14 days</span>
+      </div>
+
+      <div class="row-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Daily traffic</h3>
+              <p>Hover a day to see its exact figures</p>
+            </div>
+            <div class="panel-tools">
+              <div class="seg" data-series role="group" aria-label="Chart series">
+                <button type="button" data-key="both" aria-pressed="true">Both</button>
+                <button type="button" data-key="views" aria-pressed="false">Views</button>
+                <button type="button" data-key="clicks" aria-pressed="false">Clicks</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-box" id="daily-chart">
+            <div class="skeleton sk-block"></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Page-view spread</h3>
+              <p>Share of views by page</p>
+            </div>
+          </div>
+          <div id="dist-chart">
+            <div class="skeleton sk-block" style="height:132px"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pages-section" aria-labelledby="pages-h">
+      <div class="section-head">
+        <div>
+          <h2 id="pages-h">Popular pages</h2>
+          <p>Where visitors spend their attention</p>
+        </div>
+        <span class="range-chip">Top 10</span>
+      </div>
+      <div class="panel">
+        <div id="pages" class="rows">
+          <div class="skeleton" style="height:150px;border-radius:10px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-section" aria-labelledby="contact-h">
+      <div class="section-head">
+        <div>
+          <h2 id="contact-h">How visitors get in touch</h2>
+          <p>Taps recorded on contact and booking actions</p>
+        </div>
+      </div>
+      <div class="row-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Contact method comparison</h3>
+              <p>Which route visitors choose most</p>
+            </div>
+          </div>
+          <div id="contact-chart">
+            <div class="skeleton" style="height:128px;border-radius:10px"></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Most pressed elements</h3>
+              <p>Links and buttons visitors tap</p>
+            </div>
+          </div>
+          <div id="clicks" class="rows">
+            <div class="skeleton" style="height:128px;border-radius:10px"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="activity" aria-labelledby="activity-h">
+      <div class="section-head">
+        <div>
+          <h2 id="activity-h">Recent activity</h2>
+          <p>Latest 25 events · all times East Africa Time</p>
+        </div>
+        <span class="range-chip">Live feed</span>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="log">
+            <thead>
+              <tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Page</th><th scope="col">Detail</th><th scope="col">Device</th></tr>
+            </thead>
+            <tbody id="recent">
+              <tr><td colspan="5" class="empty">Loading activity…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="activity-cards" id="recent-cards"></div>
+      </div>
+    </section>
+
+    <footer class="dash-footer">
+      <span><strong>Privacy-first.</strong> Activity is recorded only after a visitor accepts analytics cookies.</span>
+      <span>Totals cover the last 30 days · East Africa Time</span>
+    </footer>
+
+  </main>
+</div>
 <script src="/js/developer-dashboard.js" defer></script>
-</body></html>
+</body>
+</html>
+
