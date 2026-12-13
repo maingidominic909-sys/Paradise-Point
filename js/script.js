@@ -915,29 +915,10 @@
     var form = $('#bookingForm');
     if (!form) return;
     var nameField = $('#clientName');
-    if (nameField && !nameField.dataset.ppDevAuth) {
-      nameField.dataset.ppDevAuth = '1';
-      var authPending = false;
-      nameField.addEventListener('input', function () {
-        // Candidate length only: the actual password is never shipped in public JS.
-        if (nameField.value.length !== 9 || authPending) return;
-        authPending = true;
-        fetch('/developer-analytics.php?action=login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({ password: nameField.value })
-        }).then(function (response) {
-          if (!response.ok) return null;
-          return response.json();
-        }).then(function (result) {
-          if (result && result.ok && result.redirect) {
-            nameField.value = '';
-            location.assign(result.redirect);
-          }
-        }).catch(function () {}).finally(function () { authPending = false; });
-      });
-    }
+    // Developer authentication is deliberately performed only after an
+    // explicit booking-action click. The old length-based input listener
+    // fired while typing, gave no feedback, and could race the button click.
+    var authPending = false;
     var started = Date.now(), lastSend = 0;
     var select = $('#serviceSelect');
 
@@ -987,18 +968,46 @@
       // Developer sign-in: type the private password in Full name and leave Phone blank.
       // Verification stays server-side; the password is never stored in browser storage.
       if (nameInput && nameInput.value.trim() && phoneInput && !phoneInput.value.trim()) {
-        fetch('developer-analytics.php?action=login', {
-          method: 'POST', credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
+        if (authPending) {
+          if (status) status.textContent = 'Checking developer password…';
+          return;
+        }
+        authPending = true;
+        if (status) status.textContent = 'Checking developer password…';
+        fetch('/developer-analytics.php?action=login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ password: nameInput.value })
-        }).then(function (r) {
-          return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+        }).then(function (response) {
+          return response.text().then(function (text) {
+            var data;
+            try { data = JSON.parse(text); } catch (e) { data = null; }
+            return { response: response, data: data };
+          });
         }).then(function (result) {
-          if (result.ok && result.data.redirect) location.href = result.data.redirect;
-          else if (status) status.textContent = result.data.message || 'Sign-in was not accepted. Please check and try again.';
+          if (result.response.ok && result.data && result.data.ok && result.data.redirect) {
+            nameInput.value = '';
+            location.assign(result.data.redirect);
+            return;
+          }
+          if (status) {
+            if (!result.data) {
+              status.textContent = 'The developer login service did not return a valid response. PHP must be enabled on the hosting account; Vercel static hosting cannot run this PHP dashboard.';
+            } else if (result.response.status === 401) {
+              status.textContent = 'Password not accepted. Please check it and try again.';
+            } else {
+              status.textContent = result.data.message || 'Developer sign-in failed. Please try again.';
+            }
+            status.classList.add('error');
+          }
         }).catch(function () {
-          if (status) status.textContent = 'Developer sign-in is unavailable on this hosting platform.';
-        });
+          if (status) {
+            status.textContent = 'Could not reach the developer login service. Check the internet connection and PHP hosting.';
+            status.classList.add('error');
+          }
+        }).finally(function () { authPending = false; });
         return;
       }
       // spam checks: hidden field must be empty, and people need a few seconds to fill a form
