@@ -28,7 +28,7 @@ jobs:
       - name: Generate SEO report and current sitemaps
         env:
           SEO_REPORT_PATH: seo-health-report.json
-        run: node scripts/seo-engine.js --write-sitemaps
+        run: node scripts/seo-engine.js --write-sitemaps --strict
       - name: Commit refreshed sitemaps when changed
         run: |
           if ! git diff --quiet -- sitemap.xml sitemap.txt; then
@@ -50,19 +50,16 @@ jobs:
           key = "3bf7bfe5e6ce8a89fd1b9969efb33d95"
           key_url = f"{base}/{key}.txt"
           verified = False
-          for attempt in range(30):
-              try:
-                  with urllib.request.urlopen(key_url, timeout=20) as response:
-                      body = response.read().decode("utf-8").strip()
-                      if response.status == 200 and body == key:
-                          verified = True
-                          print(f"Verified IndexNow key file: {key_url}")
-                          break
-              except Exception as exc:
-                  print(f"Key check {attempt + 1}/30: {exc}")
-              time.sleep(60)
+          try:
+              with urllib.request.urlopen(key_url, timeout=15) as response:
+                  body = response.read().decode("utf-8").strip()
+                  verified = response.status == 200 and body == key
+          except Exception as exc:
+              print(f"IndexNow key is not live on Truehost yet: {exc}")
           if not verified:
-              raise SystemExit("Truehost IndexNow key file is not publicly available with the expected content.")
+              print("::warning::IndexNow notification skipped. Upload the key file to Truehost public_html, then manually run this workflow to notify participating search engines.")
+              raise SystemExit(0)
+          print(f"Verified IndexNow key file: {key_url}")
           with open("sitemap.txt", encoding="utf-8") as f:
               urls = sorted({line.strip() for line in f if line.strip().startswith(base + "/")})
           if not urls:

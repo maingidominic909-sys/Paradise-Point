@@ -247,6 +247,7 @@
       sendDeveloperEvent('button_click', { label: button.getAttribute('aria-label') || button.textContent || 'Button' });
     }, true);
   }
+
   function contactMethodFor(a) {
     if (!a) return '';
     if (a.hasAttribute('data-wa') || /wa\.me|whatsapp\.com/.test(a.href)) return 'whatsapp';

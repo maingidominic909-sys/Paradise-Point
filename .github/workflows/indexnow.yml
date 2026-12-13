@@ -69,29 +69,19 @@ jobs:
               print("No changed HTML URLs to notify; skipping.")
               raise SystemExit(0)
 
-          import time
           key_url = f"{base}/{key}.txt"
           key_verified = False
-          last_error = "key file not reachable yet"
-          for attempt in range(30):
-              try:
-                  with urllib.request.urlopen(key_url, timeout=20) as key_response:
-                      published_key = key_response.read().decode("utf-8").strip()
-                      if key_response.status == 200 and published_key == key:
-                          key_verified = True
-                          print(f"Verified live Truehost key file: {key_url}")
-                          break
-                      last_error = f"HTTP {key_response.status}; file content did not match"
-              except Exception as error:
-                  last_error = str(error)
-              print(f"Waiting for Truehost upload of the IndexNow key file (check {attempt + 1}/30): {last_error}")
-              time.sleep(60)
+          try:
+              with urllib.request.urlopen(key_url, timeout=15) as key_response:
+                  published_key = key_response.read().decode("utf-8").strip()
+                  key_verified = key_response.status == 200 and published_key == key
+          except Exception as error:
+              print(f"IndexNow key file is not live on Truehost yet: {error}")
 
           if not key_verified:
-              raise SystemExit(
-                  f"IndexNow key file was not verified at {key_url}. "
-                  "Upload the key file to the Truehost public_html root, then rerun this workflow."
-              )
+              print("::warning::IndexNow notification skipped. Upload the key file to Truehost public_html, then manually run this workflow to notify participating search engines.")
+              raise SystemExit(0)
+          print(f"Verified live Truehost key file: {key_url}")
 
           payload = json.dumps({
               "host": "paradisepoint.co.ke",
