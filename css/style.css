@@ -422,11 +422,13 @@ strong, b { font-weight: 600; }
 
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .brand { display: flex; align-items: center; flex: none; }
-/* The approved vector brand lockup is a wide emblem + script wordmark.
-   Keep its natural 3.33:1 ratio so the full name stays crisp and undistorted. */
-.brand img, .brand svg { display: block; height: 52px; width: auto; transition: height .45s var(--ease), opacity .3s; }
-.site-header.scrolled .brand img, .site-header.scrolled .brand svg { height: 44px; }
-@media (max-width: 420px) { .brand img, .brand svg { height: 40px; } }
+/* Original Paradise Point logo: larger and legible in the desktop and mobile header. */
+.brand img, .brand svg { display: block; height: 68px; width: auto; transition: height .45s var(--ease), opacity .3s; }
+.site-header.scrolled .brand img, .site-header.scrolled .brand svg { height: 58px; }
+@media (max-width: 420px) {
+  .brand img, .brand svg { height: 54px; }
+  .site-header.scrolled .brand img, .site-header.scrolled .brand svg { height: 48px; }
+}
 
 .main-nav { display: none; }
 .main-nav ul { display: flex; align-items: center; gap: .1rem; }
@@ -520,7 +522,7 @@ strong, b { font-weight: 600; }
     margin-bottom: 1.6rem; padding-bottom: 1.4rem;
     border-bottom: 1px solid rgba(247, 243, 234, .12);
   }
-  .nav-drawer-brand img { height: 40px; width: auto; }
+  .nav-drawer-brand img { height: 50px; width: auto; }
   .nav-drawer-note {
     margin-top: 1.6rem; font-size: .78rem; letter-spacing: .1em;
     text-transform: uppercase; color: rgba(217, 226, 221, .5);
