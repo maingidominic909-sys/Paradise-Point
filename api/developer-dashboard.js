@@ -2,7 +2,7 @@ const crypto = require("crypto");
 
 const SESSION_COOKIE = "pp_dev_session";
 const SESSION_TTL = 10 * 60;
-const HTML = String.raw\`<!doctype html>
+const HTML = String.raw`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -72,7 +72,7 @@ const HTML = String.raw\`<!doctype html>
 </main>
 </div>
 <script src="/js/developer-dashboard.js" defer></script>
-</body></html>\`;
+</body></html>`;
 
 function validSession(req) {
   const cookieHeader = req.headers.cookie || "";
