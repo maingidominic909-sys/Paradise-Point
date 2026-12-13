@@ -51,5 +51,15 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/developer-analytics.php",
+      "destination": "/api/developer-analytics"
+    },
+    {
+      "source": "/developer-dashboard.php",
+      "destination": "/api/developer-dashboard"
+    }
   ]
 }
