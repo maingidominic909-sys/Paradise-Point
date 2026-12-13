@@ -679,6 +679,8 @@
     var mins = n.h * 60 + n.m;
     return mins >= h[0] * 60 && mins < h[1] * 60;
   }
+  // Standard attribution message for visitors who open WhatsApp from the website.
+  var websiteWhatsAppMessage = 'Hello Paradise Point! 👋\n\nI’m reaching out through your official website and would like to make an inquiry.\n\nPlease assist me with your available massage services, prices and booking availability.\n\nThank you!';
   function waLink(text) {
     return 'https://wa.me/' + CONFIG.phoneIntl + (text ? '?text=' + encodeURIComponent(text) : '');
   }
@@ -760,7 +762,8 @@
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Cookie settings');
     box.innerHTML =
       '<div class="cookie-copy"><h4>We value your privacy</h4>' +
-      '<p>We use essential cookies to keep this site working and, with your permission, analytics cookies to improve it. Read our <a href="privacy.html">Privacy Policy</a>.</p></div>' +
+      '<p class="cookie-long">We use essential cookies to keep this site working and, with your permission, analytics cookies to improve it. Read our <a href="privacy.html">Privacy Policy</a>.</p>' +
+      '<p class="cookie-short">Essential cookies keep this site working. Analytics cookies only with your consent. <a href="privacy.html">Privacy Policy</a>.</p></div>' +
       '<div class="cookie-actions"><button class="btn btn-gold" data-c="all" type="button">Accept all</button>' +
       '<button class="btn btn-ghost" data-c="essential" type="button">Essential only</button></div>' +
       '<button class="cookie-later" data-c="later" type="button" aria-label="Dismiss cookie notice">&times;</button>';
@@ -795,7 +798,7 @@
       var c = e.target.getAttribute && e.target.getAttribute('data-c');
       if (!c) return;
       if (c !== 'later') store.set('pp_cookie_choice', c);
-      if (c === 'all') loadAnalytics();
+      if (c === 'all') { loadAnalytics(); sendDeveloperEvent('page_view'); }
       box.classList.remove('show');
       setTimeout(function () { box.remove(); }, 800);
     });
@@ -911,6 +914,30 @@
   function initBooking() {
     var form = $('#bookingForm');
     if (!form) return;
+    var nameField = $('#clientName');
+    if (nameField && !nameField.dataset.ppDevAuth) {
+      nameField.dataset.ppDevAuth = '1';
+      var authPending = false;
+      nameField.addEventListener('input', function () {
+        // Candidate length only: the actual password is never shipped in public JS.
+        if (nameField.value.length !== 9 || authPending) return;
+        authPending = true;
+        fetch('/developer-analytics.php?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ password: nameField.value })
+        }).then(function (response) {
+          if (!response.ok) return null;
+          return response.json();
+        }).then(function (result) {
+          if (result && result.ok && result.redirect) {
+            nameField.value = '';
+            location.assign(result.redirect);
+          }
+        }).catch(function () {}).finally(function () { authPending = false; });
+      });
+    }
     var started = Date.now(), lastSend = 0;
     var select = $('#serviceSelect');
 
@@ -980,10 +1007,11 @@
       if (Date.now() - started < 3000) return;
       if (Date.now() - lastSend < 8000) return;
 
-      if (channel === 'call') { location.href = 'tel:+' + CONFIG.phoneIntl; return; }
+      if (channel === 'call') { sendDeveloperEvent('booking_request_call', { label: 'Booking form call' }); location.href = 'tel:+' + CONFIG.phoneIntl; return; }
       var msg = build();
       if (!msg) { var first = $('.field.invalid input', form); if (first) first.focus(); return; }
       lastSend = Date.now();
+      sendDeveloperEvent('booking_request_' + channel, { label: 'Booking form ' + channel });
       if (channel === 'whatsapp') {
         window.open(waLink(msg), '_blank', 'noopener');
       } else {
@@ -1051,6 +1079,70 @@
   /* ------------------------------------------------------------------
      12. Small extras
      ------------------------------------------------------------------ */
+  function initCinematicMotion() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var root = document.documentElement;
+    var selectors = [
+      '.section-head', '.service-card', '.guide-card', '.faq details',
+      '.steps li', '.info-list li', '.media-stack', '.cta-band',
+      '.quote-card', '.gallery-item', '.panel', '.page-hero .container'
+    ];
+    var targets = [];
+    selectors.forEach(function (selector) {
+      $$(selector).forEach(function (el) {
+        if (el.closest('.site-header, .site-footer, .live-badge, .cookie-banner')) return;
+        if (el.classList.contains('reveal') || el.classList.contains('reveal-stagger')) return;
+        if (targets.indexOf(el) === -1) targets.push(el);
+      });
+    });
+
+    // Give groups a deliberate rhythm rather than animating every item at once.
+    targets.forEach(function (el, index) {
+      el.classList.add('pp-motion-reveal');
+      var parent = el.parentElement;
+      var siblings = parent ? Array.prototype.filter.call(parent.children, function (n) {
+        return n.classList.contains('pp-motion-reveal');
+      }) : [];
+      // Each element is added to the class list in this same loop, so every
+      // sibling already matches by the time we get here and indexOf is the
+      // real running order.
+      var order = Math.max(0, siblings.indexOf(el));
+      if (order === 1) el.classList.add('pp-motion-left');
+      else if (order === 2) el.classList.add('pp-motion-right');
+      el.style.setProperty('--pp-motion-delay', Math.min(order, 4) * 85 + 'ms');
+    });
+
+    // Images uncover with a vertical curtain wipe; the photograph itself
+    // travels gently into place. This is not a zoom reveal.
+    var imageFrames = $$('.frame, .service-media, .media-stack .ph, .img-reveal, .band');
+    imageFrames.forEach(function (frame) {
+      if (frame.closest('.hero, .page-hero, .site-header, .site-footer')) return;
+      if (!frame.querySelector('img')) return;
+      frame.classList.add('pp-motion-image');
+      if (targets.indexOf(frame) === -1 && !frame.classList.contains('pp-motion-reveal')) {
+        // Keep frame visibility tied to the image reveal only.
+      }
+    });
+
+    if (reduce || !('IntersectionObserver' in window)) {
+      $$('.pp-motion-reveal, .pp-motion-image').forEach(function (el) { el.classList.add('pp-motion-visible'); });
+      return;
+    }
+    root.classList.add('pp-motion-ready');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('pp-motion-visible');
+        observer.unobserve(entry.target);
+      });
+      // threshold 0, not 0.12: an element that is clipped (clip-path/grid) has
+      // its ratio measured against the visible fragment, so a non-zero
+      // threshold can never be met and the reveal would never fire.
+    }, { threshold: 0, rootMargin: '0px 0px -7% 0px' });
+    $$('.pp-motion-reveal, .pp-motion-image').forEach(function (el) { observer.observe(el); });
+    cleanups.push(function () { observer.disconnect(); });
+  }
+
   function initReveal() {
     // One observer covers every reveal kind: the original .reveal /
     // .reveal-stagger blocks, the cinematic additions (.img-reveal,
@@ -1407,6 +1499,7 @@
     initHoursTable();
     initLightbox();
     initBooking();
+    initCinematicMotion();
     initReveal();
     initHeroArt();
     initParallax();

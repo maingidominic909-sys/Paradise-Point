@@ -53,11 +53,12 @@
   <link rel="preload" as="image" href="assets/logo/logo.png" type="image/png">
   <!-- LCP image: preloaded (with the full srcset) so the hero paints
        without waiting for CSS to resolve the <picture> element. -->
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/hero/hero-contact-768.webp 768w, assets/images/hero/hero-contact-1200.webp 1200w, assets/images/hero/hero-contact-1600.webp 1600w"
+  
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/images/hero/hero-contact-768.avif 768w, assets/images/hero/hero-contact-1200.avif 1200w, assets/images/hero/hero-contact-1600.avif 1600w"
         imagesizes="100vw">
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/hero/hero-contact-port-600.webp 600w, assets/images/hero/hero-contact-port-900.webp 900w"
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/images/hero/hero-contact-port-600.avif 600w, assets/images/hero/hero-contact-port-900.avif 900w"
         imagesizes="100vw" media="(max-width: 900px) and (orientation: portrait)">
   <!-- Critical shell: keeps the first paint close to the final hero layout while
        the full stylesheet is in flight, so the headline never flashes in the UA
@@ -308,8 +309,10 @@
     <section class="page-hero">
       <div class="ph has-img" aria-hidden="true">
         <picture class="pp-pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/hero-contact-port-600.webp 600w, assets/images/hero/hero-contact-port-900.webp 900w" sizes="100vw">
-          <source type="image/webp" srcset="assets/images/hero/hero-contact-768.webp 768w, assets/images/hero/hero-contact-1200.webp 1200w, assets/images/hero/hero-contact-1600.webp 1600w" sizes="100vw">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/avif" srcset="assets/images/hero/hero-contact-port-600.avif 600w, assets/images/hero/hero-contact-port-900.avif 900w" sizes="100vw">
+<source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/hero-contact-port-600.webp 600w, assets/images/hero/hero-contact-port-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/images/hero/hero-contact-768.avif 768w, assets/images/hero/hero-contact-1200.avif 1200w, assets/images/hero/hero-contact-1600.avif 1600w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/hero/hero-contact-768.webp 768w, assets/images/hero/hero-contact-1200.webp 1200w, assets/images/hero/hero-contact-1600.webp 1600w" sizes="100vw">
           <img src="assets/images/hero/hero-contact.jpg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" style="--focal:55% 55%;--focal-m:60% 52%">
         </picture>
       </div>
@@ -461,7 +464,6 @@
                    into the iframe below and delete the map-placeholder block above.
               <iframe src="PASTE_EMBED_LINK_HERE" title="Map to Paradise Point Massage Spa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
               -->
-            </div>
             </div>
           </div>
 

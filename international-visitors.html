@@ -50,11 +50,11 @@
 
   <!-- ===== Fonts & CSS ===== -->
   <link rel="preload" as="image" href="assets/logo/logo.png" type="image/png">
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/hero/hero-visitors-768.webp 768w, assets/images/hero/hero-visitors-1200.webp 1200w, assets/images/hero/hero-visitors-1600.webp 1600w"
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/images/hero/hero-visitors-768.avif 768w, assets/images/hero/hero-visitors-1200.avif 1200w, assets/images/hero/hero-visitors-1600.avif 1600w"
         imagesizes="100vw">
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-        imagesrcset="assets/images/hero/hero-visitors-port-600.webp 600w, assets/images/hero/hero-visitors-port-900.webp 900w"
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/images/hero/hero-visitors-port-600.avif 600w, assets/images/hero/hero-visitors-port-900.avif 900w"
         imagesizes="100vw" media="(max-width: 900px) and (orientation: portrait)">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
@@ -251,8 +251,10 @@
     <section class="page-hero" aria-label="A massage spa in Nairobi for international visitors">
       <div class="ph has-img" aria-hidden="true">
         <picture class="pp-pic">
-          <source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/hero-visitors-port-600.webp 600w, assets/images/hero/hero-visitors-port-900.webp 900w" sizes="100vw">
-          <source type="image/webp" srcset="assets/images/hero/hero-visitors-768.webp 768w, assets/images/hero/hero-visitors-1200.webp 1200w, assets/images/hero/hero-visitors-1600.webp 1600w" sizes="100vw">
+          <source media="(max-width: 900px) and (orientation: portrait)" type="image/avif" srcset="assets/images/hero/hero-visitors-port-600.avif 600w, assets/images/hero/hero-visitors-port-900.avif 900w" sizes="100vw">
+<source media="(max-width: 900px) and (orientation: portrait)" type="image/webp" srcset="assets/images/hero/hero-visitors-port-600.webp 600w, assets/images/hero/hero-visitors-port-900.webp 900w" sizes="100vw">
+          <source type="image/avif" srcset="assets/images/hero/hero-visitors-768.avif 768w, assets/images/hero/hero-visitors-1200.avif 1200w, assets/images/hero/hero-visitors-1600.avif 1600w" sizes="100vw">
+<source type="image/webp" srcset="assets/images/hero/hero-visitors-768.webp 768w, assets/images/hero/hero-visitors-1200.webp 1200w, assets/images/hero/hero-visitors-1600.webp 1600w" sizes="100vw">
           <img src="assets/images/hero/hero-visitors.jpg" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async">
         </picture>
       </div>
@@ -333,8 +335,8 @@
             <tr><th scope="row"><a href="services.html#four-hands-massage">Four-Hands Massage</a></th><td>duration confirmed on booking</td><td class="num">KES 10,000</td><td class="num approx"><span class="fx-v"><b>USD</b> 78</span><span class="fx-v"><b>GBP</b> 61</span><span class="fx-v"><b>EUR</b> 71</span></td></tr>
             <tr><th scope="row"><a href="services.html#thai-massage">Thai Massage</a></th><td>duration confirmed on booking</td><td class="num">KES 5,000</td><td class="num approx"><span class="fx-v"><b>USD</b> 39</span><span class="fx-v"><b>GBP</b> 31</span><span class="fx-v"><b>EUR</b> 36</span></td></tr>
             <tr><th scope="row"><a href="services.html#spa-add-ons">Spa Add-Ons</a></th><td>duration confirmed on booking</td><td class="num">KES 5,000</td><td class="num approx"><span class="fx-v"><b>USD</b> 39</span><span class="fx-v"><b>GBP</b> 31</span><span class="fx-v"><b>EUR</b> 36</span></td></tr>
-            <tr><th scope="row"><a href="services.html#home-mobile-massage">Home / Mobile Massage</a></th><td>duration confirmed on booking</td><td class="num">KES 10,000</td><td class="num approx"><span class="fx-v"><b>USD</b> 78</span><span class="fx-v"><b>GBP</b> 61</span><span class="fx-v"><b>EUR</b> 71</span></td></tr>
-            <tr><th scope="row"><a href="services.html#the-paradise-point-signature">The Paradise Point Signature</a></th><td>120 min</td><td class="num">KES 8,500</td><td class="num approx"><span class="fx-v"><b>USD</b> 66</span><span class="fx-v"><b>GBP</b> 52</span><span class="fx-v"><b>EUR</b> 61</span></td></tr>
+            <tr><th scope="row"><a href="services.html#mobile-massage">Home / Mobile Massage</a></th><td>duration confirmed on booking</td><td class="num">KES 10,000</td><td class="num approx"><span class="fx-v"><b>USD</b> 78</span><span class="fx-v"><b>GBP</b> 61</span><span class="fx-v"><b>EUR</b> 71</span></td></tr>
+            <tr><th scope="row"><a href="services.html#signature-massage">The Paradise Point Signature</a></th><td>120 min</td><td class="num">KES 8,500</td><td class="num approx"><span class="fx-v"><b>USD</b> 66</span><span class="fx-v"><b>GBP</b> 52</span><span class="fx-v"><b>EUR</b> 61</span></td></tr>
         </tbody>
       </table>
       <p class="note-line left">Prices are in Kenya shillings and are the amount charged. The Approx. column is a conversion for orientation only, using mid-market rates checked on 12 December 2026; card and bank rates differ, so the shilling figure is the one that applies. Treatments not
@@ -418,6 +420,8 @@
       </div>
     </section>
 
+
+  </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
