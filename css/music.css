@@ -1,0 +1,217 @@
+/* =====================================================================
+   PARADISE POINT — AMBIENT MUSIC CONTROL
+   A single, discreet control pinned to the lower-left corner, clear of the
+   WhatsApp pill, the scroll-to-top button and the cookie banner.
+
+   Included on every page so the control never shifts position between
+   internal navigations.
+   ===================================================================== */
+
+.pp-music {
+  position: fixed;
+  left: clamp(.85rem, 2.4vw, 1.6rem);
+  bottom: clamp(.85rem, 2.4vw, 1.6rem);
+  z-index: 960;                       /* above the live badge (900) */
+  font-family: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+  /* nothing here may intercept a tap until the control is actually shown */
+  pointer-events: none;
+}
+
+.pp-music__button {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 185, 111, .42);
+  background: rgba(10, 28, 23, .82);
+  color: var(--gold-400, #d8b96f);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 22px rgba(8, 20, 16, .28);
+  transition: background-color .3s ease, border-color .3s ease,
+              transform .3s ease, box-shadow .3s ease;
+}
+.pp-music__button:hover {
+  background: rgba(10, 28, 23, .95);
+  border-color: var(--gold-400, #d8b96f);
+  transform: translateY(-1px);
+}
+.pp-music__button:active { transform: translateY(0) scale(.97); }
+.pp-music__button:focus-visible {
+  outline: 2px solid var(--gold-400, #d8b96f);
+  outline-offset: 3px;
+}
+
+.pp-music__button svg { width: 19px; height: 19px; display: block; }
+
+/* only the glyph for the current state is shown. `display:block` is needed
+   for the winner: the state rules are more specific, so they would otherwise
+   beat a plain `display:none` base and leave every glyph on screen. */
+.pp-music__ico { display: none !important; }
+.pp-music[data-state="paused"] .pp-music__ico--play,
+.pp-music[data-state="playing"] .pp-music__ico--pause,
+.pp-music[data-state="muted"] .pp-music__ico--muted { display: block !important; }
+
+/* a slow gold ring breathes while the track is actually audible */
+.pp-music__ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+.pp-music[data-state="playing"] .pp-music__ring {
+  border-color: rgba(216, 185, 111, .5);
+  animation: pp-music-breathe 4.5s ease-in-out infinite;
+}
+@keyframes pp-music-breathe {
+  0%, 100% { transform: scale(1);    opacity: .55; }
+  50%      { transform: scale(1.09); opacity: .12; }
+}
+
+/* ---------- volume slider, revealed on hover / focus / touch ---------- */
+.pp-music__volume {
+  pointer-events: auto;
+  position: absolute;
+  left: 0;
+  bottom: 56px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: rgba(10, 28, 23, .94);
+  border: 1px solid rgba(216, 185, 111, .3);
+  box-shadow: 0 10px 30px rgba(8, 20, 16, .3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity .28s ease, transform .28s ease, visibility .28s;
+  white-space: nowrap;
+}
+.pp-music.is-open .pp-music__volume,
+.pp-music:hover .pp-music__volume,
+.pp-music:focus-within .pp-music__volume {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.pp-music__volume input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 96px;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+.pp-music__volume input[type="range"]:focus-visible {
+  outline: 2px solid var(--gold-400, #d8b96f);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.pp-music__volume input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  /* the filled part tracks --pp-fill, set from JS on every change */
+  background:
+    linear-gradient(90deg,
+      var(--gold-400, #d8b96f) 0,
+      var(--gold-400, #d8b96f) var(--pp-fill, 8%),
+      rgba(216, 185, 111, .22) var(--pp-fill, 8%),
+      rgba(216, 185, 111, .22) 100%);
+}
+.pp-music__volume input[type="range"]::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(216, 185, 111, .22);
+}
+.pp-music__volume input[type="range"]::-moz-range-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gold-400, #d8b96f);
+}
+.pp-music__volume input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #f3e6c4;
+  border: 1px solid rgba(138, 106, 34, .5);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+.pp-music__volume input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgba(138, 106, 34, .5);
+  border-radius: 50%;
+  background: #f3e6c4;
+}
+
+.pp-music__mute {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gold-400, #d8b96f);
+  cursor: pointer;
+  opacity: .85;
+  transition: opacity .2s ease;
+}
+.pp-music__mute:hover { opacity: 1; }
+.pp-music__mute:focus-visible {
+  outline: 2px solid var(--gold-400, #d8b96f);
+  outline-offset: 2px;
+}
+.pp-music__mute svg { width: 15px; height: 15px; display: block; }
+
+/* screen-reader-only live label */
+.pp-music__sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 520px) {
+  .pp-music__button { width: 42px; height: 42px; }
+  .pp-music__button svg { width: 17px; height: 17px; }
+  .pp-music__volume { bottom: 50px; padding: 8px 11px; }
+  .pp-music__volume input[type="range"] { width: 82px; }
+  /* the cookie banner owns the bottom edge until it is dismissed */
+  body.cookie-open .pp-music { bottom: calc(clamp(.85rem, 2.4vw, 1.6rem) + 150px); }
+}
+
+/* keep out of the way when the visitor asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .pp-music__ring { animation: none !important; }
+  .pp-music__button,
+  .pp-music__volume { transition-duration: .001ms !important; }
+}
+
+/* the loader overlay sits above everything; no point drawing under it */
+body.is-loading .pp-music { opacity: 0; pointer-events: none; }
+
+@media print {
+  .pp-music { display: none !important; }
+}

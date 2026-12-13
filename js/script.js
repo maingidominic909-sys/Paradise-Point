@@ -44,6 +44,11 @@
 
   var closeMenu = function () {};
 
+  /* One entry point for the shared music controller (js/music.js). */
+  function musicStart() {
+    if (window.PPMusic && window.PPMusic.start) window.PPMusic.start();
+  }
+
   /* First-touch landing page, used only as an analytics parameter. Session
      storage only, and never sent unless the visitor has accepted analytics. */
   (function recordLanding() {
@@ -259,138 +264,22 @@
   }
 
   /* ------------------------------------------------------------------
-     4. Music: starts after the visitor enters, pauses off-tab, and
-     resumes at the exact same position while the tab remains open.
-     A newly opened tab starts the track from the beginning.
+     4. Music
+     The ambient track and its control are owned by js/music.js. Playback,
+     the fade, the 8% default, tab pause/resume and the no-notification
+     rules all live there, on every page, so a visitor never has two audio
+     elements and never loses the track mid-navigation.
+     This section only starts it when the visitor clicks "Enter".
      ------------------------------------------------------------------ */
-  var audio = null;
-  var musicFadeTimer = null;
-  var musicGestureArmed = false;
-  var musicHasStarted = false;
-
-  // Avoid publishing song details or media actions to supported phone controls.
-  function suppressMediaControls() {
-    try {
-      if (!('mediaSession' in navigator) || !navigator.mediaSession) return;
-      navigator.mediaSession.metadata = null;
-      navigator.mediaSession.playbackState = 'none';
-      ['play', 'pause', 'seekbackward', 'seekforward', 'previoustrack', 'nexttrack', 'stop'].forEach(function (action) {
-        try { navigator.mediaSession.setActionHandler(action, null); } catch (e) {}
-      });
-    } catch (e) {}
-  }
-  suppressMediaControls();
-
-  function fadeIn() {
-    if (!audio || document.hidden) return;
-    clearInterval(musicFadeTimer);
-    var from = audio.volume;
-    var startedAt = Date.now();
-    var duration = 1000;
-    musicFadeTimer = setInterval(function () {
-      if (!audio || document.hidden) {
-        clearInterval(musicFadeTimer);
-        return;
-      }
-      var progress = Math.min(1, (Date.now() - startedAt) / duration);
-      // Smooth ease-out rather than audible volume steps.
-      var eased = 1 - Math.pow(1 - progress, 3);
-      audio.volume = Math.min(CONFIG.musicVolume, from + (CONFIG.musicVolume - from) * eased);
-      if (progress >= 1) {
-        audio.volume = CONFIG.musicVolume;
-        clearInterval(musicFadeTimer);
-      }
-    }, 25);
-  }
-
-  function pauseMusic() {
-    suppressMediaControls();
-    clearInterval(musicFadeTimer);
-    if (!audio) return;
-    // Keep the exact position in this live tab's Audio object only.
-    audio.pause();
-  }
-
-  function playExistingMusic() {
-    if (!audio || document.hidden) return;
-    suppressMediaControls();
-    var p;
-    try { p = audio.play(); } catch (e) { waitForGesture(); return; }
-    if (p && p.then) {
-      p.then(fadeIn).catch(function () {
-        // Keep the existing audio object and playback position; retry on a tap.
-        waitForGesture();
-      });
-    } else {
-      fadeIn();
-    }
-  }
-
-  function resumeMusic() {
-    if (!audio || !musicHasStarted || document.hidden) return;
-    playExistingMusic();
-  }
-
-  function startMusic() {
-    suppressMediaControls();
-    if (!CONFIG.musicFile || musicHasStarted) return;
-    if (!audio) {
-      audio = new Audio(CONFIG.musicFile);
-      audio.loop = true;
-      audio.preload = 'auto';
-      audio.volume = 0;
-      audio.currentTime = 0;
-    }
-    musicHasStarted = true;
-    var p;
-    try { p = audio.play(); } catch (e) {
-      musicHasStarted = false;
-      waitForGesture();
-      return;
-    }
-    if (p && p.then) {
-      p.then(function () {
-        store.set('pp_music_on', '1', true);
-        fadeIn();
-      }).catch(function () {
-        musicHasStarted = false;
-        waitForGesture();
-      });
-    } else {
-      fadeIn();
-    }
-  }
-
-  function waitForGesture() {
-    if (musicGestureArmed) return;
-    musicGestureArmed = true;
-    var go = function () {
-      ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) {
-        document.removeEventListener(e, go, true);
-      });
-      musicGestureArmed = false;
-      if (musicHasStarted && audio) playExistingMusic();
-      else startMusic();
-    };
-    ['pointerdown', 'keydown', 'touchend', 'click'].forEach(function (e) {
-      document.addEventListener(e, go, true);
-    });
-  }
-
-  // Switching tabs/apps pauses; returning resumes this same audio at its position.
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) pauseMusic();
-    else resumeMusic();
-  });
-  window.addEventListener('pagehide', pauseMusic);
   /* ------------------------------------------------------------------
      5. Entrance loader (shown once per visit, on the first page)
      ------------------------------------------------------------------ */
   function initLoader() {
     var loader = $('#loader');
-    // Inner pages do not show the entrance overlay, but can still start the
-    // same quiet ambient track after the visitor's first deliberate interaction.
-    if (!loader) { waitForGesture(); return; }
+    // Inner pages do not show the entrance overlay. js/music.js is already
+    // running there: it starts on its own and falls back to the first gesture
+    // if the browser blocks autoplay.
+    if (!loader) return;
     // Skip the entrance screen whenever this is not the public production
     // site: inside an iframe (live previews, social in-app browsers), on
     // localhost / a sandbox preview host, on a file:// copy, and for anyone
@@ -410,7 +299,7 @@
       document.body.classList.remove('is-loading');
       document.documentElement.style.overflow = '';
       // Only the real domain gets the ambient track, and only behind the gate.
-      if (!previewHost) startMusic();
+      if (!previewHost) musicStart();
       return;
     }
     loader.classList.add('is-open');                      // opt-in overlay
@@ -480,7 +369,7 @@
       loader.classList.add('is-hidden');
       document.body.classList.remove('is-loading');
       document.documentElement.style.overflow = '';
-      startMusic();                               // this click allows the sound
+      musicStart();                               // this click allows the sound
       setTimeout(function () { loader.remove(); }, 1000);
     }
     btn.addEventListener('click', enter);

@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="x-default" href="https://paradisepoint.co.ke/couples-massage-nairobi.html">
   <meta name="geo.region" content="KE-30">
   <meta name="geo.placename" content="Nairobi">
-  <meta name="theme-color" content="#0a1c17">
+  <meta name="theme-color" content="#0e2a27">
 
   <!-- ===== Open Graph ===== -->
   <meta property="og:type" content="website">
@@ -40,9 +40,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <!-- ===== Favicons ===== -->
-  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon/icon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="assets/favicon/site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Paradise Point">
@@ -52,6 +56,8 @@
   <link rel="preload" as="image" href="assets/logo/logo.png" type="image/png">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/music.css">
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -389,6 +395,25 @@
     </div>
   </footer>
 
+  <!-- ===== Ambient music: one quiet control, no notifications ===== -->
+  <div class="pp-music" id="musicControl" data-state="paused">
+    <span class="pp-music__ring" aria-hidden="true"></span>
+    <div class="pp-music__volume" id="musicVolume">
+      <button class="pp-music__mute" type="button" aria-pressed="false" aria-label="Mute background music">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+      </button>
+      <input type="range" min="0" max="100" step="1" value="8" aria-label="Music volume">
+    </div>
+    <button class="pp-music__button" type="button" aria-pressed="false" aria-label="Play background music">
+      <svg class="pp-music__ico pp-music__ico--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.87l10-6.5a1 1 0 000-1.74l-10-6.5A1 1 0 008 5.5z"/></svg>
+      <svg class="pp-music__ico pp-music__ico--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+      <svg class="pp-music__ico pp-music__ico--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z"/><path d="M16 9.5a4 4 0 010 5"/><path d="M18.8 7a7.5 7.5 0 010 10"/><path d="M2.6 2.6l18.8 18.8"/></svg>
+    </button>
+    <span class="pp-music__sr" role="status" aria-live="polite">Background music paused</span>
+  </div>
+
+  <audio id="ppMusicAudio" src="assets/audio/ambient.mp3" loop preload="none" playsinline aria-hidden="true"></audio>
   <script src="js/script.js"></script>
+  <script src="js/music.js" defer></script>
 </body>
 </html>
