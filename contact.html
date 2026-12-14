@@ -54,13 +54,13 @@
   <meta name="application-name" content="Paradise Point">
 
   <!-- ===== Fonts & CSS (self-hosted: no third-party connection needed) ===== -->
-  <link rel="preload" as="image" href="assets/logo/logo.png" type="image/png">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/logo/logo-240.avif 240w, assets/logo/logo-360.avif 360w, assets/logo/logo-480.avif 480w" imagesizes="(max-width: 420px) 108px, 136px">
   <!-- LCP image: preloaded (with the full srcset) so the hero paints
        without waiting for CSS to resolve the <picture> element. -->
   
   <link rel="preload" as="image" type="image/avif" fetchpriority="high"
         imagesrcset="assets/images/hero/hero-contact-768.avif 768w, assets/images/hero/hero-contact-1200.avif 1200w, assets/images/hero/hero-contact-1600.avif 1600w"
-        imagesizes="100vw">
+        imagesizes="100vw" media="(min-width: 901px), (orientation: landscape)">
   <link rel="preload" as="image" type="image/avif" fetchpriority="high"
         imagesrcset="assets/images/hero/hero-contact-phone-600.avif 600w, assets/images/hero/hero-contact-phone-900.avif 900w"
         imagesizes="100vw" media="(max-width: 900px) and (orientation: portrait)">
@@ -283,11 +283,11 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html" aria-label="Paradise Point Massage Spa, home">
-        <img src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="160" height="80" fetchpriority="high">
+        <picture class="pp-pic"><source type="image/avif" srcset="assets/logo/logo-240.avif 240w, assets/logo/logo-360.avif 360w, assets/logo/logo-480.avif 480w" sizes="(max-width: 420px) 108px, 136px"><source type="image/webp" srcset="assets/logo/logo-240.webp 240w, assets/logo/logo-360.webp 360w, assets/logo/logo-480.webp 480w" sizes="(max-width: 420px) 108px, 136px"><img src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="160" height="80" fetchpriority="high"></picture>
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Main">
         <div class="nav-drawer-brand">
-          <img src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="140" height="70">
+          <picture class="pp-pic"><source type="image/avif" srcset="assets/logo/logo-240.avif 240w, assets/logo/logo-360.avif 360w" sizes="100px"><source type="image/webp" srcset="assets/logo/logo-240.webp 240w, assets/logo/logo-360.webp 360w" sizes="100px"><img src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="140" height="70" loading="lazy" decoding="async"></picture>
         </div>
         <ul>
           <li><a href="index.html" data-num="01">Home</a></li>
@@ -535,7 +535,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <img class="f-logo" src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="168" height="84" loading="lazy" decoding="async">
+        <picture class="pp-pic"><source type="image/avif" srcset="assets/logo/logo-240.avif 240w, assets/logo/logo-360.avif 360w" sizes="108px"><source type="image/webp" srcset="assets/logo/logo-240.webp 240w, assets/logo/logo-360.webp 360w" sizes="108px"><img class="f-logo" src="assets/logo/logo.png" alt="Paradise Point Massage Spa" width="168" height="84" loading="lazy" decoding="async"></picture>
         <p>Massage and spa treatments in Nairobi. Skilled therapists, private rooms and natural oils,
           open every day from 8:00 AM to 8:00 PM.</p>
       </div>
