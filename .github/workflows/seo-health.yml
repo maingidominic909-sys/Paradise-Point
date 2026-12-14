@@ -1,17 +1,8 @@
 name: Paradise Point SEO Health
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '**.html'
-      - 'scripts/**'
-      - 'sitemap.xml'
-      - 'sitemap.txt'
-      - 'robots.txt'
-      - '.github/workflows/seo-health.yml'
-  schedule:
-    - cron: '17 4 * * 1'
+  # Hosted runner allocation is currently unavailable for this repository.
+  # Run the live checks through the Truehost cPanel PHP script instead.
   workflow_dispatch:
 
 permissions:
