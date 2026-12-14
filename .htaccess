@@ -48,8 +48,8 @@ ErrorDocument 403 /404.html
   # fonts.googleapis.com stylesheet). Only the Latin subsets are preloaded;
   # the Latin-Extended files load automatically if a page needs them.
   <FilesMatch "\.html$">
-    Header add Link "<https://paradisepoint.co.ke/assets/fonts/fraunces-latin-soft.woff2>; rel=preload; as=font; type=font/woff2; crossorigin"
-    Header add Link "<https://paradisepoint.co.ke/assets/fonts/plus-jakarta-sans-latin.woff2>; rel=preload; as=font; type=font/woff2; crossorigin"
+    Header add Link "<https://paradisepoint.co.ke/assets/fonts/fraunces-latin-soft-v2.woff2>; rel=preload; as=font; type=font/woff2; crossorigin"
+    Header add Link "<https://paradisepoint.co.ke/assets/fonts/plus-jakarta-sans-latin-v2.woff2>; rel=preload; as=font; type=font/woff2; crossorigin"
   </FilesMatch>
 </IfModule>
 

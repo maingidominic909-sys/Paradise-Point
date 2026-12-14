@@ -307,24 +307,24 @@
     document.documentElement.style.overflow = 'hidden';   // freeze scroll until entry
     var bar = $('.loader-bar i', loader);
     var btn = $('#enterBtn', loader);
-    var vid = $('.loader-video', loader);
-    // The loader video is 3 MB, so it is not in the page's critical path.
-    // Start it only once the page has loaded (or after a short delay), so the
-    // hero image and fonts win the bandwidth race on slow mobile connections.
+    // The still frame (a 7-18 KB picture) fills the screen from the first paint.
+    // The 3 MB loop is only fetched on capable connections and only fades in
+    // once it is actually playing, so phones and slow links never download it.
+    var vid = $('.loader-clip', loader);
     if (vid) {
-      // The loop is 3 MB. The poster photograph already fills the screen, so on
-      // phones and on slow or metered connections the video is skipped entirely
-      // and the still frame stays: same look, none of the download.
       var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       var slow = conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
       var small = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (slow || small || reduce) {
-        // keep the poster photograph, drop the 3 MB request
-        vid.removeAttribute('poster');
         vid.remove();
       } else {
-        var startVid = function () { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); };
+        var startVid = function () {
+          var pr = vid.play();
+          if (pr && pr.then) {
+            pr.then(function () { vid.classList.add('is-playing'); }, function () {});
+          }
+        };
         if (document.readyState === 'complete') setTimeout(startVid, 900);
         else window.addEventListener('load', function () { setTimeout(startVid, 900); }, { once: true });
       }
@@ -444,22 +444,41 @@
   function initHero() {
     var hero = $('.hero');
     if (!hero) return;
-    // Rotating-slide images marked data-defer are only fetched once the page is
-    // usable, so slide 2-4 never compete with the first slide or the fonts.
-    // The hero still rotates normally; slides 2-4 are simply one frame behind.
+    // Rotating-slide images marked data-defer are fetched one slide ahead of the
+    // timer instead of all at once. The first slide paints immediately, the
+    // second is warm before it is shown, and slides 3+ only download when they
+    // come around - so mobile data, CPU and memory are not spent on images the
+    // visitor may never see.
     var deferred = $$('.hero-slide img[data-defer]', hero);
+    function wakeSlide(slide) {
+      if (!slide) return;
+      var img = slide.querySelector('img[data-defer]');
+      if (!img) return;
+      img.removeAttribute('data-defer');
+      img.loading = 'eager';
+      // Promote the deferred <source> candidates, then the fallback src. Until
+      // this runs, slides 2+ have no srcset/src at all, so the browser does not
+      // download five extra full-screen photos the visitor may never see.
+      $$('source[data-srcset]', slide).forEach(function (src) {
+        src.setAttribute('srcset', src.getAttribute('data-srcset'));
+        src.removeAttribute('data-srcset');
+      });
+      var dataSrc = img.getAttribute('data-src');
+      if (dataSrc) { img.setAttribute('src', dataSrc); img.removeAttribute('data-src'); }
+      else {
+        var src = img.getAttribute('src');
+        if (src) { img.src = src; }
+      }
+    }
     if (deferred.length) {
-      var wake = function () {
-        deferred.forEach(function (img) {
-          img.removeAttribute('data-defer');
-          img.loading = 'eager';
-          // forcing a re-evaluation of srcset starts the download
-          var src = img.getAttribute('src');
-          if (src) { img.src = src; }
-        });
+      var sleep = function () {
+        for (var i = 0; i < deferred.length; i++) {
+          var s = deferred[i].closest ? deferred[i].closest('.hero-slide') : null;
+          if (s && !s.classList.contains('is-active')) { wakeSlide(s); break; }
+        }
       };
-      if (document.readyState === 'complete') setTimeout(wake, 400);
-      else window.addEventListener('load', function () { setTimeout(wake, 400); }, { once: true });
+      if (document.readyState === 'complete') setTimeout(sleep, 400);
+      else window.addEventListener('load', function () { setTimeout(sleep, 400); }, { once: true });
     }
     // Entrance choreography (headline, lead, buttons rise in sequence).
     // Runs once, and is skipped entirely for reduced-motion visitors.
@@ -495,6 +514,10 @@
       });
     }
     function render(user) {
+      // make sure the visible slide (even after a dot/arrow jump) and the one
+      // after it both have their image, so the crossfade never waits on a gap
+      wakeSlide(slides[cur]);
+      wakeSlide(slides[(cur + 1) % slides.length]);
       slides.forEach(function (s, i) {
         s.classList.toggle('is-active', i === cur);
         s.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
@@ -1366,21 +1389,24 @@
       if (p === currentPath) return;
       goTo(new URL(location.href), false);
     });
-    // warm up pages on hover / touch, and the main pages shortly after load
+    // warm up a page when the visitor points at / taps its link
     var warm = function (e) {
       var u = internalUrl(e.target.closest && e.target.closest('a[href]'));
       if (u) fetchPage(u).catch(function () {});
     };
     document.addEventListener('pointerover', warm, { passive: true });
     document.addEventListener('touchstart', warm, { passive: true });
-    // Warm the other pages for instant navigation, but never at the cost of the
-    // current page's images: wait until the page is idle, and skip it entirely
-    // on slow connections or when the visitor has asked to save data.
+    // Warm only the primary menu pages, never the cross-links between articles
+    // (those used to add ~7 extra page downloads on every visit). Waits for idle,
+    // and is skipped on slow connections or when save-data is on.
     var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     var slow = conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ''));
     if (!slow) {
       var warmPages = function () {
-        $$('.main-nav a').forEach(function (a) { var u = internalUrl(a); if (u) fetchPage(u).catch(function () {}); });
+        $$('.main-nav > ul a').forEach(function (a) {
+          var u = internalUrl(a);
+          if (u && u.pathname + u.search !== currentPath) fetchPage(u).catch(function () {});
+        });
       };
       if ('requestIdleCallback' in window) requestIdleCallback(warmPages, { timeout: 4000 });
       else setTimeout(warmPages, 3000);
