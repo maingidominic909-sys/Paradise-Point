@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   audit:
@@ -23,59 +23,44 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          fetch-depth: 0
-      - name: Generate SEO report and current sitemaps
+          node-version: '22'
+
+      - name: Check SEO engine syntax
+        run: node --check scripts/seo-engine.js
+
+      - name: Run page-level SEO audit
         env:
           SEO_REPORT_PATH: seo-health-report.json
-        run: node scripts/seo-engine.js --write-sitemaps --strict
-      - name: Commit refreshed sitemaps when changed
-        run: |
-          if ! git diff --quiet -- sitemap.xml sitemap.txt; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add sitemap.xml sitemap.txt
-            git commit -m "chore(seo): refresh generated sitemaps"
-            git push
-          else
-            echo "Sitemaps are already current."
-          fi
-      - name: Notify IndexNow after verifying the Truehost key file
-        env:
-          INDEXNOW_KEY: 3bf7bfe5e6ce8a89fd1b9969efb33d95
+        run: node scripts/seo-engine.js --strict
+
+      - name: Validate sitemap and crawler instructions
         run: |
           python3 - <<'PY'
-          import json, time, urllib.request, urllib.error
-          base = "https://paradisepoint.co.ke"
-          key = "3bf7bfe5e6ce8a89fd1b9969efb33d95"
-          key_url = f"{base}/{key}.txt"
-          verified = False
-          try:
-              with urllib.request.urlopen(key_url, timeout=15) as response:
-                  body = response.read().decode("utf-8").strip()
-                  verified = response.status == 200 and body == key
-          except Exception as exc:
-              print(f"IndexNow key is not live on Truehost yet: {exc}")
-          if not verified:
-              print("::warning::IndexNow notification skipped. Upload the key file to Truehost public_html, then manually run this workflow to notify participating search engines.")
-              raise SystemExit(0)
-          print(f"Verified IndexNow key file: {key_url}")
-          with open("sitemap.txt", encoding="utf-8") as f:
-              urls = sorted({line.strip() for line in f if line.strip().startswith(base + "/")})
-          if not urls:
-              raise SystemExit("No canonical URLs found in sitemap.txt.")
-          payload = json.dumps({"host": "paradisepoint.co.ke", "key": key, "urlList": urls}).encode()
-          request = urllib.request.Request("https://api.indexnow.org/indexnow", data=payload,
-              headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
-          try:
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  print(f"IndexNow response HTTP {response.status}; submitted {len(urls)} URLs.")
-                  if response.status not in (200, 202):
-                      raise SystemExit(f"Unexpected IndexNow status: {response.status}")
-          except urllib.error.HTTPError as exc:
-              raise SystemExit(f"IndexNow failed: HTTP {exc.code}: {exc.read().decode('utf-8', 'replace')}")
+          import pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('.')
+          base = 'https://paradisepoint.co.ke'
+          pages = sorted(p.name for p in root.glob('*.html') if p.name != '404.html')
+          sitemap = ET.parse(root / 'sitemap.xml').getroot()
+          ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = [x.text.strip() for x in sitemap.findall('sm:url/sm:loc', ns) if x.text]
+          expected = {base + '/' if p == 'index.html' else base + '/' + p for p in pages}
+          actual = set(urls)
+          if len(urls) != len(actual):
+              raise SystemExit('Sitemap contains duplicate URLs.')
+          if actual != expected:
+              raise SystemExit(f'Sitemap mismatch. Missing={sorted(expected-actual)}; extra={sorted(actual-expected)}')
+          robots = (root / 'robots.txt').read_text(encoding='utf-8')
+          if 'Sitemap: ' + base + '/sitemap.xml' not in robots:
+              raise SystemExit('robots.txt does not reference the canonical XML sitemap.')
+          print(f'PASS: {len(urls)} unique HTML page URLs match sitemap.xml.')
+          print('PASS: robots.txt advertises the canonical XML sitemap.')
           PY
-      - name: Upload SEO health report
+
+      - name: Save SEO audit report
         if: always()
         uses: actions/upload-artifact@v4
         with:
