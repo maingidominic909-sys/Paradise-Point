@@ -1,15 +1,8 @@
 name: Notify IndexNow
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '**.html'
-      - 'sitemap.xml'
-      - 'sitemap.txt'
-      - 'robots.txt'
-      - 'scripts/submit-indexnow.php'
-      - '.github/workflows/indexnow.yml'
+  # Hosted runner allocation is currently unavailable for this repository.
+  # Run IndexNow through the Truehost cPanel PHP script instead.
   workflow_dispatch:
 
 permissions:
