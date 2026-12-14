@@ -9,12 +9,12 @@
  * It verifies the public Truehost key file, reads the live XML sitemap,
  * and submits the canonical URLs to IndexNow.
  */
+declare(strict_types=1);
+
 if (PHP_SAPI !== 'cli') {
     http_response_code(404);
     exit("Not found.\n");
 }
-
-declare(strict_types=1);
 
 $base = 'https://paradisepoint.co.ke';
 $key = '3bf7bfe5e6ce8a89fd1b9969efb33d95';
