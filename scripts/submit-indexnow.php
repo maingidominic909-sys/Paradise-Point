@@ -58,26 +58,23 @@ if ($sitemapStatus !== 200 || trim($xml) === '') {
     exit(1);
 }
 
-libxml_use_internal_errors(true);
-$sitemap = simplexml_load_string($xml);
-if ($sitemap === false) {
-    fwrite(STDERR, "ERROR: The live sitemap is not valid XML.\n");
-    foreach (libxml_get_errors() as $error) {
-        fwrite(STDERR, trim($error->message) . "\n");
-    }
+if (stripos($xml, '<urlset') === false) {
+    fwrite(STDERR, "ERROR: Live sitemap does not contain a sitemap urlset.\\n");
     exit(1);
 }
 
 $urls = [];
-foreach ($sitemap->url as $entry) {
-    $url = trim((string)$entry->loc);
-    if ($url === '') continue;
-    $parts = parse_url($url);
-    if (($parts['scheme'] ?? '') !== 'https' || strtolower($parts['host'] ?? '') !== 'paradisepoint.co.ke') {
-        fwrite(STDERR, "ERROR: Non-canonical URL in sitemap: {$url}\n");
-        exit(1);
+if (preg_match_all('~<loc>\\s*(.*?)\\s*</loc>~is', $xml, $matches)) {
+    foreach ($matches[1] as $rawUrl) {
+        $url = trim(html_entity_decode($rawUrl, ENT_QUOTES | ENT_XML1, 'UTF-8'));
+        if ($url === '') continue;
+        $parts = parse_url($url);
+        if (($parts['scheme'] ?? '') !== 'https' || strtolower($parts['host'] ?? '') !== 'paradisepoint.co.ke') {
+            fwrite(STDERR, "ERROR: Non-canonical URL in sitemap: {$url}\\n");
+            exit(1);
+        }
+        $urls[$url] = true;
     }
-    $urls[$url] = true;
 }
 $urlList = array_keys($urls);
 if (count($urlList) === 0) {
