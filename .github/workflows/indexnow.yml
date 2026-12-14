@@ -2,13 +2,14 @@ name: Notify IndexNow
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - '**.html'
       - 'sitemap.xml'
       - 'sitemap.txt'
       - 'robots.txt'
+      - 'scripts/submit-indexnow.php'
+      - '.github/workflows/indexnow.yml'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +24,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Notify IndexNow about changed pages
+      - name: Verify Truehost key and submit changed URLs
         env:
           INDEXNOW_KEY: 3bf7bfe5e6ce8a89fd1b9969efb33d95
           BEFORE_SHA: ${{ github.event.before }}
@@ -32,75 +33,43 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, subprocess, urllib.request, urllib.error, xml.etree.ElementTree as ET
-
-          base = "https://paradisepoint.co.ke"
-          key = os.environ["INDEXNOW_KEY"]
-          event = os.environ.get("EVENT_NAME", "")
-          before = os.environ.get("BEFORE_SHA", "")
-          after = os.environ.get("AFTER_SHA", "")
-
-          if event == "workflow_dispatch" or not before or set(before) == {"0"}:
-              changed = ["sitemap.xml"]
+          base = 'https://paradisepoint.co.ke'
+          key = os.environ['INDEXNOW_KEY']
+          event = os.environ.get('EVENT_NAME', '')
+          before = os.environ.get('BEFORE_SHA', '')
+          after = os.environ.get('AFTER_SHA', '')
+          if event == 'workflow_dispatch' or not before or set(before) == {'0'}:
+              changed = ['sitemap.xml']
           else:
-              result = subprocess.run(
-                  ["git", "diff", "--name-only", before, after],
-                  check=True, capture_output=True, text=True
-              )
+              result = subprocess.run(['git', 'diff', '--name-only', before, after], check=True, capture_output=True, text=True)
               changed = result.stdout.splitlines()
-
           pages = set()
-          if "sitemap.xml" in changed or "sitemap.txt" in changed:
-              if os.path.exists("sitemap.xml"):
-                  root = ET.parse("sitemap.xml").getroot()
-                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-                  pages.update(node.text.strip() for node in root.findall("sm:url/sm:loc", ns) if node.text)
-              if os.path.exists("sitemap.txt"):
-                  with open("sitemap.txt", encoding="utf-8") as sitemap_file:
-                      pages.update(line.strip() for line in sitemap_file if line.strip().startswith(base + "/"))
+          if 'sitemap.xml' in changed or 'sitemap.txt' in changed or event == 'workflow_dispatch':
+              root = ET.parse('sitemap.xml').getroot()
+              ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+              pages.update(x.text.strip() for x in root.findall('sm:url/sm:loc', ns) if x.text)
           else:
               for path in changed:
-                  if path.endswith(".html"):
-                      if path == "index.html":
-                          pages.add(base + "/")
-                      elif not path.startswith("/") and "/" not in path:
-                          pages.add(base + "/" + path)
-
+                  if path.endswith('.html') and '/' not in path:
+                      pages.add(base + '/' if path == 'index.html' else base + '/' + path)
           if not pages:
-              print("No changed HTML URLs to notify; skipping.")
+              print('No changed public HTML URLs; nothing to submit.')
               raise SystemExit(0)
-
-          key_url = f"{base}/{key}.txt"
-          key_verified = False
+          key_url = f'{base}/{key}.txt'
           try:
-              with urllib.request.urlopen(key_url, timeout=15) as key_response:
-                  published_key = key_response.read().decode("utf-8").strip()
-                  key_verified = key_response.status == 200 and published_key == key
-          except Exception as error:
-              print(f"IndexNow key file is not live on Truehost yet: {error}")
-
-          if not key_verified:
-              print("::warning::IndexNow notification skipped. Upload the key file to Truehost public_html, then manually run this workflow to notify participating search engines.")
-              raise SystemExit(0)
-          print(f"Verified live Truehost key file: {key_url}")
-
-          payload = json.dumps({
-              "host": "paradisepoint.co.ke",
-              "key": key,
-              "urlList": sorted(pages)
-          }).encode("utf-8")
-          request = urllib.request.Request(
-              "https://api.indexnow.org/indexnow",
-              data=payload,
-              headers={"Content-Type": "application/json; charset=utf-8"},
-              method="POST"
-          )
+              with urllib.request.urlopen(key_url, timeout=20) as response:
+                  live_key = response.read().decode('utf-8').strip()
+                  if response.status != 200 or live_key != key:
+                      raise RuntimeError('Live key file content does not match.')
+          except Exception as exc:
+              raise SystemExit(f'IndexNow is not ready: could not verify {key_url}: {exc}. Upload the key file to Truehost public_html, then rerun this workflow.')
+          payload = json.dumps({'host': 'paradisepoint.co.ke', 'key': key, 'keyLocation': key_url, 'urlList': sorted(pages)}).encode('utf-8')
+          request = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload, headers={'Content-Type': 'application/json; charset=utf-8'}, method='POST')
           try:
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  print(f"IndexNow response: HTTP {response.status}")
-                  print(f"Submitted {len(pages)} URL(s).")
+              with urllib.request.urlopen(request, timeout=45) as response:
+                  print(f'IndexNow accepted {len(pages)} URL(s): HTTP {response.status}.')
                   if response.status not in (200, 202):
-                      raise SystemExit(f"Unexpected IndexNow status: {response.status}")
-          except urllib.error.HTTPError as error:
-              body = error.read().decode("utf-8", "replace")
-              raise SystemExit(f"IndexNow failed: HTTP {error.code}: {body}")
+                      raise SystemExit(f'Unexpected IndexNow status: {response.status}')
+          except urllib.error.HTTPError as exc:
+              raise SystemExit(f'IndexNow failed: HTTP {exc.code}: {exc.read().decode("utf-8", "replace")}')
           PY
