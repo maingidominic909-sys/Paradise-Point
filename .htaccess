@@ -13,6 +13,9 @@ ErrorDocument 403 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Send the legacy introductory-offer URL to the single current offer page.
+  RewriteRule ^introductory-offer-nairobi\.html$ https://paradisepoint.co.ke/introductory-offer.html [R=301,L]
+
   # http -> https
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
