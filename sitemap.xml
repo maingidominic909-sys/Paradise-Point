@@ -180,12 +180,8 @@
     <image:image><image:loc>https://paradisepoint.co.ke/assets/images/services/swedish.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://paradisepoint.co.ke/introductory-offer-nairobi.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <image:image><image:loc>https://paradisepoint.co.ke/assets/images/services/swedish.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://paradisepoint.co.ke/introductory-offer.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
