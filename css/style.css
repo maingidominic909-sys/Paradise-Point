@@ -2028,8 +2028,8 @@ html.js [data-parallax] {
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0) scale(.99); }
-  /* No sweeping highlight: a button should move a little and that is all. */
-  .btn::after { content: none; }
+  /* Keep the restrained light sweep enabled on desktop pointers too.
+     The old content:none override silently cancelled the animation. */
 }
 
 /* Navigation underline that grows from the centre */
