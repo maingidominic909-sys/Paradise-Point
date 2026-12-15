@@ -2727,3 +2727,51 @@ html { overflow-x: hidden; }
 @supports (overflow: clip) {
   html, body { overflow-x: clip; }
 }
+
+
+/* ---------- Introductory offer campaign ---------- */
+.intro-offer {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.2rem, 5vw, 4rem) 0;
+  color: var(--ivory, #f7f3ea);
+  background: linear-gradient(115deg, #0a1c17 0%, #173c31 62%, #244b3e 100%);
+}
+.intro-offer::after {
+  content: "";
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  right: -8rem;
+  top: -13rem;
+  border: 1px solid rgba(220,190,125,.25);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.2rem rgba(220,190,125,.04), 0 0 0 4.4rem rgba(220,190,125,.03);
+  pointer-events: none;
+}
+.intro-offer__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.intro-offer .eyebrow { color: #dfc27c; margin-bottom: .7rem; }
+.intro-offer h2 {
+  color: #fffaf0;
+  font-size: clamp(1.65rem, 3.5vw, 2.65rem);
+  max-width: 22ch;
+  margin-bottom: .7rem;
+}
+.intro-offer p:not(.eyebrow) { color: rgba(255,250,240,.82); max-width: 58ch; margin: 0; }
+.intro-offer__actions { display: flex; flex-wrap: wrap; gap: .75rem; flex: 0 0 auto; }
+.intro-offer .btn-outline { color: #fffaf0; border-color: rgba(255,250,240,.45); }
+.intro-offer .btn-outline:hover { background: rgba(255,250,240,.1); border-color: #fffaf0; }
+.intro-offer--compact { padding: 2rem 0; margin: 1rem 0 0; }
+.intro-offer--compact h2 { font-size: clamp(1.35rem, 2.8vw, 2rem); }
+@media (max-width: 760px) {
+  .intro-offer__inner { align-items: flex-start; flex-direction: column; gap: 1.25rem; }
+  .intro-offer__actions { width: 100%; }
+  .intro-offer__actions .btn { flex: 1 1 100%; justify-content: center; }
+}
