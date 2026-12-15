@@ -302,18 +302,9 @@ strong, b { font-weight: 600; }
               color .3s var(--ease), border-color .3s var(--ease),
               box-shadow .4s var(--ease-out);
 }
-/* Light sweep: keep it in the button's own stacking layer so it
-   remains visible instead of disappearing behind the button background. */
-.btn::after {
-  content: ""; position: absolute; inset: 0; z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .38) 50%, transparent 70%);
-  transform: translateX(-120%);
-  opacity: 0;
-  transition: transform .8s var(--ease-out), opacity .18s ease;
-}
-.btn:hover::after,
-.btn:focus-visible::after { transform: translateX(120%); opacity: 1; }
+/* Keep button labels visually clean: no pseudo-element sweep crossing
+   the lettering. Feedback comes from the button's own lift and shadow. */
+.btn::after { content: none !important; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(.985); }
 .btn svg { width: 1.05em; height: 1.05em; flex: none; }
@@ -616,13 +607,14 @@ strong, b { font-weight: 600; }
 .hero-slide.is-active .ph img { animation: heroZoom 7.5s linear forwards; }
 @keyframes heroZoom { from { transform: scale(1.055); } to { transform: none; } }
 
-/* Desktop hero photography: preserve native detail on wide screens.
-   The previous 5.5% push-in enlarged already-cropped responsive exports,
-   making faces and treatment details look soft on desktop displays. */
+/* Desktop hero photography: preserve source detail on wide screens.
+   Avoid any animated transform on the photograph; even a small push-in can
+   soften fine detail on large desktop displays. */
 @media (min-width: 901px) {
-  .hero-slide.is-active .ph img {
-    animation: none;
-    transform: none;
+  .hero-slide.is-active .ph img,
+  .page-hero .ph img {
+    animation: none !important;
+    transform: none !important;
     image-rendering: auto;
   }
 }
