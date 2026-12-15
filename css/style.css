@@ -447,14 +447,10 @@ strong, b { font-weight: 600; }
   color: rgba(247, 243, 234, .74);
   transition: color .3s;
 }
-.main-nav a::after {
-  content: ""; position: absolute; left: .95rem; right: .95rem; bottom: .35rem;
-  height: 1px; background: var(--gold-500);
-  transform: scaleX(0); transform-origin: right;
-  transition: transform .45s var(--ease-out);
-}
+/* Desktop link colour only. The underline animation is defined once in
+   the final navigation motion section below; duplicate ::after rules caused
+   transform/width conflicts and made the gold line misalign with its label. */
 .main-nav a:hover, .main-nav a:focus-visible { color: var(--ivory); }
-.main-nav a:hover::after, .main-nav a.active::after { transform: scaleX(1); transform-origin: left; }
 .main-nav a.active { color: var(--gold-400); }
 
 .header-cta { display: none; }
