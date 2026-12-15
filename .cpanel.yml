@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - /bin/mkdir -p /home/ldjlmggk/public_html
+    - /bin/cp -f ./.htaccess /home/ldjlmggk/public_html/
+    - /bin/cp -f ./*.html ./*.php ./robots.txt ./sitemap.xml ./sitemap.txt ./llms.txt ./3bf7bfe5e6ce8a89fd1b9969efb33d95.txt /home/ldjlmggk/public_html/
+    - /bin/cp -Rp ./assets ./css ./js ./scripts ./seo ./private-analytics /home/ldjlmggk/public_html/
