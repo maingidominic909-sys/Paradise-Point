@@ -302,9 +302,16 @@ strong, b { font-weight: 600; }
               color .3s var(--ease), border-color .3s var(--ease),
               box-shadow .4s var(--ease-out);
 }
-/* Keep button labels visually clean: no pseudo-element sweep crossing
-   the lettering. Feedback comes from the button's own lift and shadow. */
-.btn::after { content: none !important; }
+/* Buttons use only lift/shadow feedback. Disable decorative pseudo-elements
+   completely so no animated rule or shine can cross or misalign the label. */
+.btn::before,
+.btn::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+.btn > * { position: relative; z-index: 1; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(.985); }
 .btn svg { width: 1.05em; height: 1.05em; flex: none; }
