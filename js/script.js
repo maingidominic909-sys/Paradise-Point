@@ -29,7 +29,10 @@
        accepts analytics cookies. Leave it empty and no tracking runs.
        Recommended GA4 setup: create one web data stream for
        https://paradisepoint.co.ke, then mark these events as conversions:
-       book_whatsapp, book_call, book_sms, contact_form_start. */
+       book_whatsapp, book_call, book_sms, booking_enquiry,
+       contact_form_start. (book_* events fire on WhatsApp/phone/SMS link
+       clicks site-wide; booking_enquiry and contact_form_start fire from
+       the booking form on contact.html.) */
     gaId: ''
   };
 
