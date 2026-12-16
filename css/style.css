@@ -2724,38 +2724,6 @@ html.pp-motion-ready .pp-motion-reveal.pp-motion-right {
   }
 }
 
-/* ---------- Landscape phones and very short windows ---------- */
-/* The hero is bottom-anchored (align-items: flex-end), so its bottom padding
-   is what positions the CTA row above the slide-progress line and the
-   overlapping card — and on a rotated phone the uncompressed stack (hero +
-   5rem padding, 6.6vw headline) grew to ~720px in a 390px viewport, pushing
-   every button below the fold. Compress the type, drop the meta row, and pin
-   the hero to the viewport height so the whole headline, lead and both CTAs
-   stay visible without scrolling. Kept at the end of the sheet so it wins
-   against the base .hero/.page-hero rules above. */
-@media (orientation: landscape) and (max-height: 500px) {
-  .hero { min-height: 100svh; }
-  .hero-content { padding-block: calc(var(--header-h) + .35rem) 6.4rem; }
-  .hero-eyebrow { margin-bottom: .3rem; font-size: .78rem; }
-  .hero-content h1 {
-    font-size: clamp(1.55rem, 3.6vw, 2.15rem); line-height: 1.02;
-    margin-bottom: .5rem; letter-spacing: -.02em;
-  }
-  .hero-content .lead { font-size: .8rem; line-height: 1.45; margin-bottom: .6rem; max-width: none; }
-  .hero-actions { gap: .4rem; }
-  .hero-actions .btn { min-height: 40px; padding-block: .5rem; font-size: .82rem; }
-  .hero-meta { display: none; }
-
-  .page-hero { min-height: 100svh; padding-block: calc(var(--header-h) + .35rem) 4.6rem; }
-  .page-hero h1 {
-    font-size: clamp(1.55rem, 3.6vw, 2.15rem); line-height: 1.04;
-    letter-spacing: -.02em; max-width: 24ch;
-  }
-  .page-hero p.lead, .page-hero .lead { font-size: .8rem; line-height: 1.45; max-width: none; }
-  .page-hero .hero-actions { margin-top: .9rem; }
-  .page-hero .hero-actions .btn { min-height: 40px; padding-block: .5rem; font-size: .82rem; }
-}
-
 /* Last-resort guard: a transformed child can never widen the page. */
 html { overflow-x: hidden; }
 @supports (overflow: clip) {
@@ -2925,4 +2893,88 @@ html { overflow-x: hidden; }
 }
 @media (prefers-reduced-motion:reduce) {
   .hero-slide.is-active .ph img,.page-hero .ph img,.service-media img { animation:none!important;transition:none!important;transform:none!important; }
+}
+
+
+/* =====================================================================
+   FINAL LAYER — landscape phones + short portrait fit
+   The PHONE-FIRST refinement above is portrait-tuned and uses !important;
+   these rules come after it and re-claim the cases it breaks: rotated
+   phones (CTAs pushed below the fold, progress dashes crossing the
+   buttons) and short portrait phones (hero growing past the viewport).
+   ===================================================================== */
+@media (orientation: landscape) and (max-height: 560px) {
+  .hero { min-height: 100svh !important; }
+  .hero-content { padding-block: calc(var(--header-h) + .35rem) 6.4rem !important; }
+  .hero-eyebrow { margin-bottom: .3rem !important; font-size: .78rem !important; }
+  .hero-content h1 {
+    font-size: clamp(1.55rem, 3.6vw, 2.15rem) !important;
+    line-height: 1.02 !important; margin-bottom: .5rem !important;
+    letter-spacing: -.02em !important; max-width: 34ch !important;
+  }
+  .hero-content .lead {
+    font-size: .8rem !important; line-height: 1.45 !important;
+    margin-bottom: .6rem !important; max-width: none !important;
+  }
+  .hero-actions {
+    display: flex !important; flex-wrap: wrap !important;
+    gap: .4rem !important; max-width: none !important;
+  }
+  .hero-actions .btn, .page-hero .hero-actions .btn {
+    width: auto !important; min-height: 40px !important;
+    padding-block: .5rem !important; font-size: .82rem !important;
+    white-space: nowrap !important;
+  }
+  .hero-meta { display: none !important; }
+  /* The phone-first layer pins the control row to the very bottom, which
+     hides the dashes under the overlapping card; restore the strip offset. */
+  .hero.hero--strip .hero-ctrl { bottom: clamp(4.3rem, 7vh, 5.6rem) !important; }
+
+  .page-hero {
+    min-height: 100svh !important;
+    padding-block: calc(var(--header-h) + .35rem) 4.6rem !important;
+  }
+  .page-hero h1 {
+    font-size: clamp(1.55rem, 3.6vw, 2.15rem) !important;
+    line-height: 1.04 !important; letter-spacing: -.02em !important;
+    max-width: 26ch !important; margin-bottom: .8rem !important;
+  }
+  .page-hero p, .page-hero .lead {
+    font-size: .8rem !important; line-height: 1.45 !important; max-width: none !important;
+  }
+  .page-hero .hero-actions { margin-top: .9rem !important; }
+}
+
+/* Short portrait phones (SE-class): the phone-first stack (104px top
+   padding, 13ch headline, 50px stacked buttons) overflows a 667px or
+   640px viewport by ~150px, dropping the slide dashes and the card below
+   the fold. Tighten the stack so the whole hero fits 100svh. */
+@media (max-width: 700px) and (max-height: 720px) and (orientation: portrait) {
+  .hero { min-height: 100svh !important; }
+  .hero-content {
+    padding-block: calc(var(--header-h) + .75rem) clamp(3.4rem, 8vh, 4.2rem) !important;
+  }
+  .hero-eyebrow { margin-bottom: .45rem !important; font-size: .78rem !important; }
+  .hero-content h1 {
+    font-size: clamp(1.9rem, 8vw, 2.3rem) !important;
+    line-height: 1.04 !important; margin-bottom: .55rem !important;
+    letter-spacing: -.02em !important; max-width: 17ch !important;
+  }
+  .hero-content .lead {
+    font-size: .9rem !important; line-height: 1.5 !important;
+    margin-bottom: .85rem !important; max-width: 42ch !important;
+  }
+  .hero-actions { gap: .5rem !important; }
+  .hero-actions .btn {
+    min-height: 46px !important; padding-block: .6rem !important; font-size: .88rem !important;
+  }
+  .hero-meta { display: none !important; }
+  /* One predictable column layout for every short portrait screen: the
+     control row stays in flow, so the dashes can never slide under the
+     overlapping card or the CTA buttons. */
+  .hero.hero--strip {
+    flex-direction: column !important; align-items: stretch !important;
+    justify-content: flex-end !important;
+  }
+  .hero.hero--strip .hero-ctrl { position: static !important; margin-top: .8rem !important; }
 }
