@@ -2775,3 +2775,120 @@ html { overflow-x: hidden; }
   .intro-offer__actions { width: 100%; }
   .intro-offer__actions .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+
+/* =====================================================================
+   PARADISE POINT — PHONE-FIRST REFINEMENT
+   Final responsive layer for all pages; desktop remains unchanged.
+   ===================================================================== */
+@media (max-width: 760px) {
+  :root { --header-h:72px; --section-y:clamp(3rem,8vw,4rem); }
+  html,body { width:100%;max-width:100%;overflow-x:clip!important;-webkit-text-size-adjust:100%; }
+  body { font-size:15px;line-height:1.65; }
+  .container,.container.narrow,.container.wide { width:calc(100% - 32px)!important;max-width:100%; }
+  .section { padding-block:clamp(2.8rem,8vw,3.8rem)!important; }
+  .section + .section { padding-top:0!important; }
+  .section-head { max-width:100%;margin-bottom:1.7rem!important; }
+  .section-head h2,.section h2,.on-dark h2 { font-size:clamp(1.65rem,7vw,2.15rem)!important;line-height:1.12;margin-bottom:.8rem; }
+  h3 { line-height:1.2; }
+  p,li { overflow-wrap:anywhere; }
+
+  /* Header and full-screen menu */
+  .site-header { height:72px!important;padding-top:env(safe-area-inset-top,0px); }
+  .site-header .nav-wrap { min-height:72px;gap:.65rem; }
+  .brand img,.brand svg { height:54px!important;max-width:min(48vw,170px);object-fit:contain; }
+  .site-header.scrolled .brand img,.site-header.scrolled .brand svg { height:48px!important; }
+  .nav-toggle { width:44px;height:44px;min-width:44px;flex:none;border-radius:14px;background:rgba(10,28,23,.22); }
+  .main-nav { padding:calc(72px + env(safe-area-inset-top,0px) + 1rem) max(1.25rem,env(safe-area-inset-right,0px)) calc(1.5rem + env(safe-area-inset-bottom,0px)) max(1.25rem,env(safe-area-inset-left,0px))!important; }
+  .nav-drawer-brand { margin-bottom:1rem!important;padding-bottom:.9rem!important; }
+  .nav-drawer-brand img { height:42px!important;width:auto; }
+  .main-nav ul { gap:0!important; }
+  .main-nav li { margin:0; }
+  .main-nav a { min-height:58px!important;padding:.8rem 0!important;font-size:clamp(1.35rem,6vw,1.75rem)!important;line-height:1.15; }
+  .main-nav .nav-drawer-cta { margin-top:1.25rem!important;gap:.65rem!important; }
+  .main-nav .nav-drawer-cta .btn { min-height:50px!important;font-size:.94rem!important;padding:.8rem 1rem!important; }
+
+  /* Homepage hero */
+  .hero { min-height:min(820px,100svh)!important;min-height:min(820px,100dvh)!important; }
+  .hero-content { width:100%;padding-top:calc(72px + 2rem)!important;padding-bottom:clamp(6.25rem,13vh,7.5rem)!important; }
+  .hero-eyebrow { font-size:.82rem!important;line-height:1.4;margin-bottom:.75rem!important; }
+  .hero-content h1 { max-width:13ch!important;font-size:clamp(2.15rem,9.5vw,3rem)!important;line-height:1.02!important;margin-bottom:.9rem!important;text-wrap:balance; }
+  .hero-content .lead { max-width:38ch!important;font-size:.96rem!important;line-height:1.55!important;margin-bottom:1.25rem!important; }
+  .hero-actions { display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:.65rem!important;width:100%;max-width:420px; }
+  .hero-actions .btn,.page-hero .hero-actions .btn { width:100%!important;min-height:50px!important;justify-content:center;white-space:normal;text-align:center;padding:.85rem 1rem!important;font-size:.94rem!important; }
+  .hero-meta { margin-top:1rem!important;padding-top:.9rem!important;gap:.45rem .8rem!important;font-size:.76rem!important;line-height:1.4; }
+  .hero-ctrl { bottom:max(.8rem,env(safe-area-inset-bottom,0px))!important; }
+
+  /* Inner-page heroes */
+  .page-hero { min-height:clamp(390px,62svh,540px)!important;padding-top:calc(72px + 3.2rem)!important;padding-bottom:2.6rem!important; }
+  .page-hero h1 { max-width:15ch!important;font-size:clamp(2rem,8.5vw,2.8rem)!important;line-height:1.04!important;margin-bottom:.8rem!important; }
+  .page-hero p { max-width:42ch!important;font-size:.96rem!important;line-height:1.6; }
+  .page-hero .hero-actions { margin-top:1.2rem!important; }
+
+  /* One clean column instead of squeezed desktop grids */
+  .grid-2,.grid-2.wide-left,.grid-2.wide-right,.feature-grid,.contact-grid,.booking-grid,.split-grid,.value-grid,.guide-grid,.service-grid,.info-grid,.panel-grid {
+    grid-template-columns:minmax(0,1fr)!important;gap:1.25rem!important;
+  }
+  .grid-2 { align-items:start!important; }
+  .rail { grid-auto-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;gap:1rem!important; }
+  .service-card,.guide-card,.card,.info-card,.panel { min-width:0;border-radius:16px!important; }
+  .service-media { aspect-ratio:16/10!important; }
+  .service-body { padding:1.1rem 1.05rem 1.15rem!important;gap:.5rem; }
+  .service-body h3 { font-size:1.2rem!important; }
+  .service-body p { font-size:.9rem!important;line-height:1.55!important; }
+  .service-foot { align-items:center;gap:.75rem;padding-top:.9rem!important; }
+  .price { font-size:1.18rem!important; }
+  .service-foot .btn { min-height:44px!important;padding:.65rem .9rem!important;font-size:.86rem!important; }
+  .guide-card,.card,.panel { padding:1.15rem!important; }
+  .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:clamp(135px,42vw,190px)!important;gap:.55rem!important; }
+  .gallery-item { min-width:0; }
+
+  /* Forms and tables */
+  form,.booking-form,#bookingForm { width:100%;min-width:0; }
+  .form-row,.form-row.two,.form-grid,.field-row { grid-template-columns:minmax(0,1fr)!important;gap:.85rem!important; }
+  .field { min-width:0; }
+  input,select,textarea,button,.field input,.field select,.field textarea { max-width:100%;box-sizing:border-box; }
+  input,select,textarea { min-height:48px;font-size:16px!important;border-radius:12px; }
+  textarea { min-height:120px; }
+  .field label { display:block;margin-bottom:.4rem;font-size:.88rem!important; }
+  .table-wrap,.hours-wrap { max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch; }
+  table { min-width:0;width:100%; }
+  th,td { padding:.65rem .55rem;font-size:.84rem;overflow-wrap:anywhere; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.8rem!important; }
+
+  /* Footer and campaign panel */
+  .footer-grid { grid-template-columns:minmax(0,1fr)!important;gap:1.7rem!important;padding-bottom:2rem!important; }
+  .site-footer .footer-contact { display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:.85rem!important;padding-top:1.2rem!important; }
+  .footer-bottom { display:grid!important;justify-content:stretch!important;gap:.65rem!important;padding-block:1.1rem!important;font-size:.78rem!important; }
+  .site-footer li,.site-footer .footer-contact li { font-size:.9rem!important;line-height:1.5; }
+  .intro-offer { padding:1.5rem 0!important; }
+  .intro-offer__inner { align-items:stretch!important;flex-direction:column!important;gap:1rem!important; }
+  .intro-offer h2 { font-size:clamp(1.45rem,6.5vw,1.9rem)!important;line-height:1.12!important; }
+  .intro-offer__actions { display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%;gap:.65rem!important; }
+  .intro-offer__actions .btn { width:100%!important;min-height:48px!important;justify-content:center; }
+
+  /* Remove hover-only movement on touch screens */
+  .service-card,.guide-card,.card,.btn,.channel { -webkit-tap-highlight-color:transparent; }
+  .service-card:hover,.guide-card:hover,.card:hover { transform:none!important; }
+  .pp-motion-reveal,.pp-motion-image { max-width:100%; }
+  .site-footer,.site-footer * { overflow-wrap:anywhere; }
+}
+@media (max-width:420px) {
+  .container,.container.narrow,.container.wide { width:calc(100% - 28px)!important; }
+  .hero-content h1 { font-size:clamp(2rem,9vw,2.45rem)!important; }
+  .hero-content .lead { font-size:.92rem!important; }
+  .page-hero { min-height:410px!important; }
+  .service-foot { flex-wrap:wrap; }
+  .service-foot .btn { min-width:104px; }
+  .gallery-grid { grid-auto-rows:138px!important; }
+}
+@media (max-width:360px) {
+  .brand img,.brand svg { max-width:43vw; }
+  .nav-toggle { width:42px;height:42px;min-width:42px; }
+  .hero-content { padding-top:calc(72px + 1.35rem)!important; }
+  .hero-content h1 { font-size:1.95rem!important; }
+  .hero-meta { font-size:.7rem!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-slide.is-active .ph img,.page-hero .ph img,.service-media img { animation:none!important;transition:none!important;transform:none!important; }
+}
